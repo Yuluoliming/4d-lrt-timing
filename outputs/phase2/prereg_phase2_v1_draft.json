@@ -1,0 +1,193 @@
+{
+ "name": "OFFSET-4D Phase 2 pre-registration",
+ "version": "phase2_v1",
+ "status": "DRAFT, written 2026-12-19 by the implementer. Not frozen: the user and the strategist (军师) freeze it, as a new dated file if changed. No Phase 2 test-set window may be processed before the freeze.",
+ "parent": {
+  "prereg": "configs/prereg_v3_1.json",
+  "prereg_sha256": "76b2e828a50b4d02078f45175cd3a95228d572e15d5995dcc13862efbc86ac95",
+  "phase1_metrics_sha256": "8542e34bba1f8ea8ed4621ef2c23b44c50f94451070a0ebfbf7bcbce6ace9bbf",
+  "inherits": "all v3.1 data-hygiene rules: row shuffle seed 20261218, OOT folding mod 25 ns, overlay 0.7323 non-empty normalisation without replacement, d0 from the analytic truth helix (never perigee_d0), CRN time draws and event keys, bootstrap seed [20261218, 0xB007] with 1000 resamples"
+ },
+ "deviations_from_v3_1": [
+  {
+   "item": "data_hygiene.long_strips_1d.geometry_and_fit",
+   "v3_1": "long strips are 1D measurements in geometric cuts and in the helix fit",
+   "phase2": "endcap long strips (det 6, 8) enter seeding and fit as 2D stereo space points (option A below), if QA adopts it; barrel long strips stay 1D (see endcap_long_strips.barrel_note)",
+   "reason": "the ODD endcap long-strip modules are double-sided, 5 mm apart, with a 40 mrad stereo angle (outputs/phase2/p20_endcap_decision.md)"
+  },
+  {
+   "item": "external yardstick",
+   "prompt_wording": "ACTS CKF on prompt tracks",
+   "phase2": "the released ColliderML ACTS CKF tracks of ttbar_pu200 (data/phase1/ttbar_pu200_n100/tracks), on the released events' own hits. Mapping: hit_ids are file-order indices of the event's hits; 'used' equals the union of their hits (checked). Not a re-run of ACTS CKF.",
+   "note": "the 'used' flag of the signal blocks comes from the project's own pu0 prompt reconstruction, not from ACTS CKF"
+  }
+ ],
+ "endcap_long_strips": {
+  "decision_pending": true,
+  "option_A_space_points": {
+   "proposed": true,
+   "code": "src/offset4d/spacepoints.py (sha256 at freeze)",
+   "geometry": "outputs/phase2/calibration/ec_ls_geometry.npz (strip direction per sensor from the calibration sample; truth-free check: strip-centre line perpendicular to u, |perp.u| median 1.5e-5)",
+   "pairing": "the two sensors of one module (partner = most frequent sensor at |dz| = 5 mm for the same particle; all 2304 mutual)",
+   "space_point": "intersection of the two strip lines in the transverse plane, z = module mid-plane; accept |lambda| <= half length + 40 mm on both strips, then clip lambda to the strip; every geometric pair kept (ghosts included)",
+   "time": "mean of the two sensor times, sigma = sqrt(s1^2 + s2^2)/2; keep = keep_1 and keep_2",
+   "unpaired_hits": "dropped from seeding",
+   "sigma_along_mm": 18.5,
+   "sigma_rphi_mm": 0.73,
+   "map": "outputs/phase2/calibration/map_cal_sp.npz (Phase 1 recipe on space-point events: 159 triples, 105 edge pairs)",
+   "acceptance_test": "tests/test_phase2.py::test_endcap_long_strip_triplets_seedable (> 90%; measured 92.7% on ttbar windows 0-9)",
+   "known_cost": "signal tuning windows 0-49: 87.0% vs 90.9% (strip centres) of true triplets on the 35 pairs; particles seeded anywhere 96.0% vs 96.5%"
+  },
+  "option_B_71_pairs": {
+   "proposed": false,
+   "rule": "strip centres as in Phase 1; Phase 2 quotes are restricted to the 71 edge pairs without an endcap long-strip layer, and the 35 pairs are reported separately"
+  },
+  "barrel_note": "barrel long strips are double-sided stereo as well (80.8% of crossings have two hits 6.7 mm apart, stereo 39.6 mrad: outputs/phase2/calibration/barrel_ls_check.json). They stay 1D in phase2_v1 unless QA decides otherwise. The inner-4 STOP #3 pairs contain no long strip."
+ },
+ "samples": {
+  "map_calibration": "ttbar_pu200 shard 0 events 0-99 (as Phase 1; truth geometry only)",
+  "tuning_set": {
+   "signal_windows": "g = 0-49 (block 0)",
+   "ttbar": "events / windows 0-24",
+   "use": "chainer parameters, operating point and every quality cut are fixed on S0 here; prototype used g = 0-4 and ttbar 0-4"
+  },
+  "test_set": {
+   "signal_windows": "g = 400-499 (blocks 8-9): 100 windows, never opened before the freeze",
+   "ttbar": "events / windows 50-99 (50 events) for the yardstick and fake rates; they were part of the map calibration (truth geometry), not of chainer tuning",
+   "slow_llp": "see controls.slow_llp"
+  }
+ },
+ "chainer": {
+  "frozen_on": "S0 (tuning set); the same parameters for every scenario",
+  "code": "src/offset4d/chain.py, src/offset4d/fit.py (sha256 at freeze)",
+  "triplets": "chain.emit: exactly the Phase 1 pair_kernel triplets of the scenario (per pair and bit; tests/test_phase2.py)",
+  "graph": "nodes = doublets in an emitted triplet, links = triplets",
+  "ca": "state relaxation (MAX_ITER = 24); candidates grown back from every node that ends a longest chain; predecessor of state - 1 with the smallest change of three-point curvature",
+  "min_hits": 5,
+  "ambiguity": "fit-free: order by hits desc, then rms of consecutive three-point curvature differences asc; keep when at most MAX_SHARED = 1 hit is already used",
+  "fit": "after ambiguity resolution only: weighted Karimaki circle fit in the centroid frame + weighted linear z(s); per-hit sigma_rphi / sigma_z from offset4d.constants (space points 0.73 / 18.5 mm); checked against scipy least_squares (tests/test_phase2.py)",
+  "operating_point": {
+   "status": "OPEN: QA decision before the freeze (outputs/phase2/p21_stress_test.md section 7)",
+   "prototype_rule": "frontier point (min_hits, chi2/ndf max) with the highest S0 efficiency (purity >= 0.5) at fake rate <= 5%, fixed for all scenarios",
+   "prototype_result": "ttbar prompt: >= 7 hits, chi2/ndf < 10 (81.3% / 3.4% vs ACTS CKF 81.1% / 5.5%); signal full-LRT on S0: >= 8 hits, chi2/ndf < 10 (S0 35.5%, S3b 45.2%, S5 62.9%): too tight for signal because the window fake rate is dominated by pile-up junk",
+   "option_a": "operating point fixed on ttbar prompt S0 (>= 7 hits, chi2/ndf < 10) and applied to the signal; signal efficiency and fake rate reported at that point",
+   "option_b": "operating point fixed on S0 signal tuning windows with the fake rate counted only over candidates with reco |d0| > 3 mm"
+  },
+  "s0_tuning_item": "before the freeze, improve the S0 ambiguity resolution on the tuning set (S0 loses 12 displaced particles that S3b finds, 0 the other way, 62 particles, g = 0-4) so that a timing gain is not a chainer weakness; candidate options: shared-hit resolution before length ordering, MAX_SHARED = 2, seed-level curvature-consistency ordering",
+  "fit_ms_option": "offset4d.fit.fit_all_ms (two-pass multiple-scattering term) exists but is OFF: true low-pT candidates already have chi2/ndf ~ 0.7"
+ },
+ "metrics": {
+  "matching": "majority particle (sub-event part, particle id) of a candidate; purity = its share of the candidate's hits; thresholds 0.50 and 0.75",
+  "efficiency": "denominator particles matched by >= 1 kept candidate at the purity threshold",
+  "fake_rate": "kept candidates (after cuts) with purity below the threshold / kept candidates",
+  "duplicate_rate": "(candidates at the threshold - distinct particles they match) / candidates at the threshold",
+  "denominators": {
+   "signal_full": "prereg signal particles (H -> ss daughters, charged, pT > 1 GeV, r_prod <= 260 mm) with >= 5 layers in the window",
+   "signal_residual": "the same particles with >= 5 layers of hits not used by the first-pass prompt tracks",
+   "prompt_yardstick": "ttbar: charged, pT > 1 GeV, |d0| < 3 mm, >= 5 layers"
+  },
+  "frontier": "grid min_hits {5, 6, 7, 8} x chi2/ndf max {2, 5, 10, 30, 100, inf}; efficiency vs fake rate at purity >= 0.5 and >= 0.75",
+  "truth_bins": {
+   "abs_d0_mm": [
+    0,
+    3,
+    10,
+    30,
+    100,
+    300
+   ],
+   "r_prod_mm": [
+    0,
+    10,
+    50,
+    100,
+    200,
+    260
+   ],
+   "pt_gev": [
+    1,
+    2,
+    5,
+    10,
+    "inf"
+   ],
+   "species": [
+    "pi",
+    "K",
+    "p",
+    "e/mu",
+    "other"
+   ]
+  },
+  "fake_bins": {
+   "reco_abs_d0_mm": [
+    0,
+    3,
+    10,
+    30,
+    100,
+    300,
+    "inf"
+   ],
+   "reco_pt_gev": [
+    0,
+    1,
+    2,
+    5,
+    10,
+    "inf"
+   ]
+  },
+  "primary": "candidate counts (emitted triplets, CA candidates, kept candidates) per scenario; efficiency / fake / duplicate rates second",
+  "uncertainty": "bootstrap over windows, seed [20261218, 0xB007], 1000 resamples, 95% percentile intervals"
+ },
+ "controls": {
+  "k": [
+   3.0,
+   4.0,
+   5.0
+  ],
+  "pipelines": [
+   "full",
+   "residual"
+  ],
+  "core_ladder": [
+   "S0",
+   "S0_true_along",
+   "S2_50",
+   "S3b",
+   "S3a",
+   "S4",
+   "S5_center",
+   "S5"
+  ],
+  "time_gate_baselines": {
+   "S0_gate": "no pair test; per-hit gate t_meas - |x|/c in [-1 ns - 3 sigma, +2 ns + 3 sigma] at S3b resolution",
+   "P50_gate": "pixel 50 ps pair test + the same per-hit gate",
+   "S3b_gate": "S3b pair test + the per-hit gate",
+   "S0_hw2": "ideal hardware window [-1, +2] ns on the true time"
+  },
+  "recalibrated_and_flagged": {
+   "S5_jit50 / S5_jit50_recal": "50 ps static module offsets; recal: test sigma sqrt(30^2 + 50^2) = 58.3 ps",
+   "S5_tail500 / S5_tail500_flag": "500 ps tail; flag: tail hits carry their own sigma",
+   "S3b_t5x / S3b_t5x_flag": "5% of hits at 5x the core width, unflagged / flagged",
+   "S5_t5x / S5_t5x_flag": "the same at S5"
+  },
+  "dead_modules": [
+   "S0_dead1",
+   "S0_dead5"
+  ],
+  "nesting_tests": "subset, not strict subset: S5 within S0_true_along (same positions); S3b within S0; checked per triplet in tests/test_phase2.py and per candidate set on the prototype",
+  "slow_llp": {
+   "status": "requires a new sample; not generated in this batch",
+   "spec": "slow charged LLP with c tau >= 500 mm (mass alone has no effect), > 100 pu0 events, overlaid on mu = 200 windows with the frozen overlay rule; same chainer and metrics"
+  },
+  "code": "src/offset4d/controls.py (sha256 3194e858fdd7cf6f2e921168d8b1e9d402636e6239dfae6692d51879508f5dc3 when drafted)"
+ },
+ "compute": {
+  "host": "single host for every timed number: Windows x86_64, 32 logical CPUs, numba threads fixed at 16; every scenario timed separately (emission, CA, ambiguity, fit)",
+  "memory_note": "S0 / S0_true_along chaining: 27.8-33.7 GB peak per signal window (16 threads, g = 0-4); S3b 6.9 GB, S4 2.2 GB, S5 0.8 GB (each alone, g = 0); ttbar S0 6.9-15.3 GB. The 16 GB M4 cannot run S0 chaining and is never used for timed numbers.",
+  "production": "100 test windows only after this file is frozen",
+  "estimate": "k = 3 core ladder ~8.5 min per window (14 h for 100); full matrix incl. k = 4/5 and controls ~30-40 h on the Windows host"
+ }
+}

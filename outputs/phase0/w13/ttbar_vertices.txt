@@ -1,0 +1,10 @@
+﻿particle_id_pv,particle_id_sv,particle_id_part,particle_id_gen,particle_id_subpart,particle_type,process,vx,vy,vz,vt,px,py,pz,m,q
+1,0,7,0,0,-211,0,21.7884922,-9.24408913,-16.048727,426.34082,-9.60298157,3.52664113,-12.9601994,0.139570385,-1
+evt 0: generator particles 31222 (charged 14872), distinct primary vertices 1
+evt 1: generator particles 31755 (charged 15196), distinct primary vertices 1
+evt 2: generator particles 28534 (charged 13836), distinct primary vertices 1
+evt 3: generator particles 30974 (charged 15028), distinct primary vertices 1
+evt 4: generator particles 31444 (charged 15214), distinct primary vertices 1
+22:06:53    Pythia8Gener   INFO      Pythia8Generator: init
+22:06:53    Pythia8Gener   INFO      Pythia8Generator: init
+| Reader:EventGenerator                        |         9798.43 |         1959.69 |    34.8% |

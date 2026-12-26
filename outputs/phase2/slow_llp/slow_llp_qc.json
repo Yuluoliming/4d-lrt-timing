@@ -1,0 +1,87 @@
+{
+ "manifest": {
+  "file": "data\\phase2\\slow_llp_overlay_manifest.npz",
+  "sha256": "3167fee62d884ff346a70830e56969e0155fb9543f2245a7d7b6ab7ca367e4dd",
+  "pool_rows": 65774,
+  "excluded_rows_test_windows": 14827,
+  "rows_used": 14644,
+  "N_mean": 198.85,
+  "K_over_N": 0.7364344983656023,
+  "f_nonempty": 0.7323,
+  "overlap_with_test_windows": 0
+ },
+ "slow_llp": {
+  "events": 100,
+  "s_per_event": 2.0,
+  "s_beta_p16_50_84": [
+   0.55,
+   0.872,
+   0.981
+  ],
+  "s_decay_r_mm_p16_50_84": [
+   29.6,
+   121.4,
+   424.1
+  ],
+  "s_decay_frac_r_lt_260mm": 0.715,
+  "daughter_r_prod_mm_p16_50_84": [
+   30.8,
+   133.7,
+   440.6
+  ],
+  "daughters_pt_gt1_rprod_le260": 1238,
+  "hit_delay_ns_p16_50_84_95": [
+   -0.02,
+   0.328,
+   0.994,
+   1.891
+  ],
+  "hit_frac_delay_gt_2ns": 0.042950326141495236,
+  "hit_frac_delay_gt_2p15ns": 0.0364274962368289,
+  "hit_frac_delay_gt_5ns": 0.0,
+  "geant4_b_hadron_vertices": 201,
+  "geant4_b_hadron_vertex_r_mm_p16_50_84": [
+   29.7,
+   121.6,
+   423.4
+  ],
+  "note_b_vertices": "Geant4-truth b-hadron production radii (distinct vertices) must follow the HepMC s decay radii (DDG4 fix); compare with s_decay_r_mm_p16_50_84"
+ },
+ "main_signal_block0": {
+  "events": 50,
+  "s_per_event": 2.0,
+  "s_beta_p16_50_84": [
+   0.58,
+   0.893,
+   0.989
+  ],
+  "s_decay_r_mm_p16_50_84": [
+   6.0,
+   31.9,
+   112.9
+  ],
+  "s_decay_frac_r_lt_260mm": 0.98,
+  "daughter_r_prod_mm_p16_50_84": [
+   7.3,
+   38.2,
+   147.2
+  ],
+  "daughters_pt_gt1_rprod_le260": 876,
+  "hit_delay_ns_p16_50_84_95": [
+   -0.164,
+   0.107,
+   0.407,
+   0.648
+  ],
+  "hit_frac_delay_gt_2ns": 0.013946393549792983,
+  "hit_frac_delay_gt_2p15ns": 0.011876225757245588,
+  "hit_frac_delay_gt_5ns": 0.0084985835694051,
+  "geant4_b_hadron_vertices": 100,
+  "geant4_b_hadron_vertex_r_mm_p16_50_84": [
+   6.0,
+   31.9,
+   113.0
+  ],
+  "note_b_vertices": "Geant4-truth b-hadron production radii (distinct vertices) must follow the HepMC s decay radii (DDG4 fix); compare with s_decay_r_mm_p16_50_84"
+ }
+}

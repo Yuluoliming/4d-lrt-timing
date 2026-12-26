@@ -1,0 +1,11 @@
+{
+ "crossings": 14450,
+ "frac_two_hits": 0.8075432525951557,
+ "frac_one_hit": 0.02837370242214533,
+ "frac_more": 0.16408304498269896,
+ "radial_gap_mm_median": 6.69903564453125,
+ "tilt_mrad_sensor_lo_median": -39.5643288176648,
+ "tilt_mrad_sensor_hi_median": -0.004135371806171465,
+ "stereo_mrad_median": 39.56641823253836,
+ "n_angle_pairs": 6873
+}

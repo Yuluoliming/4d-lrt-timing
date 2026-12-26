@@ -1,0 +1,4 @@
+# Build image for the ACTS main Core + unit-test build (P2.2): the project image plus GCC 14 (ACTS main needs C++23
+# "deducing this", which GCC 13.3 lacks).  Nothing else is added.
+FROM localhost/offset4d/sw-pr8-ddg4fix:1
+RUN apt-get update && apt-get install -y --no-install-recommends g++-14 && rm -rf /var/lib/apt/lists/*

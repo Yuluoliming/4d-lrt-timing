@@ -1,0 +1,349 @@
+{
+ "architecture": "amd64",
+ "config": {
+  "Env": [
+   "PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+   "DEBIAN_FRONTEND=noninteractive",
+   "ONNXRUNTIME_VERSION=1.21.0",
+   "CCACHE_DIR=/ccache"
+  ],
+  "Entrypoint": [
+   "/bin/bash"
+  ],
+  "Labels": {
+   "description": "Ubuntu 24.04 with Acts dependencies",
+   "maintainer": "Stephen Nicholas Swatman <stephen.nicholas.swatman@cern.ch>",
+   "org.opencontainers.image.created": "2026-06-28T22:13:24.716Z",
+   "org.opencontainers.image.description": "",
+   "org.opencontainers.image.licenses": "",
+   "org.opencontainers.image.ref.name": "ubuntu",
+   "org.opencontainers.image.revision": "ce02acfa697ea8e45f85399937ba669f5455d084",
+   "org.opencontainers.image.source": "https://github.com/OpenDataDetector/sw",
+   "org.opencontainers.image.title": "sw",
+   "org.opencontainers.image.url": "https://github.com/OpenDataDetector/sw",
+   "org.opencontainers.image.version": "pr-8",
+   "version": "2"
+  }
+ },
+ "created": "2026-06-28T22:17:50.033500144Z",
+ "history": [
+  {
+   "created": "2025-08-19T14:36:58.563415611Z",
+   "created_by": "/bin/sh -c #(nop)  ARG RELEASE",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-08-19T14:36:58.588740408Z",
+   "created_by": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-08-19T14:36:58.62539552Z",
+   "created_by": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.ref.name=ubuntu",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-08-19T14:36:58.656408981Z",
+   "created_by": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-08-19T14:37:00.843597813Z",
+   "created_by": "/bin/sh -c #(nop) ADD file:e67907c77897d27192314f6c4fa0112b6f7dce3e127500516535cc50fe736c92 in / "
+  },
+  {
+   "created": "2025-08-19T14:37:01.23577114Z",
+   "created_by": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-09-08T12:10:25.538940845Z",
+   "created_by": "LABEL description=Ubuntu 24.04 with Acts dependencies",
+   "comment": "buildkit.dockerfile.v0",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-09-08T12:10:25.538940845Z",
+   "created_by": "LABEL maintainer=Stephen Nicholas Swatman <stephen.nicholas.swatman@cern.ch>",
+   "comment": "buildkit.dockerfile.v0",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-09-08T12:10:25.538940845Z",
+   "created_by": "LABEL version=2",
+   "comment": "buildkit.dockerfile.v0",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-09-08T12:10:25.538940845Z",
+   "created_by": "ARG CACHEBUST=0",
+   "comment": "buildkit.dockerfile.v0",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-09-08T12:10:25.538940845Z",
+   "created_by": "ENV DEBIAN_FRONTEND=noninteractive",
+   "comment": "buildkit.dockerfile.v0",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-09-08T12:10:25.538940845Z",
+   "created_by": "RUN |1 CACHEBUST=0 /bin/sh -c apt-get update -y   && apt-get upgrade -y   && apt-get install -y     build-essential     curl     git     git-lfs     cmake     freeglut3-dev     libexpat-dev     libftgl-dev     libgl2ps-dev     libglew-dev     libgsl-dev     liblz4-dev     liblzma-dev     libpcre3-dev     libx11-dev     libxext-dev     libxft-dev     libxpm-dev     libxerces-c-dev     libxxhash-dev     libzstd-dev     zstd     ninja-build     python3     python3-dev     python3-pip     rsync     zlib1g-dev     ccache     python3-venv     libsqlite3-dev     time     clang     gfortran     unzip     file   && apt-get clean -y # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2025-09-08T12:10:25.538940845Z",
+   "created_by": "ENV ONNXRUNTIME_VERSION=1.21.0",
+   "comment": "buildkit.dockerfile.v0",
+   "empty_layer": true
+  },
+  {
+   "created": "2025-09-08T12:10:26.217871274Z",
+   "created_by": "RUN |1 CACHEBUST=0 /bin/sh -c <<EOT bash\nset -eux\nset -o pipefail\n\n_ARCH=\\$(uname -m)\n\nif [[ \\$_ARCH == \"x86_64\" ]]; then\n  url=https://github.com/microsoft/onnxruntime/releases/download/v${ONNXRUNTIME_VERSION}/onnxruntime-linux-x64-${ONNXRUNTIME_VERSION}.tgz\nelif [[ \\$_ARCH == \"aarch64\" || \\$_ARCH == \"arm64\" ]]; then\n  url=https://github.com/microsoft/onnxruntime/releases/download/v${ONNXRUNTIME_VERSION}/onnxruntime-linux-aarch64-${ONNXRUNTIME_VERSION}.tgz\nfi\necho \\$url\n\ncurl --location --silent --create-dirs \\$url \\\n  | tar -xz --strip-components=1 --directory /usr/local\n\nEOT # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:14:21.683510899Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:14:23.623618928Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:14:57.608092424Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:14:57.853759886Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:14:59.336098227Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:14:59.447284432Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:10.111333281Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:20.283962395Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:27.991277215Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:31.130304844Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:34.226779299Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:37.794735958Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:40.62695773Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:43.376163483Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:54.617082119Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:54.705656955Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:54.790935251Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:54.896272399Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:15:54.991422117Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:16:07.264074428Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:16:14.433425824Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:16:14.902996438Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:16:16.049384124Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:16:46.713520836Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:08.331014861Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:22.832749804Z",
+   "created_by": "COPY /spack /spack # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:25.852836767Z",
+   "created_by": "RUN /bin/sh -c <<EOT bash\nset -eux\nif [ -f /etc/os-release ]; then\n    . /etc/os-release\n    if [ \"\\$ID\" = \"ubuntu\" ]; then\n    apt-get update\n    apt-get install -y \\\\\n      ninja-build \\\\\n      ccache \\\\\n      bc \\\\\n      wget\n    fi\nfi\nEOT # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:27.175429425Z",
+   "created_by": "RUN /bin/sh -c curl -LsSf https://astral.sh/uv/0.9.10/install.sh | sh # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:27.191435601Z",
+   "created_by": "ENV PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+   "comment": "buildkit.dockerfile.v0",
+   "empty_layer": true
+  },
+  {
+   "created": "2026-06-28T22:17:27.191435601Z",
+   "created_by": "COPY docker/download_geant4_datasets.sh /usr/local/bin # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:27.214257548Z",
+   "created_by": "COPY docker/download_geant4_datasets.py /usr/local/bin/_download_geant4_datasets.py # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:27.214257548Z",
+   "created_by": "ENV CCACHE_DIR=/ccache",
+   "comment": "buildkit.dockerfile.v0",
+   "empty_layer": true
+  },
+  {
+   "created": "2026-06-28T22:17:27.334262043Z",
+   "created_by": "RUN /bin/sh -c mkdir /ccache # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:28.139349957Z",
+   "created_by": "RUN /bin/sh -c <<EOT bash\nset -eux\nset -o pipefail\n\nbase_dir=$(dirname $(find /spack -type d -name \"root-*\"))\n\necho \"BASE_DIR=\\$base_dir\" >> ~/.bashrc\n\nmkdir /g4data\nln -sf /g4data \\$base_dir/geant4-11.3.2-hfy6wczucvksuopqv2qnpid7fqrf2z2n/share/Geant4/data\n\nEOT # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:28.267836566Z",
+   "created_by": "RUN /bin/sh -c cat <<EOF >> ~/.bashrc\n\ndeclare -a prefixes=(\n  wget-1.25.0-jsbkjauzqjkucmk6yvy7wft325qaaf2o py-six-1.17.0-l3qtxohdd5o6cbnkslht6i5ha4ogrr4s libtirpc-1.3.7-7ikrvgvvr7nvcsiczddn37qxaidwx7t7\n  gosam-contrib-2.0-2nudj2bz7d3wfumiqbv6utokxiahx7aj collier-1.2.8-sfmpeh4ybuqbvlpuu3idzzp5gatsv33e madgraph5amc-3.5.9-nduymd6s7o634vycu23yu2sycaavaxze\n  py-mpmath-1.3.0-c4n2e3k5rs64mxzdkky6omwh7bemk7zo py-sympy-1.13.3-h2meoklb2yk6gv7jxyun5q3wrdxvokoc py-hepunits-2.4.4-wipyvxkzowhzdyhhppqftdzt6pfnfrc7\n  py-hatch-fancy-pypi-readme-25.1.0-7bbaguibyoxa6gdon6cnryfh4a7h7qgu py-attrs-26.1.0-sfs3mdykibiunxbwpmektee5l3wlby5k py-particle-0.24.0-ftlm45xqrggfpda6ih6lheewtlmuhfas\n  py-pyproject-metadata-0.11.0-26rocz24rdq6eizuiggvbff56bckzxuz meson-1.11.1-2xjeveacsglkgjq34xtkb3mad5iw5rmi py-meson-python-0.19.0-7co35r6hqqvg6nlvnsraie3tjpvyjayi\n  openblas-0.3.33-pqs27zismnf4b5fwxd4aytbxo54chsn3 py-numpy-2.4.6-owqulecnlg3ziupc3zpn4tjbb25ithcs sed-4.9-2mfhea7gkuikgrfa4utzl725rrbaiaec\n  grep-3.11-yjtvyjn3ffxthqcsivn6bghhxdeswkls go-bootstrap-1.22.12-7buseifnpfbpfokhi5msyovu5upskcxm bash-5.3-apwe4vw6ttxzd7pjku7r3k6cau6x4wcf\n  go-1.25.3-bmj4da7xvnf27ntshrzpqxxotnf2bkbo py-pygments-2.19.2-bcgqo24vmcqbjs7qeqtybmvlw3ag4jg7 py-iniconfig-2.1.0-wbscu7krrh4wdvuda7nxoghoyx77mdrj\n  py-pytest-9.0.3-jlzpyigos4kp2wrp4cpmrb2i7nvfzdik assimp-6.0.2-j6vsnw4l2pzcqqznbl7vaq26ql5wa5mk dd4hep-git.a3fdbc4302494ee6dad3e3da460ec42b2b61c99f=master-q5v3piflv3v2bxjbnmvuil6jzlinmze2\n  xsimd-13.2.0-i3vfwgy2b7d2bs6qaolts4lw4h6lnc7c utf8proc-2.10.0-payvcy5b7pgxw5dlim2zskhxk2d5lhqh flex-2.6.3-7x7tt6skdyve6jts6thw6ynbc2r5tlu4\n  thrift-0.22.0-dnr6lrep3uskw3z5nigo2zccup7vhlrj abseil-cpp-20260107.1-musphn4u24cnoe324pnd7mqry3rvit6n re2-2024-07-02-tn76dy44y6w4fkwedj2zt77wzhk3lb4w\n  flatbuffers-24.12.23-gdhk5uosm2cdb2bmtuhdc65abq3f5ztz arrow-21.0.0-ays46so6pigjjb7zqnvsyekb2cxzskd5 acts-44.99.99-colliderml-arrow-lnywcfu62aua4tljvjsnhvlqfdard7od\n  lhapdfsets-6.5.5-ijadplkpgsededg4p236a4i2vgymou7j fastjet-3.5.0-xok7lxo5rrisyc7wsvfhar5bwyivhtte popt-1.19-greknhaqslsxolm6vk65wikgdlqzjfuw\n  rsync-3.4.3-2iba4hxhks3paekoj2vyg43gsrdevej3 yaml-cpp-0.8.0-cufvon4ebyhnt2tnpvgqrldfmauhhuga lhapdf-6.5.5-dmn4uurr4j5z66nkke7czwyb4jaypea4\n  hepmc-2.06.11-ofoeynlip5i7eeatn4rt6hv6zhg64aeq pythia8-8.313-tgpm3id2aq5o6ygl7ppeepetmrxiuen3 hepmc3-3.3.0-v4kfkp5nhcjkrkuuulqxilcurqxeffrz\n  py-calver-2025.10.20-52dbg6ktjyfg4mlhzndmstewrunhvhkq py-trove-classifiers-2026.6.1.19-7lqpl3fmre7uhspoxxgk5nnn5vvvgc5n libxcrypt-4.5.2-mrb7xbkfsdrhnqx5x3egwocwargyvlj5\n  libedit-3.1-20251016-voipdrsyrb34biyad2bxjla6zcrsv4v4 bison-3.8.2-xpz5kbqh6ycvxiandndlymlqzjcw2hqz krb5-1.22.2-djdlaqycjjyhhkbc5lpz2zhblnvreuxd\n  openssh-10.3p1-7d723fmy2afwhrjjvlj66jewnxe2lofu findutils-4.10.0-5ok5atq3s3zzanazaghtq7km3l5p4npm file-5.46-yemrahpl5i4iltboejbsdlowaqntcjau\n  libtool-2.4.7-pxmoxa24u6ydhps7kuaohhzy72pfl4la libunistring-1.4.2-6ri4k44esi4tlnkq7y5hti5clg5cv7vb libidn2-2.3.8-6iraiujk6zf7pbqnllemmdkzjaqh7z6m\n  py-setuptools-scm-9.2.2-t3mnrpzemberweriptuwxnv2rujvplut py-pluggy-1.6.0-qlutzdab2qedyeak5uhzdhvco5ucwff2 py-pathspec-1.1.1-3dm75w32lptg3hnjfdmavpdokluxhhfs\n  py-packaging-26.2-gbw26ay3ht7gzwwumyy75o7cpr6cvklr py-hatchling-1.29.0-6zbzyxq3zz22ivwoc7txuc6nuyr6t6mr py-hatch-vcs-0.5.0-y6s2zgajpzgciqlhrwcis2co7bo4mkdk\n  py-scikit-build-core-0.12.2-smq4fqx3r46feb3h36rpgnr6j7rylu6x re2c-4.4-pltefrv27uc4vl2rospntqqjtuudf5kr ninja-1.13.2-5kvdvre6mqf4sj57ygfxpeh3l4gnaeo6\n  py-pybind11-3.0.0-o3irudz27k3l6vugmzalkwtgqi4yuybq xerces-c-3.3.0-x3b767vurbuagsronqt7b56il32uhp2v clhep-2.4.7.2-wpjdkmizfrwksuzk7ayxrcuypvuzljv2\n  geant4-11.3.2-hfy6wczucvksuopqv2qnpid7fqrf2z2n geomodel-6.19.0-mteemlep7mk24l7rdqrsqytordchhnjj eigen-3.4.0-r6bvx5flokvech2obeugmkjrdjcjcaoh\n  xxhash-0.8.3-nydms33rlwsvofe4hwjfo5vxla6tzumx vdt-0.4.6-4nggjxma3ixizwqwwnvilxivyvb4v2ws rngstreams-1.0.1-2z5l3z7h64hbv3qbapddkligebdlkyp3\n  unuran-1.11.0-dw7mn2la6xm7thwlozcwriga6zhvxavn pcre2-10.44-wkjgkdonoavuouswkxf5c5wesqfq55qw lz4-1.10.0-fefbjl6k7fk7zvvi5jjh22bclh7kl3xn\n  libxpm-3.5.18-xtfcwac5dgmnfylfmfnhkpbrkvogaavq renderproto-0.11.1-pjewigsdyglzb2ev23snbnxkbg3elyrl libxrender-0.9.12-t4g7yah45e5tmtbtn63ixr5mwrf6ml6a\n  libxft-2.3.9-yt2utghrk4ekbc5h3zb7dqjuurb3yp67 libxext-1.3.7-lzhc2anoasgwxwdy3knsuqtswvrk3wuz xextproto-7.3.0-7teaxakgc5abk3te52avnrpsqjumrxsn\n  xcb-proto-1.17.0-gs5oedla3b7u4ka2gpdb3l5uhadhdkud libxdmcp-1.1.5-t5eyhz3qn4cc2yedlle4xggskcne2uvj libxau-1.0.12-vp637ii24efga5jus7gstoan3mv4yorj\n  libpthread-stubs-0.5-fdpxmm3rktud22ft6u2xdinn7pxbsyrf libxcb-1.17.0-2mm66cevbltkokhhs7fb475dqhhvm252 kbproto-1.0.7-pc3abcgfqw2vdyzssne4uk5swg73dshs\n  inputproto-2.3.2-zscu7balzizmwichf4zg3ycsfr6xsdkd libx11-1.8.13-s672sqe7ruo3gglcp66hp64xidw4knsl libtiff-4.7.1-cbuoas6cwxurlq4pelmuuijlbews4hug\n  libsm-1.2.6-sb7s6p7dwjhqdni4vjxjpniosujrkgfw nasm-2.16.03-ffj453kwhwnvowqtz7c364qoc76sfs7v libjpeg-turbo-3.1.3-btcmjw4tam6my6f54ifrmfmqbz5inhvj\n  libice-1.1.2-cyustck7dleryi6aqvvqylhq7nkg2s3m libpciaccess-0.17-npegwiaix5qv527jwcqlt7iv6k5ruuu6 hwloc-2.13.0-7trzw6l2rkg6amqg34ntdvyrzjlfakm5\n  intel-tbb-2022.0.0-fpdkl46bwtbjeid2hcyxy6w67fwbo6az gsl-2.8-s6wrwhkarz3vq4r7eysj4rrqjpcwexe6 giflib-5.2.2-yud4zcakrphsvd2qsicoahec3ifzmu7w\n  gperf-3.3-eu7ho5w647mpjot7rih3rshlkqjlcwaa mkfontscale-1.2.3-stt5mwnw5r3ym5htfelhbihwoa7x2qc6 mkfontdir-1.0.7-kdlrds7tnq3eiz4uq62urvrsxc4rsutp\n  xtrans-1.6.0-dgsbcmvruhc56s32vjry7ktcx5wkurg6 xproto-7.0.31-ghrun3buq6i3xufkvzqbocgr6qmzmpek libfontenc-1.1.8-3i6avttyrzbjee6yw7rwqqf2ktkeubej\n  libpng-1.6.58-45cswcqjoxospq3nrwithcpdk6reupss freetype-2.14.2-btyemitljkhbqr32o6mmf4eh5ljtwm4z libxfont-1.5.4-3gohd52jslpkmovpvecrbjnyhsz24ofl\n  util-macros-1.20.2-bbazj6d4enjkqjedvziua3qdxkqxrvyg fontsproto-2.1.3-czmioouz74ujunjnb3ej72wfhrlbsewx bdftopcf-1.1.2-x42rbw5ld3mjvnalukghbmu27clbx4x7\n  automake-1.16.5-qfbj7cvuzjiyz742ejpbixwhi6pm6oz5 libsigsegv-2.14-34yfszo5kr5sv7uv2gtk6iawgmq3a2pl m4-1.4.20-7kjs425ysrohj25brkglnaatsqfkow6j\n  autoconf-2.72-o6t5glswozfhrmljfbt3y5so7mlyhyzy font-util-1.4.1-miiugezd5gm6seyv3u3l6gds3qwwvya2 fontconfig-2.15.0-tp34a5fjostrh4j6ijuqaefbrprmrcwa\n  rapidjson-1.2.0-2024-08-16-uft3navrdpyn3smnmyypghmuzsyq3qvj davix-0.8.10-djenvkny7q2jz6j7laqqzaytlgvzfcs5 root-6.38.00-as37pa4pknskqo45t2y4zculidtaapqd\n  py-tabulate-0.9.0-mhzl36juadmq6hsy3gk3yjfgkqta3hms py-cython-3.2.4-hfxxmxe2mjcxzc4h5zprcmkmrckod4gi libyaml-0.2.5-76ztpng3onx7lh3fbavbp4xz2lweabml\n  py-pyyaml-6.0.3-hj7seoovcu7wo4gdwq4qoolzkfisxkvk py-markupsafe-3.0.3-hros665qemjh2ipr7txzfc43pp4mmhra py-flit-core-3.12.0-ilsmsuki2qaeyollcsb7b23m73ypeyqt\n  py-jinja2-3.1.6-dl5hm6ksgniovmdifupsh4aqzesm5taf py-wheel-0.45.1-nzngqhmbo4z4klhswh2jpajgllf3qcue py-setuptools-82.0.1-hyd5v34ics5n7vzaxmh62cvg26z6q5kv\n  python-venv-1.0-hbpmgdj5wr5djtx5l6oitl6mhrd34ejx util-linux-uuid-2.41-zzapkjiliug4fp6uxedumjxlcrrxcg2x sqlite-3.53.1-k7f4w6prj6vie5f5iodkm3hnygss3o5z\n  libffi-3.5.2-oa65fbjz2h6z5usfngtrckn6dwrvctus pigz-2.8-byzet6awm26wh6nhtgsvcww5ktuaiml3 tar-1.35-xovrxqouxgv4ti57si7kwfrha454aqk6\n  libxml2-2.13.5-no4ivz4rvmihpt4zgeyi4nogpetsg5hc gettext-0.23.1-lgipyfn6yw5ldmyjn2bdhk4r3wr6e6tn libmd-1.1.0-pbqwvhnpsjohtbhkdhx5abtbabl2o7hj\n  libbsd-0.12.2-7mg3fqyz2xxrwwmuaxacyliim6un4gom expat-2.8.2-usckmyyua7e645rd2tt3k2uvagsnzfkc python-3.13.13-ws4b46juscdpyqu7s27tvewethnr7lkp\n  py-pip-26.1.2-6vekwusoqerho25ygkvmf3orddgn5zjp py-graphviz-0.20.3-mtdwfceeliimh7uvjoyxhghhjjvsmdlb fmt-12.1.0-cwragxz3xax6oljoleg34umalw3xqxpt\n  podio-1.4.1-ci6zyvdodxhtyhntwqrvemszhgn5knv5 nlohmann-json-3.11.3-is6lmtp4uai6qg4ay5txnrtytu2ubrn2 edm4hep-0.99.2-36jnrsgsoyznekwfq355pvrk5m2fddtd\n  less-692-vdfnbfdzz6mntnw2gel45vxaphayxe6r ncurses-6.5-20250705-xu5dz7ue747kjiyap3ter7gdnfbqfk56 readline-8.3-6c42wo67ciugxmjobv4w54sjdwyy453h\n  gdbm-1.25-zutieiz2torpx2jgvnf4x2xajba25vkv berkeley-db-18.1.40-ab3hpqcond454hfkp2sdwhksmkcyskvy perl-5.42.0-dpiqh4nv27azzkvuqhvylohslafudzuu\n  ca-certificates-mozilla-2026-03-19-ekgq6nhd457l5wyk37wliq5v34y3ttxr openssl-3.6.1-6i7uk4pwutxlypewkhqjzv3f7cnq7hv6 pkgconf-2.5.1-6d7cdecskiyarpwqrwhdufusmk3yzwkj\n  nghttp2-1.67.1-raqvyqc5ptrmfpb7kuf5kmp3sdfvetea curl-8.20.0-7ziaagosqtnuspygbyvbqay444tf7zos cmake-3.31.11-dg4k35gtpmdq3zjfd6bwxwdxs4b4w44m\n  zstd-1.5.7-ilgps2ipdx6ofimdsk4ym52fxw3ngkex zlib-ng-2.2.4-lonviugvgv3f52d7zviy4jspoic5ynny xz-5.6.3-gxytvc6thol6errojvkrvyl5h64fbo5z\n  libiconv-1.18-ivlelhrvehpmyeajyn34ta6ixy552iy5 gmake-4.4.1-h6ce6lyjisykmc3u5s6mek32thio7pin glibc-2.39-4bfivdkeg4jj64esmnemhojxf5wlw2km\n  gcc-runtime-13.3.0-3eqru2mivrnphgr7msxclitni6o5gd6w gcc-13.3.0-uwfdr2q5yjm74qe7rxeukihjupvhft6q diffutils-3.12-ixkzl33tikng2gxntompfiiv2pdm5t7l\n  compiler-wrapper-1.0-cpbsuow6nma4ib5tcxdpqkl3m2dkxher bzip2-1.0.8-i5faxwegiw2djbbobz4ojdmkyo5ocmbs boost-1.88.0-ct5yf755tw2zro2uxlzlgew6z2h7i6ra\n)\n\n# Configure \\$CMAKE_PREFIX_PATH\nfor p in \"\\${prefixes[@]}\"; do\n    CMAKE_PREFIX_PATH=\"\\$BASE_DIR/\\$p\\${CMAKE_PREFIX_PATH:+:\\${CMAKE_PREFIX_PATH}}\"\ndone\nexport CMAKE_PREFIX_PATH\n\n# CLHEP has a special location\nexport CMAKE_PREFIX_PATH=\\$BASE_DIR/clhep-2.4.7.2-wpjdkmizfrwksuzk7ayxrcuypvuzljv2/lib/CLHEP-2.4.7.2:\\$CMAKE_PREFIX_PATH\n\n# Configure \\$PATH Variable\nfor p in \"\\${prefixes[@]}\"; do\n    PATH=\"\\$BASE_DIR/\\$p/bin\\${PATH:+:\\${PATH}}\"\ndone\nexport PATH\n\ncat /etc/motd\n\nEOF # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:32.699577756Z",
+   "created_by": "RUN /bin/sh -c <<PYINST bash\nset -eux\nbase_dir=$(dirname $(find /spack -type d -name \"root-*\"))\nuv pip install \\\n    --python \"\\$base_dir/python-3.13.13-ws4b46juscdpyqu7s27tvewethnr7lkp/bin/python3\" \\\n    --break-system-packages \\\n    pyedm4hep pyarrow uproot pandas awkward h5py tqdm pyhepmc psutil polars\nPYINST # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:49.909015205Z",
+   "created_by": "RUN /bin/sh -c <<EOT bash\nset -eux\nbase_dir=$(dirname $(find /spack -type d -name \"root-*\"))\n\nfor dir in \\$base_dir/*/; do\n    [ -d \"\\$dir\" ] || continue\n    CMAKE_PREFIX_PATH=\"\\${dir%/}\\${CMAKE_PREFIX_PATH:+:\\${CMAKE_PREFIX_PATH}}\"\n    [ -d \"\\${dir}lib\" ] && LD_LIBRARY_PATH=\"\\${dir}lib\\${LD_LIBRARY_PATH:+:\\${LD_LIBRARY_PATH}}\"\ndone\nexport CMAKE_PREFIX_PATH LD_LIBRARY_PATH\n\ngit clone --depth 1 --branch v6.0.2 \\\n    https://gitlab.cern.ch/acts/OpenDataDetector.git /opt/odd\n( cd /opt/odd && git lfs install --local && git lfs pull )\nmkdir /tmp/odd-build && cd /tmp/odd-build\ncmake /opt/odd -DCMAKE_INSTALL_PREFIX=/opt/odd-install\nmake -j$(nproc) && make install\nrm -rf /tmp/odd-build\n\necho 'export ODD_PATH=/opt/odd' >> ~/.bashrc\necho 'export LD_LIBRARY_PATH=/opt/odd-install/lib:\\${LD_LIBRARY_PATH}' >> ~/.bashrc\n\nEOT # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:50.033500144Z",
+   "created_by": "RUN /bin/sh -c cat <<EOF >> /etc/motd\n==================== ColliderML Software Environment ===================\nDownload Geant4 datasets: \n$ download_geant4_datasets.sh\n========================================================================\nEOF # buildkit",
+   "comment": "buildkit.dockerfile.v0"
+  },
+  {
+   "created": "2026-06-28T22:17:50.033500144Z",
+   "created_by": "ENTRYPOINT [\"/bin/bash\"]",
+   "comment": "buildkit.dockerfile.v0",
+   "empty_layer": true
+  }
+ ],
+ "os": "linux",
+ "rootfs": {
+  "type": "layers",
+  "diff_ids": [
+   "sha256:9d592720ced4a7a4ddf16adef8a126e4c8c49f22114de769343320b37674321e",
+   "sha256:4bf86cdc5ba5ac5b25d285ea04d98085f53bcaa89e6fc4003c83b74e97b14889",
+   "sha256:f7b2cdf009d65a8f2bfd1ff0885be916568f0ded322d52e79726f9f134499d70",
+   "sha256:2aaa5bb65513ca899c088828147cd1e71e722cc0327c0740e497f30012327452",
+   "sha256:903d9476d46647018df848ad7941b6d7373c92109761a0661cab02a27d34ffbd",
+   "sha256:776a8d9c8369a4d023fe35bc21e1c120d712d90f8e4dd119d49998f1292c30d3",
+   "sha256:593436300a59ddecf41ad1baa7ca1575cb2c7e7f66da46344c611f7560e32b54",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:660da774c2da55cb2d8e0dca1b5981294fb2b68d92813c6ccd3e11953a707f0d",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:22bc193137f2d077b9d500198d7aa308991f428b229fbfb710acc093106a2915",
+   "sha256:73aff10baf43378d825c22fec02fef96a325825522740f9370110af14a457c93",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:c92f52ed71a3e2463976596add4017812a90419408aac7c7329d1c2b25a56c7c",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:0935f9556f0d791bf8de31d9330717a25a56db067c7505ae6ec57c31f2dc9cb9",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:2a139c2ae04af7252359e599aa54a85ac3a5d4e04f5098b0d024f38c8d0fc6e1",
+   "sha256:dc7b5a38778ed52cd0e8c1abbb5d40f78bc13b50c3d240f12a2bdb28b09ae5a1",
+   "sha256:a5f33582b847048947a8f9c0e16c480a9af47d577346d95f4eb8702aedbd93b2",
+   "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+   "sha256:6fe43ca6f67ebfc59248430953d3e2d67dcb1a0a8c8654911cca34e2d35c7519",
+   "sha256:01d842e78dd1e4dcf72ea6bda68cd745fe35b831e0bbb96539a152a2a075177e",
+   "sha256:2c027795f43d09649646c3e2f60464680851a6f68c5beeb73fc4496d177ee06e",
+   "sha256:d8547aa0bb0f01758da5099e5c1f551c7804cfd21d61d1263472372a43e090ac",
+   "sha256:c289c4ca2a95d91918ea22766eb9a1cd62bbe24a853c42b7502923dbb8ea7296",
+   "sha256:02df1bb613f5ca2d324b7aa08037128712a57534489283abb02025907e97b385",
+   "sha256:31313c0e6e4d6975d940b00db2ee1178f96dcd563a9c27a9b2bf0f5261ff6b5b",
+   "sha256:17cfe38515011f2ef3c7b4c479298a32876682925c450ebbc3daab7739cc9060",
+   "sha256:521fcb0bf6aafb518ec6db3c29dcdf65f14ffe31a2ae62aa007236279fbbdd3c",
+   "sha256:8201e1586dda7c27e354cc098198740444740c15ae5ec1093583128a99cf0550",
+   "sha256:936178addff7beb36bde1eaa6e77d807977e7a6eb06c6f51dea2c0125d99d9cf"
+  ]
+ }
+}

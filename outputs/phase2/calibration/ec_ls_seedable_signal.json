@@ -1,0 +1,40 @@
+{
+ "sample": "signal",
+ "windows": [
+  0,
+  49
+ ],
+ "n_windows": 50,
+ "totals": {
+  "n35": 353,
+  "p1_LRT": 321,
+  "p1_prompt": 280,
+  "sp_exists": 322,
+  "sp_LRT": 307,
+  "sp_prompt": 258,
+  "particles": 235,
+  "particles_sp_LRT": 208,
+  "particles_p1_LRT": 223,
+  "particles_any_sp_LRT": 224,
+  "particles_any_p1_LRT": 228,
+  "all_particles_with_triplets": 803,
+  "all_particles_any_sp_LRT": 771,
+  "all_particles_any_p1_LRT": 775
+ },
+ "efficiency": {
+  "sp_level_LRT": 0.8696883852691218,
+  "sp_level_prompt": 0.7308781869688386,
+  "sp_triplet_exists": 0.9121813031161473,
+  "phase1_LRT": 0.9093484419263456,
+  "phase1_prompt": 0.7932011331444759,
+  "particle_sp_LRT": 0.8851063829787233,
+  "particle_phase1_LRT": 0.948936170212766,
+  "particle_any_seed_sp_LRT": 0.9531914893617022,
+  "particle_any_seed_phase1_LRT": 0.9702127659574468,
+  "all_particles_any_seed_sp_LRT": 0.9601494396014943,
+  "all_particles_any_seed_phase1_LRT": 0.9651307596513076
+ },
+ "sp_per_window": 20518.32,
+ "ec_ls_hits_per_window": 27308.52,
+ "seconds": 12.245481729507446
+}

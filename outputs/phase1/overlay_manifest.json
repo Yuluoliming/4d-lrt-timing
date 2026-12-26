@@ -1,0 +1,14 @@
+{
+ "pool_rows": 80601,
+ "shards": 11,
+ "events": 500,
+ "rows_used": 73438,
+ "rows_left": 7163,
+ "duplicate_keys": 0,
+ "N_mean": 200.528,
+ "K_mean": 146.876,
+ "K_over_N": 0.7324463416580228,
+ "f_nonempty": 0.7323,
+ "sha256": "0f7187dde30b9fb22be2e1f8ee055235b8e328719d9f2d6c85650793aef7db16",
+ "file": "data\\phase1\\overlay_manifest.npz"
+}

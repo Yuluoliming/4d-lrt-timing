@@ -1,0 +1,42 @@
+# Large data, environments, caches, and OS artifacts
+.wsl/
+.venv/
+.cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+data/
+*.parquet
+*.npz
+*.npy
+*.root
+*.hepmc3
+*.vhdx
+*.tar
+*.tar.*
+*.zip
+*.7z
+*.log
+*.tmp*
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# Private working notes / internal drafts
+prompts/
+reviews/
+.agents/
+project2_proposal_*.md
+*internal_notes*.md
+*.bak
+.DS_Store
+Thumbs.db

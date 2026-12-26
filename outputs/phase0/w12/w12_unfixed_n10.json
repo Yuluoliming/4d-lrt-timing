@@ -1,0 +1,1028 @@
+{
+ "run_dir": "data\\phase0\\w12_hp_pu0_unfixed_n10",
+ "A_events_signal.hepmc3": {
+  "file": "events_signal.hepmc3",
+  "events": 10,
+  "n_s": 20,
+  "s_status_counts": {
+   "22": 20
+  },
+  "s_decay_channels": {
+   "[5, 5]": 20
+  },
+  "s_prod_minus_pv_mm_max": 5.312397699308442e-11,
+  "s_L_mean_mm": 473.12492062595777,
+  "s_L_q": {
+   "p0": 9.449032144801793,
+   "p10": 19.944739304395927,
+   "p25": 53.41705622168061,
+   "p50": 119.11137198881377,
+   "p75": 263.75452341747564,
+   "p90": 1242.9373041314907,
+   "p100": 4048.4330092695964
+  },
+  "s_Lxy_q": {
+   "p0": 2.110377908158403,
+   "p10": 4.261561613110344,
+   "p25": 11.50021295167529,
+   "p50": 22.652527871634582,
+   "p75": 68.46396109891077,
+   "p90": 142.00624788731255,
+   "p100": 232.34096528473034
+  },
+  "s_Lxy_gt100_frac": 0.2,
+  "s_ctau_mean_mm": 102.53265586897278,
+  "n_b_weak": 42,
+  "b_weak_with_s_ancestor": 40,
+  "b_weak_r_from_pv_q": {
+   "p0": 0.0,
+   "p10": 17.187861915146808,
+   "p25": 50.84558535075549,
+   "p50": 117.11579947069633,
+   "p75": 244.45864997905153,
+   "p90": 1188.0533686675885,
+   "p100": 4048.433009269649
+  },
+  "b_weak_frac_r_gt_1mm": 0.9523809523809523,
+  "b_weak_resid_to_s_decay_q": {
+   "p0": 0.0,
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "p100": 0.0
+  }
+ },
+ "A_merged_events.hepmc3": {
+  "file": "merged_events.hepmc3",
+  "events": 10,
+  "n_s": 20,
+  "s_status_counts": {
+   "22": 20
+  },
+  "s_decay_channels": {
+   "[5, 5]": 20
+  },
+  "s_prod_minus_pv_mm_max": 5.312231130966327e-11,
+  "s_L_mean_mm": 473.12492062595777,
+  "s_L_q": {
+   "p0": 9.449032144801793,
+   "p10": 19.944739304395927,
+   "p25": 53.41705622168062,
+   "p50": 119.11137198881377,
+   "p75": 263.75452341747564,
+   "p90": 1242.9373041314907,
+   "p100": 4048.4330092695964
+  },
+  "s_Lxy_q": {
+   "p0": 2.1103779081584033,
+   "p10": 4.261561613110343,
+   "p25": 11.50021295167529,
+   "p50": 22.652527871634582,
+   "p75": 68.46396109891077,
+   "p90": 142.00624788731258,
+   "p100": 232.34096528473037
+  },
+  "s_Lxy_gt100_frac": 0.2,
+  "s_ctau_mean_mm": 102.53265586897278,
+  "n_b_weak": 42,
+  "b_weak_with_s_ancestor": 40,
+  "b_weak_r_from_pv_q": {
+   "p0": 0.0,
+   "p10": 17.187861915146808,
+   "p25": 50.84558535075549,
+   "p50": 117.11579947069633,
+   "p75": 244.4586499790515,
+   "p90": 1188.0533686675885,
+   "p100": 4048.433009269649
+  },
+  "b_weak_frac_r_gt_1mm": 0.9523809523809523,
+  "b_weak_resid_to_s_decay_q": {
+   "p0": 0.0,
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0,
+   "p90": 0.0,
+   "p100": 0.0
+  }
+ },
+ "B_edm4hep": {
+  "file": "edm4hep.root",
+  "events": 10,
+  "n_s": 20,
+  "n_b_genstatus2": 66,
+  "b_with_s_ancestor": 64,
+  "b_r_from_pv_q": {
+   "p0": 0.0,
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 47.790740080352315,
+   "p90": 203.11965016888647,
+   "p100": 4048.433009269649
+  },
+  "b_r_from_pv_max": 4048.433009269649,
+  "b_dt_from_pv_absmax_ns": 13.51430694758892,
+  "b_frac_r_gt_1mm": 0.36363636363636365,
+  "b_resid_to_s_endpoint_q": {
+   "p0": 0.0,
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 44.73589480994914,
+   "p75": 144.31664711962418,
+   "p90": 725.940493697834,
+   "p100": 4048.433009269649
+  },
+  "b_resid_to_s_endpoint_median": 44.73589480994914,
+  "b_resid_to_s_endpoint_max": 4048.433009269649,
+  "s_in_edm4hep_L_q": {
+   "p0": 9.449032144801793,
+   "p10": 19.944739304395927,
+   "p25": 53.41705622168062,
+   "p50": 119.11137198881377,
+   "p75": 263.75452341747564,
+   "p90": 1242.9373041314907,
+   "p100": 4048.4330092695964
+  },
+  "s_L_mean": 473.12492062595777,
+  "s_Lxy_q": {
+   "p0": 2.1103779081584033,
+   "p10": 4.261561613110343,
+   "p25": 11.50021295167529,
+   "p50": 22.652527871634582,
+   "p75": 68.46396109891077,
+   "p90": 142.00624788731258,
+   "p100": 232.34096528473037
+  },
+  "s_Lxy_gt100_frac": 0.2,
+  "b_from_pv_L_mean": 206.08978960513167
+ },
+ "B_edm4hep_b_records": [
+  {
+   "evt": 0,
+   "pdg": 521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": false
+  },
+  {
+   "evt": 0,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": false
+  },
+  {
+   "evt": 0,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 79.43946159293193,
+   "s_L": 79.43946159292778
+  },
+  {
+   "evt": 0,
+   "pdg": 511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 79.43946159293193,
+   "s_L": 79.43946159292778
+  },
+  {
+   "evt": 0,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 725.940493697834,
+   "s_L": 725.9404936978299
+  },
+  {
+   "evt": 0,
+   "pdg": 523,
+   "simStatus": 0,
+   "r_from_pv": 725.940493697834,
+   "rxy_from_pv": 27.521841393413723,
+   "dt_from_pv": 2.491272062063217,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 725.9404936978299
+  },
+  {
+   "evt": 0,
+   "pdg": 521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 725.940493697834,
+   "s_L": 725.9404936978299
+  },
+  {
+   "evt": 1,
+   "pdg": 533,
+   "simStatus": 0,
+   "r_from_pv": 17.187861915146808,
+   "rxy_from_pv": 12.11663162905601,
+   "dt_from_pv": 0.07504738494753838,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 17.187861915146737
+  },
+  {
+   "evt": 1,
+   "pdg": -513,
+   "simStatus": 0,
+   "r_from_pv": 17.187861915146808,
+   "rxy_from_pv": 12.11663162905601,
+   "dt_from_pv": 0.07504738494753838,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 17.187861915146737
+  },
+  {
+   "evt": 1,
+   "pdg": 531,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 17.187861915146808,
+   "s_L": 17.187861915146737
+  },
+  {
+   "evt": 1,
+   "pdg": -523,
+   "simStatus": 0,
+   "r_from_pv": 50.84558535075549,
+   "rxy_from_pv": 48.24601126538822,
+   "dt_from_pv": 0.34154805168509483,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 50.84558535075544
+  },
+  {
+   "evt": 1,
+   "pdg": 521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 50.84558535075549,
+   "s_L": 50.84558535075544
+  },
+  {
+   "evt": 1,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 17.187861915146808,
+   "s_L": 17.187861915146737
+  },
+  {
+   "evt": 1,
+   "pdg": -521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 50.84558535075549,
+   "s_L": 50.84558535075544
+  },
+  {
+   "evt": 2,
+   "pdg": -513,
+   "simStatus": 0,
+   "r_from_pv": 140.55437615740126,
+   "rxy_from_pv": 17.896720601299734,
+   "dt_from_pv": 0.5315996259450912,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 140.5543761573965
+  },
+  {
+   "evt": 2,
+   "pdg": 523,
+   "simStatus": 0,
+   "r_from_pv": 140.55437615740126,
+   "rxy_from_pv": 17.896720601299734,
+   "dt_from_pv": 0.5315996259450912,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 140.5543761573965
+  },
+  {
+   "evt": 2,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 140.55437615740126,
+   "s_L": 140.5543761573965
+  },
+  {
+   "evt": 2,
+   "pdg": 521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 140.55437615740126,
+   "s_L": 140.5543761573965
+  },
+  {
+   "evt": 2,
+   "pdg": -523,
+   "simStatus": 0,
+   "r_from_pv": 121.10694450693788,
+   "rxy_from_pv": 19.91541787838239,
+   "dt_from_pv": 0.41557788848876953,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 121.10694450693305
+  },
+  {
+   "evt": 2,
+   "pdg": 521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 121.10694450693788,
+   "s_L": 121.10694450693305
+  },
+  {
+   "evt": 2,
+   "pdg": -521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 121.10694450693788,
+   "s_L": 121.10694450693305
+  },
+  {
+   "evt": 3,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 244.4586499790515,
+   "s_L": 244.45864997899838
+  },
+  {
+   "evt": 3,
+   "pdg": 511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 244.4586499790515,
+   "s_L": 244.45864997899838
+  },
+  {
+   "evt": 3,
+   "pdg": -533,
+   "simStatus": 0,
+   "r_from_pv": 4048.433009269649,
+   "rxy_from_pv": 135.02620998015766,
+   "dt_from_pv": 13.51430694758892,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 4048.4330092695964
+  },
+  {
+   "evt": 3,
+   "pdg": 523,
+   "simStatus": 0,
+   "r_from_pv": 4048.433009269649,
+   "rxy_from_pv": 135.02620998015766,
+   "dt_from_pv": 13.51430694758892,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 4048.4330092695964
+  },
+  {
+   "evt": 3,
+   "pdg": -531,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 4048.433009269649,
+   "s_L": 4048.4330092695964
+  },
+  {
+   "evt": 3,
+   "pdg": 521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 4048.433009269649,
+   "s_L": 4048.4330092695964
+  },
+  {
+   "evt": 4,
+   "pdg": -513,
+   "simStatus": 0,
+   "r_from_pv": 1736.8927233068528,
+   "rxy_from_pv": 204.82658905171445,
+   "dt_from_pv": 6.183017157018185,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 1736.8927233068387
+  },
+  {
+   "evt": 4,
+   "pdg": 511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 1736.8927233068528,
+   "s_L": 1736.8927233068387
+  },
+  {
+   "evt": 4,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 9.449032144815991,
+   "s_L": 9.449032144801793
+  },
+  {
+   "evt": 4,
+   "pdg": 533,
+   "simStatus": 0,
+   "r_from_pv": 9.449032144815991,
+   "rxy_from_pv": 2.3873069832719875,
+   "dt_from_pv": 0.03312159143388271,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 9.449032144801793
+  },
+  {
+   "evt": 4,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 1736.8927233068528,
+   "s_L": 1736.8927233068387
+  },
+  {
+   "evt": 4,
+   "pdg": 531,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 9.449032144815991,
+   "s_L": 9.449032144801793
+  },
+  {
+   "evt": 5,
+   "pdg": -513,
+   "simStatus": 0,
+   "r_from_pv": 203.11965016888647,
+   "rxy_from_pv": 102.81494402836269,
+   "dt_from_pv": 0.9010062143206596,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 203.11965016888453
+  },
+  {
+   "evt": 5,
+   "pdg": 523,
+   "simStatus": 0,
+   "r_from_pv": 203.11965016888647,
+   "rxy_from_pv": 102.81494402836269,
+   "dt_from_pv": 0.9010062143206596,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 203.11965016888453
+  },
+  {
+   "evt": 5,
+   "pdg": -513,
+   "simStatus": 0,
+   "r_from_pv": 117.11579947069633,
+   "rxy_from_pv": 59.76621527275956,
+   "dt_from_pv": 0.5586748644709587,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 117.11579947069448
+  },
+  {
+   "evt": 5,
+   "pdg": 533,
+   "simStatus": 0,
+   "r_from_pv": 117.11579947069633,
+   "rxy_from_pv": 59.76621527275956,
+   "dt_from_pv": 0.5586748644709587,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 117.11579947069448
+  },
+  {
+   "evt": 5,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 203.11965016888647,
+   "s_L": 203.11965016888453
+  },
+  {
+   "evt": 5,
+   "pdg": 521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 203.11965016888647,
+   "s_L": 203.11965016888453
+  },
+  {
+   "evt": 5,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 117.11579947069633,
+   "s_L": 117.11579947069448
+  },
+  {
+   "evt": 5,
+   "pdg": 531,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 117.11579947069633,
+   "s_L": 117.11579947069448
+  },
+  {
+   "evt": 6,
+   "pdg": -523,
+   "simStatus": 0,
+   "r_from_pv": 38.62620426914278,
+   "rxy_from_pv": 2.1103779081583847,
+   "dt_from_pv": 0.13314247783273458,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 38.6262042691422
+  },
+  {
+   "evt": 6,
+   "pdg": 513,
+   "simStatus": 0,
+   "r_from_pv": 38.62620426914278,
+   "rxy_from_pv": 2.1103779081583847,
+   "dt_from_pv": 0.13314247783273458,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 38.6262042691422
+  },
+  {
+   "evt": 6,
+   "pdg": -521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 321.6421437329079,
+   "s_L": 321.64214373290736
+  },
+  {
+   "evt": 6,
+   "pdg": 513,
+   "simStatus": 0,
+   "r_from_pv": 321.6421437329079,
+   "rxy_from_pv": 67.32198449800278,
+   "dt_from_pv": 1.0944777494296432,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 321.64214373290736
+  },
+  {
+   "evt": 6,
+   "pdg": -521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 38.62620426914278,
+   "s_L": 38.6262042691422
+  },
+  {
+   "evt": 6,
+   "pdg": 511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 38.62620426914278,
+   "s_L": 38.6262042691422
+  },
+  {
+   "evt": 6,
+   "pdg": 511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 321.6421437329079,
+   "s_L": 321.64214373290736
+  },
+  {
+   "evt": 7,
+   "pdg": -533,
+   "simStatus": 0,
+   "r_from_pv": 87.91552591102133,
+   "rxy_from_pv": 9.650956919533169,
+   "dt_from_pv": 0.3108980655670166,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 87.91552591101993
+  },
+  {
+   "evt": 7,
+   "pdg": 513,
+   "simStatus": 0,
+   "r_from_pv": 87.91552591102133,
+   "rxy_from_pv": 9.650956919533169,
+   "dt_from_pv": 0.3108980655670166,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 87.91552591101993
+  },
+  {
+   "evt": 7,
+   "pdg": -531,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 87.91552591102133,
+   "s_L": 87.91552591101993
+  },
+  {
+   "evt": 7,
+   "pdg": 511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 87.91552591102133,
+   "s_L": 87.91552591101993
+  },
+  {
+   "evt": 7,
+   "pdg": 521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 54.2742131786571,
+   "s_L": 54.27421317865568
+  },
+  {
+   "evt": 7,
+   "pdg": -521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 54.2742131786571,
+   "s_L": 54.27421317865568
+  },
+  {
+   "evt": 8,
+   "pdg": -523,
+   "simStatus": 0,
+   "r_from_pv": 1188.0533686675885,
+   "rxy_from_pv": 232.34096528473444,
+   "dt_from_pv": 4.007272779941559,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 1188.0533686675624
+  },
+  {
+   "evt": 8,
+   "pdg": 531,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 1188.0533686675885,
+   "s_L": 1188.0533686675624
+  },
+  {
+   "evt": 8,
+   "pdg": -521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 1188.0533686675885,
+   "s_L": 1188.0533686675624
+  },
+  {
+   "evt": 8,
+   "pdg": 5122,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 155.60346000629292,
+   "s_L": 155.60346000626657
+  },
+  {
+   "evt": 8,
+   "pdg": 521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 155.60346000629292,
+   "s_L": 155.60346000626657
+  },
+  {
+   "evt": 9,
+   "pdg": -521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 101.58885017848488,
+   "s_L": 101.58885017848412
+  },
+  {
+   "evt": 9,
+   "pdg": 513,
+   "simStatus": 0,
+   "r_from_pv": 101.58885017848488,
+   "rxy_from_pv": 71.88989090163602,
+   "dt_from_pv": 0.5968483164906502,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 101.58885017848412
+  },
+  {
+   "evt": 9,
+   "pdg": 511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 101.58885017848488,
+   "s_L": 101.58885017848412
+  },
+  {
+   "evt": 9,
+   "pdg": -513,
+   "simStatus": 0,
+   "r_from_pv": 20.25105901431275,
+   "rxy_from_pv": 5.908098456225934,
+   "dt_from_pv": 0.1451571211218834,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 20.251059014312503
+  },
+  {
+   "evt": 9,
+   "pdg": 523,
+   "simStatus": 0,
+   "r_from_pv": 20.25105901431275,
+   "rxy_from_pv": 5.908098456225934,
+   "dt_from_pv": 0.1451571211218834,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 0.0,
+   "s_L": 20.251059014312503
+  },
+  {
+   "evt": 9,
+   "pdg": -511,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 20.25105901431275,
+   "s_L": 20.251059014312503
+  },
+  {
+   "evt": 9,
+   "pdg": 521,
+   "simStatus": 0,
+   "r_from_pv": 0.0,
+   "rxy_from_pv": 0.0,
+   "dt_from_pv": 0.0,
+   "has_s_ancestor": true,
+   "resid_to_s_endpoint": 20.25105901431275,
+   "s_L": 20.251059014312503
+  }
+ ],
+ "D_edm4hep_first_hit": {
+  "definition": "generatorStatus==1, |q|>0, pT>1 GeV, |eta|<1, >=1 tracker SimHit; first barrel layer by SimHit radius",
+  "n": 126,
+  "first_hit_frac": {
+   "P1": 0.9365079365079365,
+   "P2": 0.0,
+   "P3": 0.007936507936507936,
+   "P4": 0.007936507936507936,
+   "SS1": 0.007936507936507936,
+   "other": 0.03968253968253968
+  },
+  "first_hit_counts": {
+   "P1": 118,
+   "P2": 0,
+   "P3": 1,
+   "P4": 1,
+   "SS1": 1,
+   "other": 5
+  },
+  "per_event_counts": [
+   [
+    4,
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    9,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    10,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    11,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    8,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    24,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    5,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    9,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    32,
+    0,
+    0,
+    1,
+    0,
+    3
+   ]
+  ],
+  "r_prod_q": {
+   "p0": 0.007576111160580155,
+   "p10": 0.009339872107030758,
+   "p25": 0.014736014838848226,
+   "p50": 0.016312711684337726,
+   "p75": 0.42579557569557325,
+   "p90": 2.41865702085924,
+   "p100": 510.21996273333684
+  }
+ },
+ "C_parquet": {
+  "events": 10,
+  "n_hs_primary_charged": 42,
+  "first_hit_frac": {
+   "P1": 1.0,
+   "P2": 0.0,
+   "P3": 0.0,
+   "P4": 0.0,
+   "SS1": 0.0,
+   "other": 0.0
+  },
+  "first_hit_counts": {
+   "P1": 42,
+   "P2": 0,
+   "P3": 0,
+   "P4": 0,
+   "SS1": 0,
+   "other": 0
+  },
+  "n_b_hadrons_parquet": 66,
+  "b_parquet_dist_from_pv_max": 4048.4331178036696,
+  "b_parquet_dist_from_pv_q": {
+   "p0": 0.0,
+   "p10": 0.0,
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 47.790741054673234,
+   "p90": 203.11965274385275,
+   "p100": 4048.4331178036696
+  }
+ }
+}

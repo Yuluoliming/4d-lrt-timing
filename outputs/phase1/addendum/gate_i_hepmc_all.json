@@ -1,0 +1,48 @@
+{
+ "n_events": 500,
+ "n_b_with_s_ancestor": 3349,
+ "n_exact_zero": 3345,
+ "n_ge_tolerance": 4,
+ "max_mm": 0.004309828008677066,
+ "tolerance_mm": 0.001,
+ "exceptions": [
+  {
+   "block": 2,
+   "event_index": 27,
+   "hepmc_id": 2493,
+   "pdg": 5222,
+   "resid_mm": 0.004309828008677066
+  },
+  {
+   "block": 2,
+   "event_index": 27,
+   "hepmc_id": 2503,
+   "pdg": 513,
+   "resid_mm": 0.004309828008677066
+  },
+  {
+   "block": 2,
+   "event_index": 27,
+   "hepmc_id": 2512,
+   "pdg": 5122,
+   "resid_mm": 0.004309828008677066
+  },
+  {
+   "block": 2,
+   "event_index": 27,
+   "hepmc_id": 2521,
+   "pdg": 511,
+   "resid_mm": 0.004309828008677066
+  }
+ ],
+ "events_with_status72": 84,
+ "per_event_max_nonzero": [
+  {
+   "block": 2,
+   "event_index": 27,
+   "n_b": 7,
+   "n_status72": 7,
+   "max_resid_mm": 0.004309828008677066
+  }
+ ]
+}

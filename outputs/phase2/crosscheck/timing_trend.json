@@ -1,0 +1,31 @@
+{
+ "rule": "accept a rerun if max(chain time / trend) <= 1.25 over 20 runs",
+ "limit": 1.25,
+ "coef": [
+  -17.123780997214524,
+  0.5757729632370497,
+  0.5757729632378796,
+  -0.0022565621892391974
+ ],
+ "terms": "log t = c0 + c1 log(triplets) + c2 log(links) + c3 log(triplets)^2",
+ "clean_controls": [
+  "S0",
+  "S0_true_along",
+  "S2_50",
+  "S3a",
+  "S3b",
+  "S4",
+  "S5_center",
+  "S5",
+  "S0_gate",
+  "P50_gate",
+  "S3b_gate",
+  "G100_gate",
+  "S3b_k4.0",
+  "S3b_k5.0",
+  "S4_k4.0"
+ ],
+ "clean_rel_min": 0.9238384200131209,
+ "clean_rel_max": 1.1595871787310192,
+ "n": 300
+}

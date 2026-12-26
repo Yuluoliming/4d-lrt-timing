@@ -1,0 +1,33 @@
+{
+ "rule": "truth: integers and NaN positions identical, finite floats rel <= 1e-9; controls: compare_npz",
+ "truth_compared": 250,
+ "truth_bit_identical": 79,
+ "truth_copied": 0,
+ "truth_float_diffs": {
+  "eta": {
+   "windows": 160,
+   "values": 415,
+   "max_rel": 2.388256724479265e-16
+  },
+  "d0": {
+   "windows": 84,
+   "values": 123,
+   "max_rel": 4.317879693480244e-11
+  },
+  "abs_d0": {
+   "windows": 84,
+   "values": 123,
+   "max_rel": 4.317879693480244e-11
+  },
+  "z0": {
+   "windows": 29,
+   "values": 33,
+   "max_rel": 8.670134429128746e-13
+  }
+ },
+ "controls_moved": 0,
+ "controls_already_merged": 3400,
+ "controls_on_both_hosts": [],
+ "problems": [],
+ "controls_from_mac": 3400
+}

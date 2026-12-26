@@ -1,0 +1,4936 @@
+{
+ "pairs": {
+  "g400/G100_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/P50_gate.npz": {
+   "agree": false,
+   "differences": [
+    "full-LRT/fit float"
+   ],
+   "max_rel_float": 1.1125641198516374e-07,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g400/S0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S0_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S0_hw2.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S0_true_along.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S2_50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S3a.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S3b.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S3b_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S3b_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S3b_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S3b_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S3b_t5x_flag.npz": {
+   "agree": false,
+   "differences": [
+    "full-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 1.0154359464528132e-07,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g400/S4.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S4_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S4_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S5.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S5_center.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S5_jit50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S5_jit50_recal.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S5_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S5_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S5_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S5_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S5_tail500.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/S5_tail500_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g400/truth.npz": {
+   "agree": true
+  },
+  "g401/G100_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/P50_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S0_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S0_hw2.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S0_true_along.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S2_50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S3a.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S3b.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S3b_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S3b_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S3b_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S3b_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S3b_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S4.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S4_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S4_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S5.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S5_center.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S5_jit50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S5_jit50_recal.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S5_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S5_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S5_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S5_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S5_tail500.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/S5_tail500_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g401/truth.npz": {
+   "agree": true
+  },
+  "g402/G100_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/P50_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S0_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S0_hw2.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S0_true_along.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S2_50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S3a.npz": {
+   "agree": false,
+   "differences": [
+    "full-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 7.781182563894986e-08,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g402/S3b.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S3b_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S3b_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S3b_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S3b_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S3b_t5x_flag.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/fit float"
+   ],
+   "max_rel_float": 1.0310452891798498e-07,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g402/S4.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S4_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S4_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S5.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S5_center.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S5_jit50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S5_jit50_recal.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S5_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S5_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S5_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S5_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S5_tail500.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/S5_tail500_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g402/truth.npz": {
+   "agree": true
+  },
+  "g403/G100_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/P50_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S0_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S0_hw2.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S0_true_along.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S2_50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S3a.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S3b.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S3b_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S3b_k4.0.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/fit float"
+   ],
+   "max_rel_float": 2.8119741169030436e-07,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 4.0,
+   "cut_flips": 0
+  },
+  "g403/S3b_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S3b_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S3b_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S4.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S4_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S4_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S5.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S5_center.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S5_jit50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S5_jit50_recal.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S5_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S5_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S5_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S5_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S5_tail500.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/S5_tail500_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g403/truth.npz": {
+   "agree": true
+  },
+  "g404/G100_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/P50_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S0_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S0_hw2.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S0_true_along.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S2_50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S3a.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S3b.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S3b_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S3b_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S3b_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S3b_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S3b_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S4.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S4_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S4_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S5.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S5_center.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S5_jit50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S5_jit50_recal.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S5_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S5_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S5_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S5_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S5_tail500.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/S5_tail500_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g404/truth.npz": {
+   "agree": true
+  },
+  "g405/G100_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/P50_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S0_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S0_hw2.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S0_true_along.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S2_50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S3a.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S3b.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S3b_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S3b_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S3b_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S3b_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S3b_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S4.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S4_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S4_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S5.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S5_center.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S5_jit50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S5_jit50_recal.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S5_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S5_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S5_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S5_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S5_tail500.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/S5_tail500_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g405/truth.npz": {
+   "agree": true
+  },
+  "g406/G100_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/P50_gate.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 8.237692352175846e-08,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g406/S0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S0_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S0_hw2.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S0_true_along.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S2_50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S3a.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S3b.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S3b_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S3b_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S3b_k5.0.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 8.237692352175846e-08,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g406/S3b_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S3b_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S4.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S4_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S4_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S5.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S5_center.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S5_jit50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S5_jit50_recal.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S5_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S5_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S5_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S5_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S5_tail500.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/S5_tail500_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g406/truth.npz": {
+   "agree": true
+  },
+  "g407/G100_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/P50_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S0_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S0_hw2.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S0_true_along.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S2_50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S3a.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S3b.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S3b_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S3b_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S3b_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S3b_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S3b_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S4.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S4_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S4_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S5.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S5_center.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S5_jit50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S5_jit50_recal.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S5_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S5_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S5_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S5_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S5_tail500.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/S5_tail500_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g407/truth.npz": {
+   "agree": true
+  },
+  "g408/G100_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/P50_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S0_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S0_hw2.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S0_true_along.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S2_50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S3a.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 9.349759739223981e-08,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g408/S3b.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 9.349759739223981e-08,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g408/S3b_gate.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 9.349759739223981e-08,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g408/S3b_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S3b_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S3b_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S3b_t5x_flag.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 9.349759739223981e-08,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g408/S4.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/fit float"
+   ],
+   "max_rel_float": 1.0527767513204452e-07,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g408/S4_k4.0.npz": {
+   "agree": false,
+   "differences": [
+    "full-LRT/fit float"
+   ],
+   "max_rel_float": 1.0527767513204452e-07,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g408/S4_k5.0.npz": {
+   "agree": false,
+   "differences": [
+    "full-LRT/fit float"
+   ],
+   "max_rel_float": 1.0527767513204452e-07,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g408/S5.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S5_center.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S5_jit50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S5_jit50_recal.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S5_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S5_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S5_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S5_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S5_tail500.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g408/S5_tail500_flag.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 9.349759739223981e-08,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g408/truth.npz": {
+   "agree": true
+  },
+  "g409/G100_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/P50_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S0_gate.npz": {
+   "agree": false,
+   "differences": [
+    "full-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 9.270674206073367e-08,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g409/S0_hw2.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S0_true_along.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S2_50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Windows-AMD64"
+   ],
+   "threads": [
+    16,
+    16
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S3a.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S3b.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S3b_gate.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S3b_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S3b_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S3b_t5x.npz": {
+   "agree": false,
+   "differences": [
+    "residual-LRT/chi2ndf float"
+   ],
+   "max_rel_float": 7.74137430915008e-08,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 1,
+   "max_ulp": 1.0,
+   "cut_flips": 0
+  },
+  "g409/S3b_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S4.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S4_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S4_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S5.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S5_center.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S5_jit50.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S5_jit50_recal.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S5_k4.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S5_k5.0.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S5_t5x.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S5_t5x_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S5_tail500.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/S5_tail500_flag.npz": {
+   "agree": true,
+   "differences": [],
+   "max_rel_float": 0.0,
+   "hosts": [
+    "Windows-AMD64",
+    "Darwin-arm64"
+   ],
+   "threads": [
+    16,
+    8
+   ],
+   "int_and_counts_agree": true,
+   "n_float_values_differ": 0,
+   "max_ulp": 0.0,
+   "cut_flips": 0
+  },
+  "g409/truth.npz": {
+   "agree": true
+  }
+ },
+ "summary": {
+  "G100_gate": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "P50_gate": {
+   "windows": 10,
+   "agree": 8,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 1.1125641198516374e-07
+  },
+  "S0": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S0_gate": {
+   "windows": 10,
+   "agree": 9,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 9.270674206073367e-08
+  },
+  "S0_hw2": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S0_true_along": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S2_50": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S3a": {
+   "windows": 10,
+   "agree": 8,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 9.349759739223981e-08
+  },
+  "S3b": {
+   "windows": 10,
+   "agree": 9,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 9.349759739223981e-08
+  },
+  "S3b_gate": {
+   "windows": 10,
+   "agree": 9,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 9.349759739223981e-08
+  },
+  "S3b_k4.0": {
+   "windows": 10,
+   "agree": 9,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 2.8119741169030436e-07
+  },
+  "S3b_k5.0": {
+   "windows": 10,
+   "agree": 9,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 8.237692352175846e-08
+  },
+  "S3b_t5x": {
+   "windows": 10,
+   "agree": 9,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 7.74137430915008e-08
+  },
+  "S3b_t5x_flag": {
+   "windows": 10,
+   "agree": 7,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 1.0310452891798498e-07
+  },
+  "S4": {
+   "windows": 10,
+   "agree": 9,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 1.0527767513204452e-07
+  },
+  "S4_k4.0": {
+   "windows": 10,
+   "agree": 9,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 1.0527767513204452e-07
+  },
+  "S4_k5.0": {
+   "windows": 10,
+   "agree": 9,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 1.0527767513204452e-07
+  },
+  "S5": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S5_center": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S5_jit50": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S5_jit50_recal": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S5_k4.0": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S5_k5.0": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S5_t5x": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S5_t5x_flag": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S5_tail500": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 0.0
+  },
+  "S5_tail500_flag": {
+   "windows": 10,
+   "agree": 9,
+   "hosts": [
+    "Darwin-arm64",
+    "Windows-AMD64"
+   ],
+   "max_rel_float": 9.349759739223981e-08
+  },
+  "truth": {
+   "windows": 10,
+   "agree": 10,
+   "hosts": [],
+   "max_rel_float": 0.0
+  }
+ },
+ "all_agree": false,
+ "registered": {
+  "rule": "prereg production.cross_host: g = 400, 401 of S3b and S5; integer arrays identical, floats within 1e-9 relative, meta counts equal",
+  "pairs": {
+   "g400/S3b.npz": true,
+   "g400/S5.npz": true,
+   "g401/S3b.npz": true,
+   "g401/S5.npz": true
+  },
+  "hosts_differ": {
+   "g400/S3b.npz": true,
+   "g400/S5.npz": true,
+   "g401/S3b.npz": true,
+   "g401/S5.npz": true
+  }
+ },
+ "registered_agree": true,
+ "extended": {
+  "n_pairs": 270,
+  "strict_agree": 253,
+  "float_only_differences": 17,
+  "int_and_counts_agree_all": true,
+  "float_values_differ": 17,
+  "max_ulp": 4.0,
+  "max_rel_float": 2.8119741169030436e-07,
+  "cut_flips": 0,
+  "cut_flips_unknown": 0
+ },
+ "n_pairs": 280,
+ "n_cross_host_pairs": 240
+}

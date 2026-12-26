@@ -1,0 +1,179 @@
+diff --git a/Tests/UnitTests/Core/Seeding/CMakeLists.txt b/Tests/UnitTests/Core/Seeding/CMakeLists.txt
+index 32a69ff..d2b22ce 100644
+--- a/Tests/UnitTests/Core/Seeding/CMakeLists.txt
++++ b/Tests/UnitTests/Core/Seeding/CMakeLists.txt
+@@ -10,6 +10,7 @@ add_unittest(SpacePointKalmanFilter SpacePointKalmanFilterTests.cpp)
+ add_unittest(SpacePointGridPhiBinning SpacePointGridPhiBinningTests.cpp)
+ add_unittest(SortByCotTheta SortByCotThetaTests.cpp)
+ add_unittest(DoubletSeedFinder DoubletSeedFinderTests.cpp)
++add_unittest(SeedFinderTimeCut SeedFinderTimeCutTests.cpp)
+ 
+ if(ACTS_BUILD_PLUGIN_ROOT)
+     add_unittest(FastStrawLineFitTests FastStrawLineFitTests.cpp)
+diff --git a/Tests/UnitTests/Core/Seeding/SeedFinderTimeCutTests.cpp b/Tests/UnitTests/Core/Seeding/SeedFinderTimeCutTests.cpp
+new file mode 100644
+index 0000000..ed9f02a
+--- /dev/null
++++ b/Tests/UnitTests/Core/Seeding/SeedFinderTimeCutTests.cpp
+@@ -0,0 +1,161 @@
++// This file is part of the ACTS project.
++//
++// Copyright (C) 2016 CERN for the benefit of the ACTS project
++//
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at https://mozilla.org/MPL/2.0/.
++
++#include <boost/test/unit_test.hpp>
++
++#include "Acts/Definitions/Units.hpp"
++#include "Acts/EventData/SpacePointContainer.hpp"
++#include "Acts/Seeding/DoubletSeedFinder.hpp"
++#include "Acts/Seeding/TripletSeedFinder.hpp"
++
++#include <cmath>
++#include <cstddef>
++#include <limits>
++#include <vector>
++
++using namespace Acts::UnitLiterals;
++
++namespace Acts::Test {
++
++namespace {
++
++constexpr float kCotTheta = 0.5f;
++constexpr float kSigmaT = 0.03_ns;
++constexpr float kNaN = std::numeric_limits<float>::quiet_NaN();
++
++// Space point at radius `r` on a straight line from the origin, with the time
++// of an outgoing particle at the speed of light shifted by `dt`. A NaN `dt`
++// gives a space point without a time, as the default of the time column.
++void addSpacePoint(SpacePointContainer& container, float r, float dt,
++                   float varianceT = kSigmaT * kSigmaT) {
++  auto sp = container.createSpacePoint();
++  const float z = kCotTheta * r;
++  sp.xy() = {r, 0};
++  sp.zr() = {z, r};
++  sp.varianceZ() = 0.01_mm;
++  sp.varianceR() = 0.01_mm;
++  sp.time() = std::hypot(r, z) + dt;
++  sp.varianceT() = varianceT;
++}
++
++// Bottom (r = 100 mm), middle (200 mm) and top (300 mm) space points; only
++// the top one is varied
++SpacePointContainer makeTriplet(float dtTop,
++                                float varianceTTop = kSigmaT * kSigmaT) {
++  SpacePointContainer container(
++      SpacePointColumns::PackedXY | SpacePointColumns::PackedZR |
++      SpacePointColumns::VarianceZ | SpacePointColumns::VarianceR |
++      SpacePointColumns::Time | SpacePointColumns::VarianceT);
++  addSpacePoint(container, 100_mm, 0);
++  addSpacePoint(container, 200_mm, 0);
++  addSpacePoint(container, 300_mm, dtTop, varianceTTop);
++  return container;
++}
++
++// Doublets of the middle space point (index 1) with the candidate `index`
++DoubletsForMiddleSp findDoublets(const SpacePointContainer& container,
++                                 SpacePointIndex index, Direction direction,
++                                 bool useTime) {
++  DoubletSeedFinder::Config config;
++  config.candidateDirection = direction;
++  config.useTime = useTime;
++  const auto finder =
++      DoubletSeedFinder::create(DoubletSeedFinder::DerivedConfig(config, 2_T));
++  const ConstSpacePointProxy middle = container[1];
++  DoubletsForMiddleSp doublets;
++  finder->createDoublets(middle, DoubletSeedFinder::computeMiddleSpInfo(middle),
++                         container.range({index, index + 1}), doublets);
++  return doublets;
++}
++
++std::size_t countTopDoublets(const SpacePointContainer& container) {
++  return findDoublets(container, 2, Direction::Forward(), true).size();
++}
++
++// Triplet top candidates of the three space points with the time cut of the
++// triplet finder only (doublets without time)
++std::size_t countTriplets(const SpacePointContainer& container,
++                          bool sortedByCotTheta) {
++  const DoubletsForMiddleSp bottom =
++      findDoublets(container, 0, Direction::Backward(), false);
++  const DoubletsForMiddleSp top =
++      findDoublets(container, 2, Direction::Forward(), false);
++  BOOST_REQUIRE_EQUAL(bottom.size(), 1u);
++  BOOST_REQUIRE_EQUAL(top.size(), 1u);
++
++  TripletSeedFinder::Config config;
++  config.sortedByCotTheta = sortedByCotTheta;
++  config.useTime = true;
++  const auto finder =
++      TripletSeedFinder::create(TripletSeedFinder::DerivedConfig(config, 2_T));
++
++  std::size_t n = 0;
++  const auto count = [&n](const DoubletsForMiddleSp::Proxy& /*bottom*/,
++                          const TripletTopCandidates& candidates) {
++    n += candidates.size();
++  };
++  TripletSeedFinder::CandidatesCallback callback;
++  callback.connect(count);
++  TripletTopCandidates candidates;
++  if (sortedByCotTheta) {
++    std::vector<DoubletsForMiddleSp::IndexAndCotTheta> sortedBottom;
++    std::vector<DoubletsForMiddleSp::IndexAndCotTheta> sortedTop;
++    bottom.sortByCotTheta({0, bottom.size()}, sortedBottom);
++    top.sortByCotTheta({0, top.size()}, sortedTop);
++    finder->createTripletTopCandidates(
++        container, container[1], bottom.subset(sortedBottom),
++        top.subset(sortedTop), candidates, callback);
++  } else {
++    finder->createTripletTopCandidates(container, container[1], bottom.range(),
++                                       top.range(), candidates, callback);
++  }
++  return n;
++}
++
++}  // namespace
++
++BOOST_AUTO_TEST_SUITE(SeedingSuite)
++
++BOOST_AUTO_TEST_CASE(DoubletTimeCut) {
++  // timeCutNSigma = 5 on the combined resolution sqrt(2) * 30 ps = 42.4 ps
++  BOOST_CHECK_EQUAL(countTopDoublets(makeTriplet(0)), 1u);
++  BOOST_CHECK_EQUAL(countTopDoublets(makeTriplet(0.15_ns)), 1u);
++  BOOST_CHECK_EQUAL(countTopDoublets(makeTriplet(-0.15_ns)), 1u);
++  BOOST_CHECK_EQUAL(countTopDoublets(makeTriplet(0.25_ns)), 0u);
++  BOOST_CHECK_EQUAL(countTopDoublets(makeTriplet(-0.25_ns)), 0u);
++}
++
++BOOST_AUTO_TEST_CASE(TripletTimeCut) {
++  // chi2 of three times with 30 ps each; a top time off by dt gives
++  // chi2 = dt^2 / (1.5 sigma^2), timeChi2Max = 15: |dt| < 142 ps passes
++  for (const bool sorted : {false, true}) {
++    BOOST_CHECK_EQUAL(countTriplets(makeTriplet(0), sorted), 1u);
++    BOOST_CHECK_EQUAL(countTriplets(makeTriplet(0.12_ns), sorted), 1u);
++    BOOST_CHECK_EQUAL(countTriplets(makeTriplet(-0.12_ns), sorted), 1u);
++    BOOST_CHECK_EQUAL(countTriplets(makeTriplet(0.17_ns), sorted), 0u);
++    BOOST_CHECK_EQUAL(countTriplets(makeTriplet(-0.17_ns), sorted), 0u);
++  }
++}
++
++// A space point without a time (time and/or its variance NaN, the defaults of
++// the columns) passes the doublet time cut but fails the triplet time cut.
++// These checks pin the current behaviour; the intended one is open.
++BOOST_AUTO_TEST_CASE(MissingTimeDoubletPassesTripletFails) {
++  BOOST_CHECK_EQUAL(countTopDoublets(makeTriplet(kNaN)), 1u);
++  BOOST_CHECK_EQUAL(countTopDoublets(makeTriplet(0, kNaN)), 1u);
++  BOOST_CHECK_EQUAL(countTopDoublets(makeTriplet(kNaN, kNaN)), 1u);
++  for (const bool sorted : {false, true}) {
++    BOOST_CHECK_EQUAL(countTriplets(makeTriplet(kNaN), sorted), 0u);
++    BOOST_CHECK_EQUAL(countTriplets(makeTriplet(0, kNaN), sorted), 0u);
++    BOOST_CHECK_EQUAL(countTriplets(makeTriplet(kNaN, kNaN), sorted), 0u);
++  }
++}
++
++BOOST_AUTO_TEST_SUITE_END()
++
++}  // namespace Acts::Test

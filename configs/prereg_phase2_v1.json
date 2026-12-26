@@ -1,0 +1,1022 @@
+{
+ "name": "OFFSET-4D Phase 2 pre-registration",
+ "version": "phase2_v1",
+ "status": "FROZEN 2026-12-20T00:51:16-08:00 by the implementer on the user's instruction (Phase 2 tuning-freeze prompt, rulings of proposal v3.6). Test set = signal g = 400-499, ttbar events 50-99, slow-LLP windows 0-99: opened only by scripts/phase2/p23_produce.py, which checks this file's sha256, the frozen code hashes and CHAIN.",
+ "parent": {
+  "prereg": "configs/prereg_v3_1.json",
+  "prereg_sha256": "76b2e828a50b4d02078f45175cd3a95228d572e15d5995dcc13862efbc86ac95",
+  "phase1_metrics_sha256": "8542e34bba1f8ea8ed4621ef2c23b44c50f94451070a0ebfbf7bcbce6ace9bbf",
+  "inherits": "all v3.1 data-hygiene rules: row shuffle seed 20261218, OOT folding mod 25 ns, overlay 0.7323 non-empty normalisation without replacement, d0 from the analytic truth helix (never perigee_d0), CRN time draws and event keys, bootstrap seed [20261218, 0xB007] with 1000 resamples"
+ },
+ "deviations_from_v3_1": [
+  {
+   "item": "data_hygiene.long_strips_1d.geometry_and_fit",
+   "v3_1": "long strips are 1D measurements in geometric cuts and in the helix fit",
+   "phase2": "endcap long strips (det 6, 8) enter seeding and the fit as 2D stereo space points (endcap_long_strips); barrel long strips stay 1D",
+   "reason": "the ODD endcap long-strip modules are double-sided, 5 mm apart, with a 40 mrad stereo angle (outputs/phase2/p20_endcap_decision.md)"
+  },
+  {
+   "item": "external yardstick",
+   "prompt_wording": "ACTS CKF on prompt tracks",
+   "phase2": "the released ColliderML ACTS CKF tracks of ttbar_pu200 (data/phase1/ttbar_pu200_n100/tracks), on the released events' own hits. Mapping: hit_ids are file-order indices of the event's hits; 'used' equals the union of their hits (checked). Not a re-run of ACTS CKF.",
+   "note": "the 'used' flag of the signal blocks comes from the project's own pu0 prompt reconstruction, not from ACTS CKF"
+  }
+ ],
+ "endcap_long_strips": {
+  "option_A_space_points": {
+   "proposed": "ADOPTED",
+   "code": "src/offset4d/spacepoints.py (sha256 at freeze)",
+   "geometry": "outputs/phase2/calibration/ec_ls_geometry.npz (strip direction per sensor from the calibration sample; truth-free check: strip-centre line perpendicular to u, |perp.u| median 1.5e-5)",
+   "pairing": "the two sensors of one module (partner = most frequent sensor at |dz| = 5 mm for the same particle; all 2304 mutual)",
+   "space_point": "intersection of the two strip lines in the transverse plane, z = module mid-plane; accept |lambda| <= half length + 40 mm on both strips, then clip lambda to the strip; every geometric pair kept (ghosts included)",
+   "time": "mean of the two face times, sigma = sqrt(s1^2 + s2^2) / 2 (= sigma / sqrt(2) for equal faces); keep = keep_1 and keep_2",
+   "unpaired_hits": "dropped from seeding",
+   "sigma_along_mm": 18.5,
+   "sigma_rphi_mm": 0.73,
+   "map": "outputs/phase2/calibration/map_cal_sp.npz (Phase 1 recipe on space-point events: 159 triples, 105 edge pairs)",
+   "acceptance_test": "tests/test_phase2.py::test_endcap_long_strip_triplets_seedable (> 90%; measured 92.7% on ttbar windows 0-9)",
+   "known_cost": "signal tuning windows 0-49: 87.0% vs 90.9% (strip centres) of true triplets on the 35 pairs; particles seeded anywhere 96.0% vs 96.5%"
+  },
+  "option_B_71_pairs": {
+   "proposed": false,
+   "rule": "strip centres as in Phase 1; Phase 2 quotes are restricted to the 71 edge pairs without an endcap long-strip layer, and the 35 pairs are reported separately"
+  },
+  "barrel_note": "barrel long strips are double-sided stereo as well (80.8% of crossings have two hits 6.7 mm apart, stereo 39.6 mrad: outputs/phase2/calibration/barrel_ls_check.json). They stay 1D in phase2_v1 unless QA decides otherwise. The inner-4 STOP #3 pairs contain no long strip.",
+  "decision": "option_A_space_points (user ruling 1, proposal v3.6); option B not used",
+  "registered_costs": {
+   "signal_endcap_true_triplets_pp": -3.9,
+   "signal_endcap_true_triplets": "87.0% vs 90.9% (strip centres), signal tuning windows 0-49, 35 edge pairs",
+   "particle_level_pp": -0.5,
+   "particle_level": "particles seeded anywhere 96.0% vs 96.5%",
+   "nature": "off-axis cost of the space-point position (sigma_along 18.5 mm) against strip centres"
+  },
+  "barrel_decision": "barrel long strips stay strict 1D (sigma_d = |n.u| L / sqrt(12)): only 80.8% of barrel crossings have both faces (endcap 96.2%), and consistency with Phase 1. Methods must disclose that the barrel long strips are 39.6 mrad stereo double-sided modules treated as 1D as a conservative choice."
+ },
+ "samples": {
+  "map_calibration": "ttbar_pu200 shard 0 events 0-99 (as Phase 1; truth geometry only)",
+  "tuning_set": {
+   "signal_windows": "g = 0-49 (block 0)",
+   "ttbar": "events / windows 0-24",
+   "use": "chainer settings, WP1 and WP2 fixed on S0 here (signal g = 0-49, ttbar 0-24); runs in outputs/phase2/tuning/"
+  },
+  "test_set": {
+   "signal_windows": "g = 400-499 (blocks 8-9): 100 windows, never opened before the freeze",
+   "ttbar": "events 50-99 (50 events) of the released ttbar_pu200 shard: prompt yardstick against the released ACTS CKF tracks and prompt fake rates; part of the map calibration (truth geometry) but never of chainer tuning",
+   "slow_llp": "slow-LLP overlay windows g = 0-99 (controls.slow_llp)"
+  }
+ },
+ "chainer": {
+  "frozen_on": "S0 (tuning set); the same parameters for every scenario",
+  "code": "src/offset4d/chain.py, src/offset4d/fit.py, src/offset4d/p2run.py (frozen_code_sha256)",
+  "triplets": "chain.emit: exactly the Phase 1 pair_kernel triplets of the scenario (per pair and bit; tests/test_phase2.py)",
+  "graph": "nodes = doublets in an emitted triplet, links = triplets",
+  "ca": "prototype walk (grow v1): state relaxation (MAX_ITER = 24); one candidate grown back from every node that ends a longest chain, following the predecessor of state - 1 with the smallest change of the three-point curvature; >= 5 hits",
+  "min_hits": 5,
+  "ambiguity": "greedy, fit-free: candidates ordered by hits desc, then rms of consecutive three-point curvature differences asc; a candidate with at most MAX_SHARED = 1 hit already on kept candidates is kept whole, otherwise its already-used hits are removed (trim) and it is kept if >= 5 hits remain",
+  "fit": "after ambiguity resolution: weighted Karimaki circle fit in the centroid frame + weighted linear z(s); per-hit sigma_rphi / sigma_z from offset4d.constants (space points 0.73 / 18.5 mm). Outlier rejection: if chi2/ndf > 10, the one hit whose removal lowers the chi2 most (leave-one-out refit) is removed if >= 5 hits remain; at most one hit per candidate; hit counts and chi2/ndf are those after the removal",
+  "fit_ms_option": "offset4d.fit.fit_all_ms (two-pass multiple-scattering term) exists but is OFF: true low-pT candidates already have chi2/ndf ~ 0.7",
+  "settings": {
+   "grow": "v1",
+   "min_hits": 5,
+   "max_iter": 24,
+   "max_shared": 1,
+   "order": "hits",
+   "ambiguity": "trim",
+   "outlier_chi2": 10.0,
+   "outlier_max_drop": 1,
+   "outlier_min_keep": 5,
+   "k_ms": 0.1,
+   "t_ms": 2.0,
+   "s_cut": 25.0,
+   "w_hits": 1.0,
+   "amb_chi2": 10.0
+  },
+  "tuning": {
+   "sets": "signal g = 0-49 (full-LRT, S0 and S3b), ttbar events 0-24 (full-prompt, S0); the test set was not opened",
+   "evidence": {
+    "outputs/phase2/tuning/explore1_summary.json": "8783d2cbefff608d28e0d2569d4b0b4168f1e17b66f5637b75ecac07be6c2158",
+    "outputs/phase2/tuning/explore1_summary.md": "c3f437e4241a9d86944cefba7ecec26dbc71337cfbb6c407f5c83cea2acc4eaa",
+    "outputs/phase2/tuning/explore3_summary.json": "ee91f994e7fc052b6eb85de9900796a59ec5f0e8e03b5c647444ad7b5c5f6b30",
+    "outputs/phase2/tuning/explore3_summary.md": "2e8dcfc9527ed48691698265d3a77d13b9cd11e9a9d6a185ac95343929bc1d7b",
+    "outputs/phase2/tuning/explore4_50w_summary.json": "9652dbeb8d62adfbfd6c6d2b60116f77f5c475375b0396e3c480022c4fa08f5d",
+    "outputs/phase2/tuning/explore4_50w_summary.md": "65b26f905248a31679396c4c8d02362cb86812abbd38a82fb221a3e238318ff5",
+    "outputs/phase2/tuning/explore4_summary.json": "67b3bb9d1d57ac00ea19e36ee509bbb39f41b502f3ce65e3c7c2dfbe9b62c2a0",
+    "outputs/phase2/tuning/explore4_summary.md": "1707164e55ded3e081dad70bab64acae1450e44178006d1b8db766ade5960fb6",
+    "outputs/phase2/tuning/explore4_ttbar_summary.json": "67b3bb9d1d57ac00ea19e36ee509bbb39f41b502f3ce65e3c7c2dfbe9b62c2a0",
+    "outputs/phase2/tuning/explore4_ttbar_summary.md": "1707164e55ded3e081dad70bab64acae1450e44178006d1b8db766ade5960fb6"
+   },
+   "diagnosis": "S0 losses vs S3b: the true candidate exists before the ambiguity resolution (purity 0.6-1.0) but is rejected because long junk candidates (9-10 hits, purity 0.1-0.2), ranked first by hit count, each take one of its hits (window g = 4: 9 of 9 losses)",
+   "variants_signal_30_windows_S0_vs_S3b": {
+    "v1 (prototype)": "all-candidate eff 0.760 vs 0.870; S3b-not-S0 58 particles, S0-not-S3b 8",
+    "v1 + trim": "0.793 vs 0.881; 50 / 10",
+    "v1 + trim + 1 outlier (frozen)": "0.789 vs 0.884; 51 / 8; S0 WP1 0.600 / fake 0.077 (prototype 0.521 / 0.096)",
+    "v1 + trim + 2 outliers": "S0 WP1 0.659 / fake 0.171 (rejected: doubles the signal fake rate)",
+    "v2 walk (curvature + cot theta following, any state)": "0.712 vs 0.788 on 10 windows (rejected)",
+    "fit-ordered ambiguity (chi2/ndf < 5, 10, 30, 100 first)": "S0 0.733-0.781 with WP1 fake 0.20-0.48 (rejected)",
+    "max_shared = 2": "more kept junk, no efficiency gain (rejected)"
+   },
+   "signal_50_windows_S0_vs_S3b": {
+    "S0 v1": {
+     "eff_all": 0.7467,
+     "den": 758,
+     "WP1_eff_fake_dfake": [
+      0.4921,
+      0.0732,
+      0.5844
+     ],
+     "best_eff_at_dfake_le_5pct": [
+      0.3839,
+      8,
+      2.0,
+      0.0121
+     ]
+    },
+    "S0 v1to1": {
+     "eff_all": 0.7625,
+     "den": 758,
+     "WP1_eff_fake_dfake": [
+      0.5712,
+      0.0757,
+      0.5658
+     ],
+     "best_eff_at_dfake_le_5pct": [
+      0.4235,
+      7,
+      2.0,
+      0.0456
+     ]
+    },
+    "S3b v1": {
+     "eff_all": 0.8575,
+     "den": 758,
+     "WP1_eff_fake_dfake": [
+      0.5515,
+      0.0254,
+      0.3095
+     ],
+     "best_eff_at_dfake_le_5pct": [
+      0.4828,
+      8,
+      5.0,
+      0.0254
+     ]
+    },
+    "S3b v1to1": {
+     "eff_all": 0.8654,
+     "den": 758,
+     "WP1_eff_fake_dfake": [
+      0.6649,
+      0.0419,
+      0.3936
+     ],
+     "best_eff_at_dfake_le_5pct": [
+      0.5541,
+      8,
+      5.0,
+      0.0251
+     ]
+    }
+   },
+   "signal_50_windows_S3b_not_S0_vs_S0_not_S3b": {
+    "full-LRT|v1": [
+     96,
+     12
+    ],
+    "full-LRT|v1to1": [
+     90,
+     12
+    ]
+   },
+   "residual_gap": "the frozen chain closes about a tenth of the S0-S3b gap on 50 windows (0.747 -> 0.763 vs S3b 0.865); the rest is the extra combinatorial junk competing in the ambiguity resolution without timing, reported as such rather than tuned away on the test set",
+   "ttbar_prompt_parity_25_events": {
+    "frozen_WP1": [
+     0.8683,
+     0.0893
+    ],
+    "frozen_best_eff_at_total_fake_le_5pct": [
+     0.8585,
+     8,
+     30.0,
+     0.0439
+    ],
+    "prototype_WP1": [
+     0.803,
+     0.054
+    ],
+    "acts_ckf_pt_gt1_absd0_lt3": [
+     0.8107,
+     0.0755
+    ],
+    "note": "our fake rate counts every kept candidate passing the cut (any pT, d0); the ACTS rate counts ACTS tracks with pT > 1 GeV, |d0| < 3 mm"
+   },
+   "pt5_fix": "pT > 5 GeV large chi2 = one or two wrong outer hits on otherwise clean tracks (Karimaki fit, hit order and weights verified: clean candidates chi2/ndf ~ 0.1, ~1% pT resolution); the rest is forward tracks with endcap pixels only (lever arm <= 106 mm). ttbar 0-4, true-matched (purity >= 0.75, >= 7 hits) pT > 5: chi2/ndf > 10 7.4% -> 3.0%, |dpT/pT| > 20% 15.8% -> 11.1%; tests/test_phase2.py::test_fit_all_clean_rejects_wrong_outer_hit"
+  },
+  "working_points": {
+   "frontier": "primary result: min_hits {5, 6, 7, 8} x chi2/ndf max {2, 5, 10, 30, 100, inf}, purity 0.50 and 0.75",
+   "WP1": {
+    "min_hits": 7,
+    "chi2ndf_max": 10.0,
+    "rule": "ttbar-anchored, applied unchanged to the signal and every scenario; report efficiency and total fake rate",
+    "tuning_values": {
+     "ttbar_S0_eff_fake": [
+      0.8683,
+      0.0893
+     ],
+     "signal_S0_eff_fake_dfake_50w": [
+      0.5712,
+      0.0757,
+      0.5658
+     ]
+    }
+   },
+   "WP2": {
+    "min_hits": 7,
+    "chi2ndf_max": 2.0,
+    "rule": "fake denominator = kept candidates with reco |d0| > 3 mm; the frontier point with the highest S0 full-LRT efficiency (purity >= 0.5) at displaced fake rate <= 5% on the 50 signal tuning windows; fixed for every scenario; the total fake rate is tabulated as well",
+    "tuning_values": {
+     "eff": 0.4235,
+     "fake": 0.0022,
+     "displaced_fake": 0.0456,
+     "n_per_window": 890.8,
+     "n_displaced_per_window": 41.26,
+     "den": 758
+    }
+   },
+   "tuning_frontier_S0_50w": [
+    {
+     "min_hits": 5,
+     "chi2ndf_max": 2.0,
+     "eff": 0.467,
+     "fake": 0.3593,
+     "displaced_fake": 0.891,
+     "n_per_window": 1808.02,
+     "n_displaced_per_window": 703.24,
+     "den": 758
+    },
+    {
+     "min_hits": 5,
+     "chi2ndf_max": 5.0,
+     "eff": 0.5435,
+     "fake": 0.5891,
+     "displaced_fake": 0.9459,
+     "n_per_window": 3369.16,
+     "n_displaced_per_window": 2018.66,
+     "den": 758
+    },
+    {
+     "min_hits": 5,
+     "chi2ndf_max": 10.0,
+     "eff": 0.6253,
+     "fake": 0.7223,
+     "displaced_fake": 0.9636,
+     "n_per_window": 5583.64,
+     "n_displaced_per_window": 4013.2,
+     "den": 758
+    },
+    {
+     "min_hits": 5,
+     "chi2ndf_max": 30.0,
+     "eff": 0.6847,
+     "fake": 0.8436,
+     "displaced_fake": 0.9788,
+     "n_per_window": 10406.74,
+     "n_displaced_per_window": 8567.32,
+     "den": 758
+    },
+    {
+     "min_hits": 5,
+     "chi2ndf_max": 100.0,
+     "eff": 0.7309,
+     "fake": 0.9017,
+     "displaced_fake": 0.9853,
+     "n_per_window": 17207.84,
+     "n_displaced_per_window": 14999.2,
+     "den": 758
+    },
+    {
+     "min_hits": 5,
+     "chi2ndf_max": "inf",
+     "eff": 0.7625,
+     "fake": 0.9339,
+     "displaced_fake": 0.9892,
+     "n_per_window": 26336.72,
+     "n_displaced_per_window": 23625.56,
+     "den": 758
+    },
+    {
+     "min_hits": 6,
+     "chi2ndf_max": 2.0,
+     "eff": 0.4446,
+     "fake": 0.0298,
+     "displaced_fake": 0.3486,
+     "n_per_window": 1021.42,
+     "n_displaced_per_window": 84.0,
+     "den": 758
+    },
+    {
+     "min_hits": 6,
+     "chi2ndf_max": 5.0,
+     "eff": 0.5172,
+     "fake": 0.1232,
+     "displaced_fake": 0.6762,
+     "n_per_window": 1371.6,
+     "n_displaced_per_window": 238.26,
+     "den": 758
+    },
+    {
+     "min_hits": 6,
+     "chi2ndf_max": 10.0,
+     "eff": 0.5937,
+     "fake": 0.2797,
+     "displaced_fake": 0.8298,
+     "n_per_window": 1880.58,
+     "n_displaced_per_window": 602.52,
+     "den": 758
+    },
+    {
+     "min_hits": 6,
+     "chi2ndf_max": 30.0,
+     "eff": 0.6478,
+     "fake": 0.4707,
+     "displaced_fake": 0.9054,
+     "n_per_window": 2671.84,
+     "n_displaced_per_window": 1315.34,
+     "den": 758
+    },
+    {
+     "min_hits": 6,
+     "chi2ndf_max": 100.0,
+     "eff": 0.69,
+     "fake": 0.6542,
+     "displaced_fake": 0.9439,
+     "n_per_window": 4249.92,
+     "n_displaced_per_window": 2777.98,
+     "den": 758
+    },
+    {
+     "min_hits": 6,
+     "chi2ndf_max": "inf",
+     "eff": 0.7137,
+     "fake": 0.7657,
+     "displaced_fake": 0.9619,
+     "n_per_window": 6446.28,
+     "n_displaced_per_window": 4826.24,
+     "den": 758
+    },
+    {
+     "min_hits": 7,
+     "chi2ndf_max": 2.0,
+     "eff": 0.4235,
+     "fake": 0.0022,
+     "displaced_fake": 0.0456,
+     "n_per_window": 890.8,
+     "n_displaced_per_window": 41.26,
+     "den": 758
+    },
+    {
+     "min_hits": 7,
+     "chi2ndf_max": 5.0,
+     "eff": 0.496,
+     "fake": 0.0196,
+     "displaced_fake": 0.2742,
+     "n_per_window": 1112.64,
+     "n_displaced_per_window": 76.72,
+     "den": 758
+    },
+    {
+     "min_hits": 7,
+     "chi2ndf_max": 10.0,
+     "eff": 0.5712,
+     "fake": 0.0757,
+     "displaced_fake": 0.5658,
+     "n_per_window": 1333.9,
+     "n_displaced_per_window": 170.32,
+     "den": 758
+    },
+    {
+     "min_hits": 7,
+     "chi2ndf_max": 30.0,
+     "eff": 0.6227,
+     "fake": 0.2282,
+     "displaced_fake": 0.7955,
+     "n_per_window": 1669.62,
+     "n_displaced_per_window": 453.68,
+     "den": 758
+    },
+    {
+     "min_hits": 7,
+     "chi2ndf_max": 100.0,
+     "eff": 0.6649,
+     "fake": 0.4653,
+     "displaced_fake": 0.9003,
+     "n_per_window": 2507.42,
+     "n_displaced_per_window": 1223.06,
+     "den": 758
+    },
+    {
+     "min_hits": 7,
+     "chi2ndf_max": "inf",
+     "eff": 0.6873,
+     "fake": 0.6551,
+     "displaced_fake": 0.9434,
+     "n_per_window": 3997.0,
+     "n_displaced_per_window": 2610.06,
+     "den": 758
+    },
+    {
+     "min_hits": 8,
+     "chi2ndf_max": 2.0,
+     "eff": 0.4116,
+     "fake": 0.0003,
+     "displaced_fake": 0.0098,
+     "n_per_window": 803.1,
+     "n_displaced_per_window": 28.66,
+     "den": 758
+    },
+    {
+     "min_hits": 8,
+     "chi2ndf_max": 5.0,
+     "eff": 0.4842,
+     "fake": 0.0061,
+     "displaced_fake": 0.1267,
+     "n_per_window": 1000.78,
+     "n_displaced_per_window": 45.94,
+     "den": 758
+    },
+    {
+     "min_hits": 8,
+     "chi2ndf_max": 10.0,
+     "eff": 0.5554,
+     "fake": 0.0344,
+     "displaced_fake": 0.4161,
+     "n_per_window": 1169.26,
+     "n_displaced_per_window": 91.32,
+     "den": 758
+    },
+    {
+     "min_hits": 8,
+     "chi2ndf_max": 30.0,
+     "eff": 0.6055,
+     "fake": 0.1615,
+     "displaced_fake": 0.7523,
+     "n_per_window": 1410.2,
+     "n_displaced_per_window": 283.7,
+     "den": 758
+    },
+    {
+     "min_hits": 8,
+     "chi2ndf_max": 100.0,
+     "eff": 0.6464,
+     "fake": 0.403,
+     "displaced_fake": 0.8885,
+     "n_per_window": 2065.18,
+     "n_displaced_per_window": 878.4,
+     "den": 758
+    },
+    {
+     "min_hits": 8,
+     "chi2ndf_max": "inf",
+     "eff": 0.6689,
+     "fake": 0.6203,
+     "displaced_fake": 0.9404,
+     "n_per_window": 3345.6,
+     "n_displaced_per_window": 2066.38,
+     "den": 758
+    }
+   ]
+  }
+ },
+ "metrics": {
+  "matching": "majority particle (sub-event part, particle id) of a candidate; purity = its share of the candidate's hits; thresholds 0.50 and 0.75",
+  "efficiency": "denominator particles matched by >= 1 kept candidate at the purity threshold",
+  "fake_rate": "kept candidates (after cuts) with purity below the threshold / kept candidates",
+  "duplicate_rate": "(candidates at the threshold - distinct particles they match) / candidates at the threshold",
+  "denominators": {
+   "signal_full": "prereg signal particles (H -> ss daughters, charged, pT > 1 GeV, r_prod <= 260 mm) with >= 5 layers in the window",
+   "signal_residual": "the same particles with >= 5 layers of hits not used by the first-pass prompt tracks",
+   "prompt_yardstick": "ttbar: charged, pT > 1 GeV, |d0| < 3 mm, >= 5 layers"
+  },
+  "frontier": "grid min_hits {5, 6, 7, 8} x chi2/ndf max {2, 5, 10, 30, 100, inf}; efficiency vs fake rate at purity >= 0.5 and >= 0.75",
+  "truth_bins": {
+   "abs_d0_mm": [
+    0,
+    3,
+    10,
+    30,
+    100,
+    300
+   ],
+   "r_prod_mm": [
+    0,
+    10,
+    50,
+    100,
+    200,
+    260
+   ],
+   "pt_gev": [
+    1,
+    2,
+    5,
+    10,
+    "inf"
+   ],
+   "species": [
+    "pi",
+    "K",
+    "p",
+    "e/mu",
+    "other"
+   ]
+  },
+  "fake_bins": {
+   "reco_abs_d0_mm": [
+    0,
+    3,
+    10,
+    30,
+    100,
+    300,
+    "inf"
+   ],
+   "reco_pt_gev": [
+    0,
+    1,
+    2,
+    5,
+    10,
+    "inf"
+   ]
+  },
+  "primary": "candidate counts (emitted triplets, CA candidates, kept candidates) per scenario; efficiency / fake / duplicate rates second",
+  "uncertainty": "bootstrap over windows, seed [20261218, 0xB007], 1000 resamples, 95% percentile intervals",
+  "frontier_grid": {
+   "min_hits": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "chi2ndf_max": [
+    2,
+    5,
+    10,
+    30,
+    100,
+    "inf"
+   ]
+  },
+  "displaced_fake_rate": "kept candidates passing the cut with reco |d0| > 3 mm and purity below the threshold / those with reco |d0| > 3 mm",
+  "dual_baselines": "every pair-timing gain (S2_50 ... S5, P50_gate) as paired differences against S0 and against S0_gate on the same windows: efficiency at all / WP1 / WP2, fake rates, candidate counts (ratios), CPU time multiples",
+  "slow_llp_bins": {
+   "first_hit_delay_ns": [
+    "-inf",
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    "inf"
+   ],
+   "r_prod_mm": [
+    0,
+    10,
+    50,
+    100,
+    200,
+    260
+   ]
+  }
+ },
+ "controls": {
+  "k": [
+   3.0,
+   4.0,
+   5.0
+  ],
+  "pipelines": [
+   "full",
+   "residual"
+  ],
+  "core_ladder": [
+   "S0",
+   "S0_true_along",
+   "S2_50",
+   "S3b",
+   "S3a",
+   "S4",
+   "S5_center",
+   "S5"
+  ],
+  "time_gate_baselines": {
+   "S0_gate": "no pair test; per-hit gate t_meas - |x|/c in [-1 ns - 3 sigma, +2 ns + 3 sigma] at S3b resolution",
+   "P50_gate": "pixel 50 ps pair test + the same per-hit gate",
+   "S3b_gate": "S3b pair test + the per-hit gate",
+   "S0_hw2": "ideal hardware window [-1, +2] ns on the true time"
+  },
+  "recalibrated_and_flagged": {
+   "S5_jit50 / S5_jit50_recal": "50 ps static module offsets; recal: test sigma sqrt(30^2 + 50^2) = 58.3 ps",
+   "S5_tail500 / S5_tail500_flag": "500 ps tail; flag: tail hits carry their own sigma",
+   "S3b_t5x / S3b_t5x_flag": "5% of hits at 5x the core width, unflagged / flagged",
+   "S5_t5x / S5_t5x_flag": "the same at S5"
+  },
+  "dead_modules": [
+   "S0_dead1",
+   "S0_dead5 (smoke-tested; not in the 100-window production: Phase 1 addendum A has their triplet-level result)"
+  ],
+  "nesting_tests": "subset, not strict subset: S5 within S0_true_along (same positions); S3b within S0; checked per triplet in tests/test_phase2.py and per candidate set on the prototype",
+  "slow_llp": {
+   "status": "generated 2026-12-19 before the freeze; not analysed before the freeze (only generator-level QC)",
+   "physics": "higgs_portal H -> ss, s -> b bbar, m_s = 60 GeV, c tau = 500 mm (36:tau0 = 500, mWidth 3.94654e-16); pileup 0; 100 events",
+   "generation": "colliderml 0.5.2 simulate, production pipeline-v0.3.3 commit 3c82672 checkout with the config diff, image localhost/offset4d/sw-pr8-ddg4fix:1, 2 blocks x 50 events, seeds 20361218 + 1000 k",
+   "config_diff": {
+    "file": "data/phase2/slow_llp_hp_pu0_n100/pythia_config_slowllp.diff",
+    "sha256": "579a1c3e9d84bb5b9caaa313cce82535af34888bd20e4d8851ce7bd7f5793a28"
+   },
+   "compact_stores": {
+    "file": "data/phase2/slow_llp_hp_pu0_n100/compact_SHA256SUMS.txt",
+    "sha256": "fa72fbf73ec1e1564f9e2d3f9d2c156bb8ff1e38c9d308c5e87688e72766e82c",
+    "salt": "0x5260 + k"
+   },
+   "overlay": {
+    "manifest": "data/phase2/slow_llp_overlay_manifest.npz",
+    "sha256": "3167fee62d884ff346a70830e56969e0155fb9543f2245a7d7b6ab7ca367e4dd",
+    "rule": "the frozen v3.1 overlay rule (mu = 200, 0.7323 non-empty normalisation, without replacement), seed 20361218; the pool excludes every pileup row of main-manifest events 0 and 400-499 (no overlap with the test windows)",
+    "event_keys": "200000 + g"
+   },
+   "generator_qc": {
+    "s_beta_p16_50_84": [
+     0.55,
+     0.872,
+     0.981
+    ],
+    "s_decay_r_mm_p16_50_84": [
+     29.6,
+     121.4,
+     424.1
+    ],
+    "daughter_hit_delay_ns_p16_50_84_95": [
+     -0.02,
+     0.328,
+     0.994,
+     1.891
+    ],
+    "hit_frac_delay_gt_2ns": 0.043,
+    "main_sample_hit_frac_delay_gt_2ns": 0.0139,
+    "note": "m_s = 60 GeV from a 125 GeV H gives beta = 0.28 in the H frame; lab boosts keep the median beta at 0.87, so the sample is delayed mainly through its larger decay radii"
+   },
+   "measurement": "efficiency (all / WP1 / WP2) of S0, S0_gate, G100_gate, P50_gate vs S3b, S4, S5 on the 100 windows, full and residual pipelines, binned in r_prod and in the arrival delay of the particle's first hit"
+  },
+  "code": "src/offset4d/controls.py (sha256 3194e858fdd7cf6f2e921168d8b1e9d402636e6239dfae6692d51879508f5dc3 when drafted)",
+  "phase2_additions": {
+   "G100_gate": "per-hit gate [-1 - 3 sigma, +2 + 3 sigma] ns at 100 ps for every hit, no pair test (slow-LLP control: the gate edge for strips at 100 ps, not 1 ns)",
+   "k_variants": "S3b, S4, S5 with pair test k = 4 and 5 (names <scenario>_k4.0 / _k5.0)"
+  }
+ },
+ "compute": {
+  "host": "single host for every timed number: Windows x86_64, 32 logical CPUs, numba threads fixed at 16; every scenario timed separately (emission, CA, ambiguity, fit)",
+  "memory_note": "S0 / S0_true_along chaining: 27.8-33.7 GB peak per signal window (16 threads, g = 0-4); S3b 6.9 GB, S4 2.2 GB, S5 0.8 GB (each alone, g = 0); ttbar S0 6.9-15.3 GB. The 16 GB M4 cannot run S0 chaining and is never used for timed numbers.; frozen chain smoke run (tuning window g = 1): S0 19.9 GB, S3b 4.8 GB, S3b_k5 7.9 GB, S0_gate 6.5 GB (Mac)",
+  "production": "see production",
+  "estimate": "k = 3 core ladder ~8.5 min per window (14 h for 100); full matrix incl. k = 4/5 and controls ~30-40 h on the Windows host"
+ },
+ "frozen_from_draft": {
+  "file": "outputs/phase2/prereg_phase2_v1_draft.json",
+  "sha256": "957bd4c861effeeb8b5127fc04a9d342acdeb5e4f1c1aff0648bb9d31b2f049e"
+ },
+ "user_rulings_v3_6": {
+  "1_endcap_long_strips": "endcap long strips (det 6, 8) use the double-sided stereo space points (option A); barrel long strips (det 7) stay strict 1D",
+  "2_s0_ambiguity_and_pt5": "before the freeze: S0 ambiguity resolution tuned and the pT > 5 GeV large chi2 fixed on the tuning set, keeping ttbar prompt parity with ACTS CKF (chainer.tuning)",
+  "3_dual_baselines": "every pair-timing gain is quoted against S0 and against S0_gate (paired differences on the same windows, bootstrap CIs)",
+  "4_operating_points": "the efficiency-vs-fake frontier is the primary result; WP1 and WP2 as in chainer.working_points"
+ },
+ "production": {
+  "script": "scripts/phase2/p23_produce.py (output data/phase2/production/<set>/<window>/<control>.npz + truth.npz)",
+  "test": {
+   "windows": "g = 400-499",
+   "controls": {
+    "S0": {
+     "host": "windows",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S0_true_along": {
+     "host": "windows",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S2_50": {
+     "host": "windows",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S3b": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S3a": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S4": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5_center": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S0_gate": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "P50_gate": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S3b_gate": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S0_hw2": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "G100_gate": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S3b_k4.0": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S3b_k5.0": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S4_k4.0": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S4_k5.0": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5_k4.0": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5_k5.0": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5_jit50": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5_jit50_recal": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5_tail500": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5_tail500_flag": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S3b_t5x": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S3b_t5x_flag": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5_t5x": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5_t5x_flag": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    }
+   }
+  },
+  "slow": {
+   "windows": "g = 0-99 (slow-LLP sample)",
+   "controls": {
+    "S0": {
+     "host": "windows",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S0_gate": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "G100_gate": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "P50_gate": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S3b": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S4": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5_center": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    },
+    "S5": {
+     "host": "mac",
+     "pipes": [
+      "full",
+      "residual"
+     ]
+    }
+   }
+  },
+  "ttbar": {
+   "events": "j = 50-99",
+   "controls": {
+    "S0": {
+     "host": "mac",
+     "pipes": [
+      "full"
+     ]
+    },
+    "S0_gate": {
+     "host": "mac",
+     "pipes": [
+      "full"
+     ]
+    },
+    "P50_gate": {
+     "host": "mac",
+     "pipes": [
+      "full"
+     ]
+    },
+    "S3b": {
+     "host": "mac",
+     "pipes": [
+      "full"
+     ]
+    },
+    "S4": {
+     "host": "mac",
+     "pipes": [
+      "full"
+     ]
+    },
+    "S5": {
+     "host": "mac",
+     "pipes": [
+      "full"
+     ]
+    }
+   }
+  },
+  "hosts": {
+   "windows": "x86_64, 16 numba threads; S0-like (28-34 GB peak) and S2_50 (> 12 GB)",
+   "mac": "Apple M4 16 GB, 8 numba threads, nohup caffeinate -i; code and inputs synced with sha256 checks"
+  },
+  "cross_host": "2 test windows (g = 400, 401) of S3b and S5 run on both hosts: integer arrays identical, floats within 1e-9 relative; full sha256 provenance list of every production file",
+  "timing_benchmark": "Windows only, 10 test windows g = 400-409, 16 threads, one process per scenario and nothing else of ours running; stages prep / emit / chain / ambiguity / fit; candidate counts are primary"
+ },
+ "frozen_code_sha256": {
+  "src/offset4d/chain.py": "75579acbaafbab1da6d606c65f268f357c1858659ab8928236654d3c6f219b59",
+  "src/offset4d/fit.py": "994ffe6fe6134178d2ff0c4783d5f200e25b086e696b35a24919487440ba128c",
+  "src/offset4d/p2run.py": "08e8b0cc1b504ac33e4ee26e7509fe39cc924c02b2c8f66ff666f5d9b44da4a3",
+  "src/offset4d/spacepoints.py": "23c6aa14e05aebd7b58fdfee3d187d89ac9cebef654c8170b000e23c5b1f245e",
+  "src/offset4d/controls.py": "3194e858fdd7cf6f2e921168d8b1e9d402636e6239dfae6692d51879508f5dc3",
+  "src/offset4d/strips.py": "b6230f84eb86ad855288ccd363220338ea6f71b9299b146dcd426c03efb4d6d0",
+  "src/offset4d/constants.py": "672c24c4f83e8fe0061115d43ffa4e1ea79713c72f2768450e2347cf7fc41aba",
+  "src/offset4d/timing.py": "939b70e02eeb46c16ffa6bb7ecf2de4b12f193b93b8dfbf2ae273b5d609cc746",
+  "src/offset4d/scenarios_p1.py": "26c10e3b431a9581049e3c16c08f634789fcabe04098af4c797a5af62aa3e488",
+  "src/offset4d/p1event.py": "f7162a08a97f98b38440e2afac73fccc9d1778844363ff5945af0bd48e0f9d7b",
+  "src/offset4d/window.py": "ce6408b812b61ecc4dfab81614e7b83072a9759d3b501b24ee94a15e7e2ac507",
+  "src/offset4d/truth.py": "b75e878ca1dbb7b0907abfbe781df664919e7e95ec7068ae7e028ffab3c8b682",
+  "src/offset4d/io.py": "38234cfab9e7c0629993ebd1bb1ad68bb20f50cf3f99ebf010facfaa0732b358",
+  "src/offset4d/signal.py": "6862d7fbc17e100640f41ecba68ade5f10645c85c4a451621c228d04e7d3d467",
+  "src/offset4d/env.py": "0329d30ffc13179eadf0b168a370cb121117b3aa0496f04f9f87c276f442aa0d",
+  "scripts/phase2/p23_produce.py": "892877b42984eae24287de852c13a77ac2183e7760e0d5201696359be267623a"
+ },
+ "frozen_input_sha256": {
+  "outputs/phase2/calibration/map_cal_sp.npz": "84f0020b0dc512740f933127237763ff1ec1a2255e3e4f2a2fe2a24913452c7f",
+  "outputs/phase2/calibration/ec_ls_geometry.npz": "8b1ded1571f7766ebcc205327af40e537adc8a75ecb8fab842fdd9885c0f41da",
+  "data/phase1/overlay_manifest.npz": "0f7187dde30b9fb22be2e1f8ee055235b8e328719d9f2d6c85650793aef7db16",
+  "data/phase2/slow_llp_overlay_manifest.npz": "3167fee62d884ff346a70830e56969e0155fb9543f2245a7d7b6ab7ca367e4dd",
+  "data/phase2/slow_llp_hp_pu0_n100/compact_SHA256SUMS.txt": "fa72fbf73ec1e1564f9e2d3f9d2c156bb8ff1e38c9d308c5e87688e72766e82c",
+  "data/phase1/ttbar_pu200_n100/tracks/train-00000-of-01000.parquet": "999b2367b6cf522b3ab05fcd244b64638de27bcb4be5bf3bcfbdc4f6bbd5ea48"
+ }
+}

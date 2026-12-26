@@ -1,0 +1,787 @@
+{
+ "name": "OFFSET-4D pre-registration",
+ "version": "3.1",
+ "proposal": "project2_proposal_v3.md v3.2 (Phase 0 rulings of 2026-12-18 included)",
+ "frozen_on": "2026-12-18",
+ "rule": "frozen before Phase 1 production; any change = new version file with a dated reason, never an edit",
+ "data_hygiene": {
+  "row_shuffle": {
+   "on": "every table load",
+   "permutation": "numpy default_rng([seed, event_id, 0x5A17])",
+   "seed": 20261218,
+   "gate_adjacent_same_particle_rate": 0.0005,
+   "raw_rate_round1": 0.063,
+   "test": "tests/test_phase0.py::test_shuffle_removes_row_order_leak"
+  },
+  "oot_folding": {
+   "window_ns": 25.0,
+   "rule": "own hits with t >= 25 ns leave the window; late hits (t >= 25 ns) of the previous crossing (donor event = the next event of the sample) enter it at t mod 25 ns",
+   "approximation": "infinite filled train, ideal 25 ns readout window",
+   "late_fraction_round1": 0.127
+  },
+  "d0_truth": {
+   "definition": "analytic helix from truth production vertex, momentum and charge in a uniform field",
+   "b_tesla": 3.0,
+   "perigee_d0": "never used for binning or selection (NULL for ~16-23% of pT > 1 GeV charged particles; differs by mm for |vz| > 1 m secondaries and |q| = 2 nuclei)"
+  },
+  "long_strips_1d": {
+   "sigma_along_mm": {
+    "pixel_barrel": 0.171,
+    "short_strip_barrel": 0.337,
+    "short_strip_endcap": 0.411,
+    "long_strip_barrel_along_z": 31.3,
+    "long_strip_endcap_along_r": 45.0
+   },
+   "pair_variance": "sigma_Delta^2 = sigma_t,i^2 + sigma_t,j^2 + Var(d)/c^2, Var(d) -> sigma_d,i^2 + sigma_d,j^2 with sigma_d = |n.u| L/sqrt(12) in the linear regime",
+   "evaluation": "exact over the strip: 1D hit (sigma_along > 1.0 mm) uniform along its strip, 5-point Gauss-Legendre per 1D hit; residual uses E[d]; 2D hits first-order. Reason: first-order with n_hat from strip centres puts 12% of true cross-layer long-strip pairs outside 3 sigma (exact: 0.7%) - tests/test_phase0.py::test_long_strip_tof_pulls_need_sigma_d",
+   "geometry_and_fit": "long strips are 1D measurements in geometric cuts and in the helix fit (offset4d.helixfit)"
+  },
+  "signal_definition": {
+   "process": "higgs_portal H -> ss -> bbbb, m_s 55 GeV, c tau 100 mm",
+   "tracks": "charged daughters of the H -> ss decay chain, pT > 1 GeV, >= 5 layers, r_prod <= 260 mm",
+   "species_split": [
+    "pi",
+    "K",
+    "p",
+    "e/mu"
+   ],
+   "background_reference": "ttbar_pu200 reported separately (K0S/Lambda 3-30 mm, nuclear interactions 30-300 mm), never as an LLP proxy"
+  },
+  "graphs": [
+   "full-hit",
+   "post-first-pass residual (hits of first-pass prompt tracks removed)"
+  ]
+ },
+ "overlay": {
+  "source": "ColliderML pileup_only_pu0, rows drawn without replacement across shards (~10 shards)",
+  "f_nonempty": 0.7323,
+  "n_collisions": "Poisson(mu = 200) per event; K ~ Binomial(N, f_nonempty) rows",
+  "pool_rng": "numpy default_rng([seed, 0x0B1A]) permutation of (shard, row) keys",
+  "pool_seed": 20261218,
+  "exhaustion": "raise (never recycle rows)",
+  "closure_gate": {
+   "definition": "per barrel layer, all hits: ttbar_pu200 pile-up hits / (mean hits per row x f_nonempty x pile-up vertices) - 1",
+   "limit_abs": 0.02,
+   "phase0_result": {
+    "file": "outputs/phase0/w14/overlay_closure.json",
+    "sha256": "ecae29bd1f784d86006d28159a7677b384d25e444ab01c8ddf2c87cb778a54ee",
+    "per_layer": {
+     "P1 all": 0.0033,
+     "P2 all": 0.0078,
+     "P3 all": 0.003,
+     "P4 all": 0.0031,
+     "S1 all": 0.0133,
+     "S2 all": 0.0197,
+     "S3 all": 0.0115,
+     "S4 all": -0.0028,
+     "L1 all": 0.0163,
+     "L2 all": 0.0159
+    },
+    "pass": true,
+    "caveat": "68% bootstrap half-width ~2.4% on 25 events: the gate is passed by the central values, not resolved at 2%"
+   }
+  }
+ },
+ "sampling": {
+  "signal_events": 500,
+  "signal_events_if_stop3_straddles": 1000,
+  "reference_ttbar_pu200_events": 100,
+  "signal_generation": "colliderml simulate --channel higgs_portal --pileup 0 with the DDG4-fixed image localhost/offset4d/sw-pr8-ddg4fix:1; seeds 20261218 + 1000*k per 50-event block k = 0..9",
+  "bootstrap": {
+   "resamples": 1000,
+   "level": "event",
+   "ci": "percentile 95%",
+   "seed": 20261218
+  }
+ },
+ "binning": {
+  "abs_d0_truth_mm": [
+   0,
+   3,
+   30,
+   100,
+   300
+  ],
+  "r_prod_mm": [
+   0,
+   4,
+   34,
+   70,
+   116,
+   172,
+   260
+  ],
+  "pt_truth_gev": [
+   1,
+   2,
+   5,
+   10,
+   1000000000.0
+  ],
+  "regions": "by the detector codes of the edge's hits: barrel (1,4,7), endcap (0,2,3,5,6,8), transition (one of each)",
+  "transitions": {
+   "inner_strip_inclusive": [
+    "P4->S1",
+    "S1->S2",
+    "S2->S3",
+    "S3->S4"
+   ],
+   "outer_long_strip": [
+    "S4->L1",
+    "L1->L2"
+   ],
+   "pure_pixel_excluded_from_stop3": [
+    "P3->P4"
+   ]
+  }
+ },
+ "acceptance": {
+  "prompt": {
+   "abs_d0_max_mm": 3.0,
+   "abs_z0_max_mm": 200.0
+  },
+  "LRT": {
+   "abs_d0_max_mm": 300.0,
+   "abs_z0_max_mm": 500.0
+  }
+ },
+ "triplet_calibration": {
+  "source": "true triplets (charged pT > 1 GeV, first hit per layer, truth |d0| < 300 mm)",
+  "ptc": "max(0.5 GeV, 1st percentile of fitted pT)",
+  "tolz": "99th percentile |dz|",
+  "d0_margin": "99th percentile |fitted d0 - truth d0|",
+  "z0_margin": "99th percentile |fitted z0 - truth z0|"
+ },
+ "pair_test": {
+  "distance": "chord |x_j - x_i| (pointing-free)",
+  "k_sigma": 3.0,
+  "window": "-k sigma <= Delta <= k sigma + (1/beta_min - 1) d/c, beta_min = 0.8 (default); symmetric beta = 1 window only as the S6 'sym' variant",
+  "ip_referenced_tof": "computed only to quantify its pointing bias, never a selection"
+ },
+ "scenarios": {
+  "S0": {
+   "name": "S0",
+   "sigma_ns": {
+    "pixel": null,
+    "short_strip": null,
+    "long_strip": null
+   },
+   "true_along": false,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "3D baseline: 25 ns + OOT, no hit time (Run 4 HL-LHC silicon)"
+  },
+  "S1": {
+   "name": "S1",
+   "sigma_ns": {
+    "pixel": null,
+    "short_strip": null,
+    "long_strip": null
+   },
+   "true_along": false,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "outer timing layer only (MTD/HGTD-like 30 ps): no inner pattern-recognition effect by construction; analytic reference row, not computed",
+   "computed": false
+  },
+  "S2_30": {
+   "name": "S2_30",
+   "sigma_ns": {
+    "pixel": 0.03,
+    "short_strip": null,
+    "long_strip": null,
+    "note": "strips untimed"
+   },
+   "true_along": false,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "4D pixel only, 30 ps"
+  },
+  "S2_50": {
+   "name": "S2_50",
+   "sigma_ns": {
+    "pixel": 0.05,
+    "short_strip": null,
+    "long_strip": null
+   },
+   "true_along": false,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "4D pixel only, 50 ps"
+  },
+  "S3a": {
+   "name": "S3a",
+   "sigma_ns": {
+    "pixel": 0.05,
+    "short_strip": 0.5,
+    "long_strip": 1.0
+   },
+   "true_along": false,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "hybrid: pixel 50 ps, short strips 0.5 ns, long strips 1 ns"
+  },
+  "S3b": {
+   "name": "S3b",
+   "sigma_ns": {
+    "pixel": 0.05,
+    "short_strip": 1.0,
+    "long_strip": 1.0
+   },
+   "true_along": false,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "hybrid: pixel 50 ps, strips 1 ns (STOP #3 numerator)"
+  },
+  "S3a_p30": {
+   "name": "S3a_p30",
+   "sigma_ns": {
+    "pixel": 0.03,
+    "short_strip": 0.5,
+    "long_strip": 1.0
+   },
+   "true_along": false,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "S3a with 30 ps pixels"
+  },
+  "S3b_p30": {
+   "name": "S3b_p30",
+   "sigma_ns": {
+    "pixel": 0.03,
+    "short_strip": 1.0,
+    "long_strip": 1.0
+   },
+   "true_along": false,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "S3b with 30 ps pixels"
+  },
+  "S4": {
+   "name": "S4",
+   "sigma_ns": {
+    "pixel": 0.1,
+    "short_strip": 0.1,
+    "long_strip": 0.1
+   },
+   "true_along": false,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "uniform 100 ps silicon"
+  },
+  "S5": {
+   "name": "S5",
+   "sigma_ns": {
+    "pixel": 0.03,
+    "short_strip": 0.03,
+    "long_strip": 0.03
+   },
+   "true_along": true,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "30 ps everywhere, true along-strip position"
+  },
+  "S5_center": {
+   "name": "S5_center",
+   "sigma_ns": {
+    "pixel": 0.03,
+    "short_strip": 0.03,
+    "long_strip": 0.03
+   },
+   "true_along": false,
+   "tail_frac": 0.0,
+   "tail_sigma_ns": 0.0,
+   "clock_jitter_ns": 0.0,
+   "dead_frac": 0.0,
+   "arrival_window_ns": null,
+   "beta_min": 0.8,
+   "pair_k": 3.0,
+   "note": "S5 with strip centres: isolates the 1D floor"
+  },
+  "S6": {
+   "S6_S3b_tail200": {
+    "name": "S6_S3b_tail200",
+    "sigma_ns": [
+     0.05,
+     1.0,
+     1.0
+    ],
+    "true_along": false,
+    "tail_frac": 0.05,
+    "tail_sigma_ns": 0.2,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S3b_tail500": {
+    "name": "S6_S3b_tail500",
+    "sigma_ns": [
+     0.05,
+     1.0,
+     1.0
+    ],
+    "true_along": false,
+    "tail_frac": 0.05,
+    "tail_sigma_ns": 0.5,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S3b_jit20": {
+    "name": "S6_S3b_jit20",
+    "sigma_ns": [
+     0.05,
+     1.0,
+     1.0
+    ],
+    "true_along": false,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.02,
+    "dead_frac": 0.0,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S3b_jit50": {
+    "name": "S6_S3b_jit50",
+    "sigma_ns": [
+     0.05,
+     1.0,
+     1.0
+    ],
+    "true_along": false,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.05,
+    "dead_frac": 0.0,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S3b_dead1": {
+    "name": "S6_S3b_dead1",
+    "sigma_ns": [
+     0.05,
+     1.0,
+     1.0
+    ],
+    "true_along": false,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.01,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S3b_dead5": {
+    "name": "S6_S3b_dead5",
+    "sigma_ns": [
+     0.05,
+     1.0,
+     1.0
+    ],
+    "true_along": false,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.05,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S3b_win1": {
+    "name": "S6_S3b_win1",
+    "sigma_ns": [
+     0.05,
+     1.0,
+     1.0
+    ],
+    "true_along": false,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": [
+     -1.0,
+     1.0
+    ],
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S3b_win2": {
+    "name": "S6_S3b_win2",
+    "sigma_ns": [
+     0.05,
+     1.0,
+     1.0
+    ],
+    "true_along": false,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": [
+     -1.0,
+     2.0
+    ],
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S3b_win5": {
+    "name": "S6_S3b_win5",
+    "sigma_ns": [
+     0.05,
+     1.0,
+     1.0
+    ],
+    "true_along": false,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": [
+     -1.0,
+     5.0
+    ],
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S3b_sym": {
+    "name": "S6_S3b_sym",
+    "sigma_ns": [
+     0.05,
+     1.0,
+     1.0
+    ],
+    "true_along": false,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": null,
+    "beta_min": null,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S5_tail200": {
+    "name": "S6_S5_tail200",
+    "sigma_ns": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "true_along": true,
+    "tail_frac": 0.05,
+    "tail_sigma_ns": 0.2,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S5_tail500": {
+    "name": "S6_S5_tail500",
+    "sigma_ns": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "true_along": true,
+    "tail_frac": 0.05,
+    "tail_sigma_ns": 0.5,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S5_jit20": {
+    "name": "S6_S5_jit20",
+    "sigma_ns": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "true_along": true,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.02,
+    "dead_frac": 0.0,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S5_jit50": {
+    "name": "S6_S5_jit50",
+    "sigma_ns": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "true_along": true,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.05,
+    "dead_frac": 0.0,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S5_dead1": {
+    "name": "S6_S5_dead1",
+    "sigma_ns": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "true_along": true,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.01,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S5_dead5": {
+    "name": "S6_S5_dead5",
+    "sigma_ns": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "true_along": true,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.05,
+    "arrival_window_ns": null,
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S5_win1": {
+    "name": "S6_S5_win1",
+    "sigma_ns": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "true_along": true,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": [
+     -1.0,
+     1.0
+    ],
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S5_win2": {
+    "name": "S6_S5_win2",
+    "sigma_ns": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "true_along": true,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": [
+     -1.0,
+     2.0
+    ],
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S5_win5": {
+    "name": "S6_S5_win5",
+    "sigma_ns": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "true_along": true,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": [
+     -1.0,
+     5.0
+    ],
+    "beta_min": 0.8,
+    "pair_k": 3.0,
+    "note": ""
+   },
+   "S6_S5_sym": {
+    "name": "S6_S5_sym",
+    "sigma_ns": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "true_along": true,
+    "tail_frac": 0.0,
+    "tail_sigma_ns": 0.0,
+    "clock_jitter_ns": 0.0,
+    "dead_frac": 0.0,
+    "arrival_window_ns": null,
+    "beta_min": null,
+    "pair_k": 3.0,
+    "note": ""
+   }
+  }
+ },
+ "stop2": {
+  "sample": "50 higgs_portal pu0 events, DDG4-fixed image, seed 20261218, 8 threads",
+  "i": "b-hadron production vertices coincide with the decay vertex of their PDG 36 ancestor within 1 um (max over all)",
+  "ii": {
+   "reference": "outputs/phase0/w12/genonly_s_decay_n5000.json",
+   "reference_sha256": "92355c6a298e8e9825a8a889d962328f46a8d08808344145ffd08a5713b44125",
+   "reference_L_median_mm": 131.8,
+   "reference_Lxy_median_mm": 34.0,
+   "reference_Lxy_gt100_frac": 0.1912,
+   "rule": "PDG 36 decay vertex from its b-hadrons' production points; L and Lxy quantiles + Lxy > 100 mm fraction reported; pass = two-sample KS p > 0.05 on L and on Lxy against the reference arrays (byte-identical rerun, genonly_s_decay_n5000_rerun_arrays.npz)",
+   "dropped": "the 76 mm upstream-notebook figure is not used"
+  },
+  "iii": "generator final-state charged particles (pT > 1 GeV, |eta| < 1, >= 1 tracker SimHit): pixel-L1 first-hit fraction, 95% Clopper-Pearson upper bound < 0.93",
+  "result": {
+   "file": "outputs/phase0/w12/w12_fixed_n50_gates.json",
+   "sha256": "5abbf421137d4623821fe705b168b41b3f8e7a8b3915c2439e2859a4c1070252",
+   "gate_i": true,
+   "gate_ii": true,
+   "gate_iii": true,
+   "STOP2": "PASS"
+  }
+ },
+ "stop3": {
+  "compare": "S3b vs S0 (LRT acceptance)",
+  "quantity": "triplet-supported edges summed over the 4 inner strip-inclusive edges P4->S1, S1->S2, S2->S3, S3->S4",
+  "operating_point": "S3b pair-test k raised from 3.0 in steps of 0.5 until >= 95% of truth displaced H -> ss seeds (|d0_truth| in [30, 300] mm, pT > 1 GeV) found by S0 survive",
+  "statistic": "reduction factor S0 / S3b, 1000-resample event-level bootstrap, percentile 95% CI",
+  "verdict": {
+   "ci_upper_below_3.0": "scope down to a short technical note",
+   "ci_straddles_3.0": "scale to 1000 signal events before the verdict",
+   "ci_lower_at_least_3.0": "proceed"
+  }
+ },
+ "s0_scope": {
+  "benchmark": {
+   "file": "outputs/phase0/w14/s0_benchmark.json",
+   "sha256": "b69f0ca2f0b14ead5d3ab0ea1fecb724791f71c3b32f08161eac32e21c75decc",
+   "s0_lrt_barrel_cpu_s_per_event": 269.6,
+   "threads": 16
+  },
+  "rule": "full 500 events if (CPU-s per event x endcap factor 3 x 500) / 16 threads <= 24 h wall; otherwise the fixed subset = the first N events of the generated sample (generation order), N = floor(24 h x 16 / (CPU-s x 3))",
+  "endcap_factor": 3.0,
+  "wall_budget_h": 24.0,
+  "decision": "full_500",
+  "extrapolated_wall_h": 7.02
+ },
+ "environment": {
+  "wslconfig": {
+   "memory": "12GB",
+   "processors": 16
+  },
+  "distro": "offset4d (E:\\Q4D-LRT\\.wsl)",
+  "image_base": "ghcr.io/opendatadetector/sw@sha256:31dc28312308e87d7406c1b494b1eed46e6ae743c3dc9f9bb239e45e9bc5f08c (sw:pr-8)",
+  "image_fixed": {
+   "tag": "localhost/offset4d/sw-pr8-ddg4fix:1",
+   "digest": "sha256:3d5ef690b63d326c074039e51b2d4acdbe72c447a5cafb02f624cd2cf5bf9e63",
+   "libDDG4_sha256": "a7f11545007c268378a17084df8d93fe277584e1c6e9b41916d9fb277b75a1c0",
+   "patch": "outputs/phase0/upstream/dd4hep_a3fdbc4_backport_1717.diff"
+  }
+ },
+ "figures": {
+  "style": ".agents/skills/hep-plotting/SKILL.md (ODD/ColliderML simulation label, vector .pdf + 300 dpi .png)"
+ },
+ "code_at_freeze": {
+  "src/offset4d/constants.py": "672c24c4f83e8fe0061115d43ffa4e1ea79713c72f2768450e2347cf7fc41aba",
+  "src/offset4d/env.py": "0329d30ffc13179eadf0b168a370cb121117b3aa0496f04f9f87c276f442aa0d",
+  "src/offset4d/helixfit.py": "3ece327a95d3297acb679968ab4c588e8ec6183b88e1976a6032d601557fcc26",
+  "src/offset4d/hfremote.py": "17b04e2804d3127f05fd7f2c6dc1048ff7f6a1afe5d8ff023b03e185803fdbc5",
+  "src/offset4d/io.py": "38234cfab9e7c0629993ebd1bb1ad68bb20f50cf3f99ebf010facfaa0732b358",
+  "src/offset4d/overlay.py": "866c7e5fb89e1f4775ed0a29eb8939258e9e3236a5fa84a5b0ed9fceee20e971",
+  "src/offset4d/strips.py": "b6230f84eb86ad855288ccd363220338ea6f71b9299b146dcd426c03efb4d6d0",
+  "src/offset4d/timing.py": "98505ecbf9a1d4c018497d4dc739d04f79e5b6f30131bcb61189ab52074d72e2",
+  "src/offset4d/triplets.py": "1d7c3ad6c5a7c01cde0f4c4a726308bf5e0c88405be75214f081f0c430aebbcb",
+  "src/offset4d/truth.py": "b75e878ca1dbb7b0907abfbe781df664919e7e95ec7068ae7e028ffab3c8b682"
+ }
+}

@@ -1,0 +1,21 @@
+PASSED tests/test_phase1.py::test_layer_table_covers_released_codes
+PASSED tests/test_phase1.py::test_truth_sequences_and_map
+PASSED tests/test_phase1.py::test_kernel_equals_phase0_kernel_per_bit
+PASSED tests/test_phase1.py::test_union_of_inner_layers_matches_brute_force[S0]
+PASSED tests/test_phase1.py::test_union_of_inner_layers_matches_brute_force[S3b]
+PASSED tests/test_phase1.py::test_seed_masks_match_reference_tests
+PASSED tests/test_phase1.py::test_kernel_on_endcap_and_transition_triples_equals_phase0_kernel
+PASSED tests/test_phase1.py::test_long_endcap_strips_use_radial_along_direction
+PASSED tests/test_phase1.py::test_common_random_numbers_and_static_modules
+PASSED tests/test_phase1.py::test_layout_bits
+PASSED tests/test_phase1.py::test_pool_without_replacement_and_exhaustion
+PASSED tests/test_phase1.py::test_overlay_window_shuffled_folded_and_late_fraction
+PASSED tests/test_phase1.py::test_stop3_operating_point_and_verdict
+PASSED tests/test_phase1.py::test_bootstrap_ratio_event_level
+SKIPPED [1] tests/test_phase1.py:334: closure not run
+SKIPPED [1] tests/test_phase1.py:343: signal QC not run
+SKIPPED [1] tests/test_phase1.py:354: analysis not run
+FAILED tests/test_phase1.py::test_overlay_manifest_500_events_zero_duplicates
+1 failed, 14 passed, 3 skipped in 27.70s
+
+# note (Windows side): the one failure is FileNotFoundError outputs/phase1/overlay_manifest.json (not synced; the run needs only data/phase1/overlay_manifest.npz). Skips: result files not on the Mac. Mac copy of tests/test_phase1.py predates test_production_complete_and_cross_host_provenance (18 tests).

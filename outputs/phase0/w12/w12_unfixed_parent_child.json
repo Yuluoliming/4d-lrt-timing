@@ -1,0 +1,226 @@
+{
+ "file": "data/phase0/w12_hp_pu0_unfixed_n10/runs/0/edm4hep.root",
+ "weak_b_from_bstar": {
+  "n": 24,
+  "n_vertex_at_origin_lt_1um": 0,
+  "n_consistent_lt_1um": 0,
+  "mismatch_median_mm": 117.11579947069633,
+  "mismatch_max_mm": 4048.433009269649
+ },
+ "weak_b_from_string": {
+  "n": 0,
+  "n_vertex_at_origin_lt_1um": 0,
+  "n_consistent_lt_1um": 0,
+  "mismatch_median_mm": null,
+  "mismatch_max_mm": null
+ },
+ "weak_b_from_other": {
+  "n": 0,
+  "n_vertex_at_origin_lt_1um": 0,
+  "n_consistent_lt_1um": 0,
+  "mismatch_median_mm": null,
+  "mismatch_max_mm": null
+ },
+ "bstar": {
+  "n": 0,
+  "n_vertex_at_origin_lt_1um": 0,
+  "n_consistent_lt_1um": 0,
+  "mismatch_median_mm": null,
+  "mismatch_max_mm": null
+ },
+ "note": "parent endpoint of a Pythia string (91/92) is its decay point in the generator record",
+ "rows": [
+  {
+   "evt": 0,
+   "pdg": 521,
+   "parent_pdg": 523,
+   "r_vertex": 34.62865951584784,
+   "r_parent_endpoint": 691.3389266400799,
+   "vertex_minus_parent_endpoint": 725.940493697834
+  },
+  {
+   "evt": 1,
+   "pdg": 531,
+   "parent_pdg": 533,
+   "r_vertex": 7.768093459239755,
+   "r_parent_endpoint": 23.349400738813124,
+   "vertex_minus_parent_endpoint": 17.187861915146808
+  },
+  {
+   "evt": 1,
+   "pdg": -511,
+   "parent_pdg": -513,
+   "r_vertex": 7.768093459239755,
+   "r_parent_endpoint": 23.349400738813124,
+   "vertex_minus_parent_endpoint": 17.187861915146808
+  },
+  {
+   "evt": 1,
+   "pdg": -521,
+   "parent_pdg": -523,
+   "r_vertex": 7.768093459239755,
+   "r_parent_endpoint": 53.798426073090354,
+   "vertex_minus_parent_endpoint": 50.84558535075549
+  },
+  {
+   "evt": 2,
+   "pdg": -511,
+   "parent_pdg": -513,
+   "r_vertex": 11.250071393759516,
+   "r_parent_endpoint": 151.71934955676912,
+   "vertex_minus_parent_endpoint": 140.55437615740126
+  },
+  {
+   "evt": 2,
+   "pdg": 521,
+   "parent_pdg": 523,
+   "r_vertex": 11.250071393759516,
+   "r_parent_endpoint": 151.71934955676912,
+   "vertex_minus_parent_endpoint": 140.55437615740126
+  },
+  {
+   "evt": 2,
+   "pdg": -521,
+   "parent_pdg": -523,
+   "r_vertex": 11.250071393759516,
+   "r_parent_endpoint": 132.21635016721652,
+   "vertex_minus_parent_endpoint": 121.10694450693788
+  },
+  {
+   "evt": 3,
+   "pdg": -531,
+   "parent_pdg": -533,
+   "r_vertex": 18.721116238218066,
+   "r_parent_endpoint": 4067.143415711077,
+   "vertex_minus_parent_endpoint": 4048.433009269649
+  },
+  {
+   "evt": 3,
+   "pdg": 521,
+   "parent_pdg": 523,
+   "r_vertex": 18.721116238218066,
+   "r_parent_endpoint": 4067.143415711077,
+   "vertex_minus_parent_endpoint": 4048.433009269649
+  },
+  {
+   "evt": 4,
+   "pdg": -511,
+   "parent_pdg": -513,
+   "r_vertex": 31.84737369241502,
+   "r_parent_endpoint": 1705.2682601481479,
+   "vertex_minus_parent_endpoint": 1736.8927233068528
+  },
+  {
+   "evt": 4,
+   "pdg": 531,
+   "parent_pdg": 533,
+   "r_vertex": 31.84737369241502,
+   "r_parent_endpoint": 22.833078028591437,
+   "vertex_minus_parent_endpoint": 9.449032144815991
+  },
+  {
+   "evt": 5,
+   "pdg": -511,
+   "parent_pdg": -513,
+   "r_vertex": 41.40771227416924,
+   "r_parent_endpoint": 168.713058864511,
+   "vertex_minus_parent_endpoint": 203.11965016888647
+  },
+  {
+   "evt": 5,
+   "pdg": 521,
+   "parent_pdg": 523,
+   "r_vertex": 41.40771227416924,
+   "r_parent_endpoint": 168.713058864511,
+   "vertex_minus_parent_endpoint": 203.11965016888647
+  },
+  {
+   "evt": 5,
+   "pdg": -511,
+   "parent_pdg": -513,
+   "r_vertex": 41.40771227416924,
+   "r_parent_endpoint": 84.20301200759656,
+   "vertex_minus_parent_endpoint": 117.11579947069633
+  },
+  {
+   "evt": 5,
+   "pdg": 531,
+   "parent_pdg": 533,
+   "r_vertex": 41.40771227416924,
+   "r_parent_endpoint": 84.20301200759656,
+   "vertex_minus_parent_endpoint": 117.11579947069633
+  },
+  {
+   "evt": 6,
+   "pdg": -521,
+   "parent_pdg": -523,
+   "r_vertex": 27.293983829243906,
+   "r_parent_endpoint": 11.467803346602981,
+   "vertex_minus_parent_endpoint": 38.62620426914278
+  },
+  {
+   "evt": 6,
+   "pdg": 511,
+   "parent_pdg": 513,
+   "r_vertex": 27.293983829243906,
+   "r_parent_endpoint": 11.467803346602981,
+   "vertex_minus_parent_endpoint": 38.62620426914278
+  },
+  {
+   "evt": 6,
+   "pdg": 511,
+   "parent_pdg": 513,
+   "r_vertex": 27.293983829243906,
+   "r_parent_endpoint": 295.0104945632481,
+   "vertex_minus_parent_endpoint": 321.6421437329079
+  },
+  {
+   "evt": 7,
+   "pdg": -531,
+   "parent_pdg": -533,
+   "r_vertex": 36.23918607961424,
+   "r_parent_endpoint": 123.99820739806066,
+   "vertex_minus_parent_endpoint": 87.91552591102133
+  },
+  {
+   "evt": 7,
+   "pdg": 511,
+   "parent_pdg": 513,
+   "r_vertex": 36.23918607961424,
+   "r_parent_endpoint": 123.99820739806066,
+   "vertex_minus_parent_endpoint": 87.91552591102133
+  },
+  {
+   "evt": 8,
+   "pdg": -521,
+   "parent_pdg": -523,
+   "r_vertex": 40.55922855499181,
+   "r_parent_endpoint": 1148.30856715391,
+   "vertex_minus_parent_endpoint": 1188.0533686675885
+  },
+  {
+   "evt": 9,
+   "pdg": 511,
+   "parent_pdg": 513,
+   "r_vertex": 24.74662656757736,
+   "r_parent_endpoint": 120.35834503136722,
+   "vertex_minus_parent_endpoint": 101.58885017848488
+  },
+  {
+   "evt": 9,
+   "pdg": -511,
+   "parent_pdg": -513,
+   "r_vertex": 24.74662656757736,
+   "r_parent_endpoint": 7.980983935198656,
+   "vertex_minus_parent_endpoint": 20.25105901431275
+  },
+  {
+   "evt": 9,
+   "pdg": 521,
+   "parent_pdg": 523,
+   "r_vertex": 24.74662656757736,
+   "r_parent_endpoint": 7.980983935198656,
+   "vertex_minus_parent_endpoint": 20.25105901431275
+  }
+ ]
+}
