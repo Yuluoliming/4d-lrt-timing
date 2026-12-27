@@ -48,8 +48,10 @@ def parts():
 # ============================================================ environment
 def test_caches_are_on_e_drive():
     import os
+    cache_root = (ROOT / ".cache").resolve()
+    assert cache_root.drive.upper() == "E:"
     for k in ("PIP_CACHE_DIR", "HF_HOME", "NUMBA_CACHE_DIR", "MPLCONFIGDIR", "TMP", "COLLIDERML_CACHE"):
-        assert os.environ[k].upper().startswith("E:\\Q4D-LRT"), (k, os.environ[k])
+        assert Path(os.environ[k]).resolve().is_relative_to(cache_root), (k, os.environ[k])
     snap = env.disk_snapshot()
     assert snap["drives"]["C:\\"]["free_gb"] > 40
 

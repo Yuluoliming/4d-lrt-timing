@@ -23,6 +23,10 @@ REMOTE_URL = "https://github.com/Yuluoliming/4d-lrt-timing.git"
 MAX_FILE_MB = 25.0
 
 ALLOWED_OUTPUT_EXT = {".json", ".txt", ".sha256", ".patch", ".diff", ".csv"}
+EXPLICIT_PUBLIC_MD = {
+    "outputs/phase2_exploratory/plan_b/plan_b_numbers.md",
+    "outputs/phase3_r6/r6_numbers.md",
+}
 FORBIDDEN_NAME_PARTS = ("internal_notes", "issue_draft", "issue_concise_final", "issue_final_ready", "r5_resolution_summary", "production_hosts")
 
 
@@ -102,7 +106,7 @@ def export_tree(out: Path) -> dict:
                 continue
             rel = p.relative_to(ROOT)
             rel_s = rel.as_posix()
-            if p.suffix.lower() not in ALLOWED_OUTPUT_EXT:
+            if p.suffix.lower() not in ALLOWED_OUTPUT_EXT and rel_s not in EXPLICIT_PUBLIC_MD:
                 continue
             if any(bad in p.name.lower() for bad in FORBIDDEN_NAME_PARTS):
                 continue

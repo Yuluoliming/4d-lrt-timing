@@ -25,7 +25,7 @@
 \usepackage{rotating}
 \usepackage[section]{placeins}
 \usepackage[font=small,labelfont=bf]{caption}
-\hypersetup{pdftitle={Hit-timing requirements and pointing-free four-dimensional seeding for large-radius tracking at <mu> = 200}, pdfauthor={Author Name}}
+\hypersetup{pdftitle={Layered hit timing and pointing-free four-dimensional seeding for large-radius tracking at <mu> = 200}, pdfauthor={Ziqing Li}}
 
 \graphicspath{{figures/}}
 \renewcommand{\topfraction}{0.92}
@@ -47,30 +47,30 @@
 \newcommand{\vi}[2]{\makecell{\rule{0pt}{8.6pt}#1\\[-1pt]{\fontsize{7}{8}\selectfont [#2]}}}
 \setlength{\emergencystretch}{2em}
 
-\newcommand{\papertitle}{Hit-timing requirements and pointing-free four-dimensional seeding for large-radius tracking at $\avmu = 200$}
+\newcommand{\papertitle}{Layered hit timing and pointing-free four-dimensional seeding for large-radius tracking at $\avmu = 200$}
 \newcommand{\paperabstract}{%
-Large-radius tracking recovers charged particles from displaced decays, but its wide impact-parameter acceptance multiplies the hit combinations at high pile-up.
-We study how precisely silicon hits must be timed to keep this search tractable at $\avmu = 200$, using the simulated Open Data Detector, $\Hss\to 4b$ signals with minimum-bias overlay, one classical reconstruction chain and a pre-registered protocol.
-The time-of-flight test uses the distance between two hits, not the interaction point.
-At a displaced fake rate of at most 5\%, the signal efficiency is 0.421 without timing, 0.533 with a per-hit time gate only, 0.556 with 50~ps pixels and 1~ns strips, and 0.652 with 100~ps in every layer.
-The gate accounts for 83\% of the gain of the pixel--strip scenario at this fake rate (64\% on a finer grid of selections) and for 55\% at fixed track-quality cuts.
-On identical 100~ps hardware, the pair test adds 10.3 percentage points to a gate at this fake rate and 5.0 at fixed cuts.
-At fixed cuts it recovers 26.5 [10.7, 45.3] percentage points more of the 83 particles that arrive 1--2~ns late than a search without timing.
-Single-thread CPU time falls by factors of 1.80 (gate), 1.79 (pixels and strips) and 2.40 (100~ps), and peak memory from 54.0 to 18.5, 15.2 and 4.9~GB.
-We also document an inconsistent treatment of missing times in the ACTS seeding and lost displaced vertices in the released $\Hss$ sample.
-Track-level results hold for one chain and two samples of 100 events.}
+Large-radius tracking recovers charged particles from displaced decays, but opening the search multiplies hit combinations at high pile-up.
+We compare representative layer resolutions and timing strategies at $\avmu=200$ in the simulated Open Data Detector with one reconstruction chain.
+A pointing-free test compares the time difference of neighbouring hits with their flight time.
+With 50~ps pixels and 1~ns strips, a per-hit gate delivers about two thirds of the gain of the standalone pair test over no timing (64--69\% on the fine grid at two matching purities).
+At uniform 100~ps, replacing the gate with pairs or adding pairs after the gate improves efficiency by about 8--10 percentage points at the empirical 5\% global fake-rate frontier.
+For 30--300~mm tracks at their own 5\% fake-rate ceiling, standalone pairs raise efficiency from 13.7\% without timing to 33.3\%, 8.3 percentage points above the 100~ps gate. The combined control also reaches 33.3\% on the original grid.
+For residuals of 1--2~ns defined by the closest hit to the origin, standalone pairs gain 26.5 [10.7, 45.3] percentage points over no timing at fixed cuts. Earliest-hit rebinning gives 28.4 [13.2, 46.3].
+At the latest delays the narrow gate removes hits that subsequent pairs cannot recover.
+Replacing the 100~ps gate with pairs lowers single-thread CPU cost by a factor of 1.17.
+These comparisons cover the tested configurations and reconstruction choices.}
 \newcommand{\paperkeywords}{Timing detectors; Particle tracking detectors (Solid-state detectors); Pattern recognition, cluster finding, calibration and fitting methods; Simulation methods and programs}
 
 \ifjinst
   \title{\boldmath \papertitle}
-  \author[a,1]{Author Name\note{Corresponding author.}}
-  \affiliation[a]{Affiliation}
-  \emailAdd{corresponding.author@example.org}
+  \author[a,1]{Ziqing Li\note{Corresponding author.}}
+  \affiliation[a]{Independent Researcher}
+  \emailAdd{ziqingli1027@gmail.com}
   \abstract{\paperabstract}
   \keywords{\paperkeywords}
 \else
   \title{\bfseries \papertitle}
-  \author{Author Name\thanks{Corresponding author. E-mail: corresponding.author@example.org}\\[4pt] \normalsize Affiliation}
+  \author{Ziqing Li\thanks{Corresponding author. E-mail: ziqingli1027@gmail.com}\\[4pt] \normalsize Independent Researcher}
   \date{}
 \fi
 
@@ -102,13 +102,13 @@ ATLAS has examined the effect of four-dimensional tracking beyond Run~4 with ide
 For long-lived particles, timing has mostly been considered at the level of tracks, vertices or arrival times~\cite{Liu:2018wte}.
 A full simulation of a muon-collider detector showed that hit-time windows chosen to suppress beam-induced background also reject the hits of slow charged long-lived particles~\cite{Littmann:2025muc}.
 A scaling argument in a study of detector co-design relates the width of the time window to the number of seed combinations and thus to CPU time~\cite{Dorigo:2026codesign}, and open-source tracking software has recently gained optional time cuts in its seeding~\cite{ACTS:6101} and support for multi-pass tracking~\cite{ACTS:5370}.
-We are not aware of a published study that quantifies, layer by layer, how well silicon hits must be timed for displaced-track seeding at $\avmu = 200$, or how much of the benefit a simple cut on the arrival time of each hit would already provide.
+We compare representative layered timing configurations and uses of time at $\avmu=200$. A scan with specified physics and computing targets would be needed to determine minimum resolutions for individual layers.
 
 This paper addresses five questions with simulated data:
 \begin{enumerate}
 \setlength{\itemsep}{1pt}
 \item How many hit combinations does the large-radius search add, and how many of them does hit timing remove?
-\item How much of this reduction comes from a per-hit time gate, and how much from a time-of-flight test on pairs of hits?
+\item How do a per-hit gate and a time-of-flight test on hit pairs compare, separately and in combination?
 \item Does the reduction improve complete tracks at a fixed fake rate?
 \item What happens to slow particles, which a time gate can reject?
 \item How much CPU time and memory does timing save?
@@ -181,15 +181,36 @@ A proposed addition to the documentation of the data set describes the same beha
 We therefore draw $K$ entries from a binomial distribution with $N$ trials and probability 0.7323, the share that we measured.
 Entries are drawn without replacement, so no collision is used twice within the main sample.
 
-About 12.7\% of the released hit times are 25~ns or later.
-They come from slow secondary particles and would be read out with a later crossing.
-We remove them from their own window and add the late hits of a different event at their time modulo 25~ns.
-This represents an uninterrupted filled bunch train and an ideal readout window.
-A window contains 248\,135 hits on average.
+In the 100 main test windows, 12.71\% of sensor hits come from the out-of-time donor (244\,584 hits per window on average). We retain current-crossing times below 25~ns in their original phase, including 101\,936 negative-time hits (0.42\%).
+All 2\,229 negative signal hits follow negative collision times from the beam-spot spread. The other 99\,707 come from current-crossing pile-up, whose hit tables lack individual vertex times.
+Negative times thus retain the phase of their own collision, while donor hits with simulated times of at least 25~ns are folded into $[0,25)$~ns.
+The overlay represents an uninterrupted bunch train and an idealised readout. Across all 500 windows of the main sample, a window contains 248\,135 hits on average (12.76\% from the donor).
 
-As a closure test we compared the overlay with 100 released $\ttb$ events that were simulated with $\avmu = 200$.
-The mean number of hits per event agrees within $\pm 2\%$ in all 48 layers; the largest deviation is $-0.98\%$ with a statistical half-width of 1.04\%.
+Mean layer occupancies agree within $\pm2\%$ with 100 released $\ttb$ events. Since reusing one donor can correlate crossing offsets, a post-freeze exploratory check draws distinct donors for offsets one through five and two tail groups (six through 39 and 40 onwards), outside the test sample.
+For 30 matched windows, the single- and separate-donor overlays give 246\,654.9 and 246\,455.5 hits per window and identical occupied-module percentiles of 43 (95th) and 92 (99th). Random distinct-particle pairs on calibrated edges give a binned time-minus-chord residual distance of 0.0018 in total variation.
+Table~\ref{tab:oot-closure} includes an own-crossing-only reconstruction. With separate donors, global efficiency shifts by $-0.23$~pp for 100~ps pairs and $-1.85$~pp for the 100~ps gate. For the gate, the contiguous five-window block interval is $[-2.83,-0.90]$~pp.
+For standalone pairs, the 30--300~mm local efficiency shifts by $-1.37$~pp. The marginal occupancy check and these efficiency shifts describe different aspects of closure.
 
+\begin{table}[!htbp]
+\centering
+\caption{Post-freeze exploratory closure over the same 30 test windows. Efficiencies [\%] use the global 24-point empirical 5\% ceiling. Triplets are in millions per window before track finding.}
+\label{tab:oot-closure}
+\tablesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Scenario & Single eff. & Separate eff. & Own eff. & Single trip. & Separate trip. & Own trip. \\
+\midrule
+\scn{no timing} & 40.6 & 41.1 & 43.0 & 295.69 & 292.31 & 168.57 \\
+\scn{time gate} & 54.0 & 52.9 & 55.0 & 88.70 & 88.16 & 67.43 \\
+\scn{100 ps gate} & 58.0 & 56.1 & 57.7 & 59.84 & 59.62 & 51.27 \\
+\scn{100 ps everywhere} & 67.7 & 67.4 & 67.4 & 20.34 & 20.29 & 18.85 \\
+\scn{100 ps gate + pairs} & 67.7 & 67.7 & 67.4 & 20.14 & 20.09 & 18.77 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
 \subsection{Truth definitions and data hygiene}
 
 Three properties of the released files could bias a tracking study.
@@ -244,7 +265,7 @@ They differ in the resolution per layer type, in how the reconstruction uses the
 
 \begin{table}[!htbp]
 \centering
-\caption{Timing scenarios. ``Gate'' is the per-hit time gate of eq.~(\ref{eq:gate}), ``pairs'' the pointing-free pair test of eq.~(\ref{eq:pair}). In the 1D geometry long strips enter with their strip centre (barrel) or as stereo space points (endcaps); in the 2D geometry they have their true position along the strip. A dash means no time measurement. The figures use the same names.}
+\caption{Timing scenarios. ``Gate'' is the per-hit time gate of eq.~(\ref{eq:gate}), ``pairs'' the pointing-free pair test of eq.~(\ref{eq:pair}). In the 1D geometry long strips enter with their strip centre (barrel) or as stereo space points (endcaps); the truth column denotes the idealised truth-position reference. A dash means no time measurement. The star marks the post-freeze exploratory control. In the figure legends, the truth-position reference appears as ``2D strips''.}
 \label{tab:scenarios}
 \tablesize
 \setlength{\tabcolsep}{4pt}
@@ -255,7 +276,7 @@ They differ in the resolution per layer type, in how the reconstruction uses the
 Scenario & Pixel & Short st. & Long st. & Use of time & Strips \\
 \midrule
 \scn{no timing} & -- & -- & -- & none & 1D \\
-\scn{no timing, 2D strips} & -- & -- & -- & none & 2D \\
+\scn{no timing, truth reference} & -- & -- & -- & none & truth \\
 \scn{time gate} & 50~ps & 1~ns & 1~ns & gate & 1D \\
 \scn{100 ps gate} & 100~ps & 100~ps & 100~ps & gate & 1D \\
 \scn{ideal window} & \multicolumn{3}{c}{true time in $[-1, +2]$~ns} & window & 1D \\
@@ -265,23 +286,18 @@ Scenario & Pixel & Short st. & Long st. & Use of time & Strips \\
 \scn{50 ps + 1 ns + gate} & 50~ps & 1~ns & 1~ns & pairs, gate & 1D \\
 \scn{50 ps + 0.5 ns} & 50~ps & 0.5~ns & 1~ns & pairs & 1D \\
 \scn{100 ps everywhere} & 100~ps & 100~ps & 100~ps & pairs & 1D \\
+\scn{100 ps gate + pairs}* & 100~ps & 100~ps & 100~ps & gate, pairs & 1D \\
 \scn{30 ps, 1D strips} & 30~ps & 30~ps & 30~ps & pairs & 1D \\
-\scn{30 ps, 2D strips} & 30~ps & 30~ps & 30~ps & pairs & 2D \\
+\scn{30 ps, truth reference} & 30~ps & 30~ps & 30~ps & pairs & truth \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Three points are important for the interpretation.
+The scenarios sample several hardware and algorithm choices.
 \begin{itemize}
 \setlength{\itemsep}{1pt}
-\item The scenarios with a pair test are separate, layered detector concepts.
-They are not a scan of one parameter, and we do not derive a threshold resolution from them.
-\item \scn{time gate} uses the same hardware as \scn{50 ps + 1 ns}, and \scn{100 ps gate} the same hardware as \scn{100 ps everywhere}.
-Within each pair, only the use of the times differs.
-\item The two 2D scenarios belong to a different detector geometry.
-\scn{no timing, 2D strips} is the limit of perfectly two-dimensional long strips.
-It is not an upper bound for \scn{no timing}.
-Our primary comparisons stay within one geometry: \scn{30 ps, 2D strips} is compared with \scn{no timing, 2D strips}, and all other scenarios with \scn{no timing}.
+\item The hybrid gate and pair scenarios share the same layer resolutions. At uniform 100~ps, \scn{100 ps gate} uses only the gate, \scn{100 ps everywhere} uses only pairs, and \scn{100 ps gate + pairs} applies the gate before pairs.
+\item The idealised truth-position reference replaces all three long-strip coordinates with truth and retains the transverse fit uncertainties. Endcap stereo association still runs first. Points, including ghost pairings, use the midpoint of the two constituent truth positions. The along-direction error in the pair test is set to zero for every class, including pixels and short strips.
 \end{itemize}
 
 \subsection{Pointing-free pair test}
@@ -348,7 +364,7 @@ The time of a space point is the mean of the two sensor times, so its resolution
 \emph{In the endcap long strips, a nominal resolution of 100~ps thus corresponds to 71~ps, and 1~ns to 0.71~ns.}
 Both hits must pass the time gate.
 To show that the conclusions do not depend on this gain, we repeat the main comparison for particles without any endcap hit (section~\ref{sec:regions}).
-The barrel long-strip modules of the ODD are double-sided as well, but we treat their hits as one-dimensional throughout.
+The barrel long-strip modules of the ODD are double-sided as well. The measured-position scenarios treat their hits as one-dimensional.
 
 \subsection{From triplets to tracks}
 \label{sec:chain}
@@ -381,10 +397,10 @@ We quote two main results.
 \begin{itemize}
 \setlength{\itemsep}{1pt}
 \item The \textbf{frontier} is the highest efficiency at a displaced fake rate below a given limit, taken over a grid of 24 selections: at least 5, 6, 7 or 8 hits, combined with $\chindf$ below 2, 5, 10, 30, 100 or no cut.
-The limit of 5\% is pre-registered; limits of 2\%, 3\% and 20\% are post-hoc.
+The pre-registered 5\% limit is an in-sample empirical ceiling. Limits of 2\%, 3\% and 20\% are post-hoc.
 Because the grid is discrete, the frontier moves in steps.
 To see how much this matters, we repeat the comparisons at a fixed fake rate on a \emph{fine grid}, chosen post-hoc: the same four numbers of hits combined with 120 values of the $\chindf$ cut between 0.02 and 100, or 480 selections.
-We checked the selection bias by choosing the grid point on one half of the windows and evaluating it on the other half: the efficiency changes by at most 2.2 percentage points.
+We choose a point on one half of the windows and measure efficiency, actual fake rate and fake counts on the other half.
 \item \textbf{WP2} is the fixed selection of at least 7 hits and $\chindf < 2$.
 WP1 has the same number of hits and $\chindf < 10$.
 \end{itemize}
@@ -408,26 +424,28 @@ We distinguish three classes of results:
 \setlength{\itemsep}{1pt}
 \item \emph{pre-registered}: defined in a protocol;
 \item \emph{post-hoc}: computed later from the production output, such as other fake-rate limits and detector regions;
-\item \emph{post-freeze exploratory}: additional computations made after the test results were known, namely the refit with multiple scattering, the efficiency before ambiguity resolution, the CPU-time measurement and the scan of the gate edge.
+\item \emph{post-freeze exploratory}: additional computations made after the test results were known, namely the refit with multiple scattering, the efficiency before ambiguity resolution, the CPU-time measurement the scan of the gate edge, and the additional timing, overlay and seed-acceptance controls described in appendix~\ref{app:audit}.
 \end{itemize}
 The production ran on two computers with different processor architectures, x86-64 and arm64.
 Repeated windows agree in every hit assignment and every count (appendix~\ref{app:audit}).
 
 %=====================================================================================================================
-\section{Seed-level combinatorial requirements and timing robustness}
+\section{Seed-level combinatorics and timing robustness}
 \label{sec:seed}
 
 \subsection{Cost of the large-radius search and reduction by timing}
 
 Figure~\ref{fig:ladder} shows the number of supported edges per event in the large-radius search, divided by the number in a prompt search without timing.
 Our primary quantity is the sum over the four inner edges that involve strips, P4$\to$S1, S1$\to$S2, S2$\to$S3 and S3$\to$S4.
-Without timing, opening the acceptance from $|d_0| \le 3$~mm to 300~mm multiplies this number by 79.7.
+Without timing, the complete change from prompt to large-radius acceptance multiplies this count by 79.7, all supported edges by 7.97 and all triplets by 2.52 over 500 windows.
+The nominal $|d_0|$ and $|z_0|$ limits move from 3 to 300~mm and from 200 to 500~mm, respectively. Both selections include the calibrated layer-dependent margins.
+In the post-freeze exploratory 100-window comparison, relaxing $|d_0|$ alone gives factors of 28.15, 3.58 and 1.57. Relaxing both limits on the same windows gives 79.62, 7.96 and 2.51.
 With 50~ps pixels and 1~ns strips the factor is 19.7.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics{P1_1_timing_ladder.pdf}
-\caption{Supported edges per event in the large-radius search, divided by the prompt search without timing, for each timing scenario. Every series is divided by its own prompt count (same edges, same category). Blue: full detector in the one-dimensional strip-centre geometry of the seed-level study; the track-level study replaces the endcap long strips by stereo space points, so its full-detector ratios differ. Dashed lines: \scn{30 ps, 2D strips}, shown for reference; they are not lower bounds. Filled markers: 500 windows. Open markers (time-gate controls): 100 windows. The 95\% intervals are smaller than the markers.}
+\caption{Supported edges per event in the large-radius search, divided by the prompt search without timing, for each timing scenario. Every series is divided by its own prompt count (same edges, same category). Blue: full detector in the one-dimensional strip-centre geometry of the seed-level study; the track-level study replaces the endcap long strips by stereo space points, so its full-detector ratios differ. Dashed lines: \scn{30 ps, truth reference}, shown for reference; they are not lower bounds. Filled markers: 500 windows. Open markers (time-gate controls): 100 windows. The 95\% intervals are smaller than the markers.}
 \label{fig:ladder}
 \end{figure}
 
@@ -469,7 +487,9 @@ In $\ttb$ windows, which contain no overlaid signal, the primary factor is 4.006
 
 \subsection{A time gate provides most of the reduction}
 
-A large part of the random combinations contains out-of-time hits, and a time gate removes these without any pair test.
+The gate rejects hits from current and earlier crossings. The post-hoc census gives 68.50\% of rejected hits from the current collision and same-crossing pile-up and 31.50\% from the donor. The current-crossing component includes late secondaries and looping trajectories. Individual particle histories are unavailable for the pile-up hits.
+In the exploratory 30-window comparison (table~\ref{tab:oot-closure}), the hybrid gate removes 60.0\% of triplets with only current-crossing hits and 70.0\% with the single-donor overlay. The 100~ps pair test removes 88.8\% and 93.1\%, respectively.
+At the global frontier, the hybrid gate gains 12.01~pp with current-crossing hits and 13.39~pp with the donor. The corresponding gains for 100~ps pairs are 24.48 and 27.02~pp.
 Table~\ref{tab:gate} compares the two uses of time.
 The gate alone, with the hardware of \scn{50 ps + 1 ns}, keeps 75.2\% of all hits and reduces the four inner edges by a factor of 2.981 [2.953, 3.012].
 Adding the pair test raises the factor to 4.460 [4.415, 4.511].
@@ -478,7 +498,7 @@ No true displaced seed of this sample is lost by the gate.
 
 \begin{table}[!htbp]
 \centering
-\caption{Seed level, post-hoc: time-gate controls in 100 signal windows. The reduction factors are relative to \scn{no timing} at $k = 3$. The share of kept hits is measured in five windows. The efficiency refers to 1\,868 true displaced seeds with $30 \le |d_0| \le 300$~mm.}
+\caption{Seed level, post-hoc: time-gate controls in 100 signal windows. The reduction factors are relative to \scn{no timing} at $k = 3$. The share of kept hits is measured in five windows. The efficiency refers to 1\,868 true displaced seeds with $30 \le |d_0| \le 300$~mm and $|z_0|\le500$~mm.}
 \label{tab:gate}
 \tablesize
 \begin{tabular}{lcccc}
@@ -499,10 +519,10 @@ Scenario & Four inner edges & All edges & Hits kept & Displaced seed efficiency 
 
 A time cut can only remove seeds.
 Figure~\ref{fig:seedeff} shows that it removes very few.
-Averaged over displaced seeds, the efficiency is 97.43\% without timing and 97.00\% with \scn{50 ps + 1 ns}.
-Among displaced particles that fulfil the signal definition of section~\ref{sec:data}, 99.30\% have at least one accepted seed, both without timing and with \scn{50 ps + 1 ns} or \scn{100 ps everywhere}.
-The scenario \scn{30 ps, 2D strips} has a slightly higher seed efficiency than \scn{no timing}.
-This is an effect of the strip geometry and not of the timing: without timing, the true strip position alone raises the efficiency to 98.45\%, and adding 30~ps timing lowers it to 98.13\%.
+The no-timing and hybrid pair efficiencies in the 100 control windows are 97.43\% and 97.00\%. In the 500 windows of figure~\ref{fig:seedeff} they are 96.81\% and 96.46\%.
+In the true 30--300~mm region, 1\,822 of 1\,934 particles (94.21\%) in the section~\ref{sec:data} fiducial sample have an accepted seed. Adding $|z_0|\le500$~mm in truth gives 1\,708 of 1\,720 (99.30\%).
+These particle counts agree for no timing, hybrid pairs and uniform 100~ps pairs.
+In the 100 control windows, the truth-position reference reaches 98.45\% seed efficiency without timing and 98.13\% with 30~ps (97.56\% across all 500 windows).
 
 The symmetric window, which assumes $\beta = 1$, visibly reduces the efficiency for protons (figure~\ref{fig:seedeff}, bottom).
 The asymmetric window of eq.~(\ref{eq:pair}) avoids this.
@@ -518,12 +538,12 @@ The asymmetric window of eq.~(\ref{eq:pair}) avoids this.
 
 A time-of-flight test can also be built from the distances of the two hits to the interaction point, $\Delta t - (|\mathbf{x}_j| - |\mathbf{x}_i|)/c$.
 Such a convention was proposed for ACTS in a pull request that was closed without being merged~\cite{ACTS:5610}.
-It is exact for prompt particles and biased for displaced ones.
+It is exact for a straight trajectory from the nominal origin at $c$. In a magnetic field the arc, chord and change in the distance from the origin generally differ.
 Figure~\ref{fig:tof} compares both conventions on true hit pairs.
 For $|d_0|$ between 100 and 300~mm, the median residual is 0.94~ps for the chord and 19.0~ps for the convention that points to the interaction point; the 95th percentiles are 16.4 and 132~ps.
 This range contains 114 true pixel pairs.
 With 50~ps pixels, the pointing convention rejects 5.9\% [2.0, 12.7] of them with a symmetric window and 2.8\% [0.5, 6.8] with the asymmetric one, compared with 0.27\% for the chord and a symmetric window.
-The chord costs no more to compute, so there is no reason to accept this bias in a displaced search.
+These comparisons use true seed pairs. An end-to-end comparison at a common local track fake rate remains to be made.
 
 \begin{figure}[!htbp]
 \centering
@@ -542,7 +562,7 @@ These losses are not a cost of timing itself.
 They appear because the test uses a wrong resolution.
 If the width of the offsets is known and included, or if hits in the tail are flagged and carry their own resolution, the efficiency returns to its original value within the statistical uncertainty.
 The price is a weaker reduction of the combinations: the factor falls from 43.04 to 19.94 for the known offsets and to 26.07 for the flagged tail.
-A timing detector for displaced tracking therefore needs a calibrated time resolution per hit more than a small nominal value.
+These seed results motivate calibration of the per-hit uncertainty. Track-level recovery can differ (table~\ref{tab:track-robust}).
 
 Dead modules act differently.
 With 5\% dead modules the seed efficiency falls by 13.33~pp in \scn{no timing} and by the same amount in \scn{50 ps + 1 ns}, and the ratio of the two scenarios is unchanged.
@@ -557,13 +577,13 @@ Dead modules are a detector condition and not a timing systematic.
 \toprule
 Base scenario & Time response & Four inner edges & Displaced seed efficiency [\%] \\
 \midrule
-\scn{30 ps, 2D strips} & nominal, 30 ps & 43.04 [42.28, 43.89] & 98.13 [97.09, 98.95] \\
-\scn{30 ps, 2D strips} & 50 ps module offsets, not calibrated & 43.89 & 88.49 [86.66, 90.49] \\
-\scn{30 ps, 2D strips} & 50 ps module offsets, recalibrated & 19.94 [19.60, 20.33] & 98.39 [97.50, 99.12] \\
-\scn{30 ps, 2D strips} & 5\% tail of 500 ps, not flagged & 44.93 & 88.33 [85.96, 90.28] \\
-\scn{30 ps, 2D strips} & 5\% tail of 500 ps, flagged & 26.07 [25.67, 26.52] & 98.13 [97.11, 98.94] \\
-\scn{30 ps, 2D strips} & 5\% tail of 150 ps, not flagged & 43.34 & 93.42 [91.56, 94.91] \\
-\scn{30 ps, 2D strips} & 5\% tail of 150 ps, flagged & 33.58 & 98.13 \\
+\scn{30 ps, truth reference} & nominal, 30 ps & 43.04 [42.28, 43.89] & 98.13 [97.09, 98.95] \\
+\scn{30 ps, truth reference} & 50 ps module offsets, not calibrated & 43.89 & 88.49 [86.66, 90.49] \\
+\scn{30 ps, truth reference} & 50 ps module offsets, recalibrated & 19.94 [19.60, 20.33] & 98.39 [97.50, 99.12] \\
+\scn{30 ps, truth reference} & 5\% tail of 500 ps, not flagged & 44.93 & 88.33 [85.96, 90.28] \\
+\scn{30 ps, truth reference} & 5\% tail of 500 ps, flagged & 26.07 [25.67, 26.52] & 98.13 [97.11, 98.94] \\
+\scn{30 ps, truth reference} & 5\% tail of 150 ps, not flagged & 43.34 & 93.42 [91.56, 94.91] \\
+\scn{30 ps, truth reference} & 5\% tail of 150 ps, flagged & 33.58 & 98.13 \\
 \midrule
 \scn{50 ps + 1 ns} & nominal & 4.037 & 97.00 \\
 \scn{50 ps + 1 ns} & 5\% tail of five times $\sigma_t$, not flagged & 4.184 & 91.22 [89.01, 93.04] \\
@@ -578,6 +598,25 @@ Base scenario & Time response & Four inner edges & Displaced seed efficiency [\%
 \caption{Change of the displaced seed efficiency ($30 \le |d_0| \le 300$~mm) against the number of supported edges, both relative to the base scenario, when the time response or the detector is degraded. The insets magnify the points close to $(1, 0)$ on linear axes. Open markers: the degraded hits are flagged, or the resolution in the test is recalibrated. These points and the tails of $5\,\sigma_t$ use 100 windows, the others 500; each point is compared with its base scenario in the same windows. Error bars: 95\% intervals of the paired difference and ratio. Dead modules cost the same efficiency without any timing ($-3.5$~pp at 1\%, $-13.3$~pp at 5\%).}
 \label{fig:robust}
 \end{figure}
+
+The post-hoc comparison of frozen track results includes timing offsets and tails. At 30~ps in the truth-position reference, widening the test using the known 50~ps offset width leaves WP2 efficiency 3.91~pp below nominal. Tail flags assume perfect knowledge of the broad component. The dead-module results concern seeds.
+
+\begin{table}[!htbp]
+\centering
+\caption{Post-hoc track-level robustness from the frozen production. Each cell gives nominal, untreated and treated counts out of 1\,408. Treatment uses the known offset width or perfect tail flags. The frontier uses the original 24-point grid and global 5\% ceiling.}
+\label{tab:track-robust}
+\tablesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Timing degradation & WP2 found & Frontier found \\
+\midrule
+Hybrid, $5\sigma_t$ tail & 677 / 639 / 671 & 783 / 729 / 781 \\
+30 ps truth reference, 50 ps offsets & 841 / 757 / 786 & 1118 / 1020 / 1039 \\
+30 ps truth reference, 500 ps tail & 841 / 768 / 815 & 1118 / 1050 / 1060 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Relation to the track-level study}
 \label{sec:bridge}
@@ -605,12 +644,12 @@ Section~\ref{sec:preamb} shows directly where the gain arises.
 Table~\ref{tab:main} gives the efficiency at a displaced fake rate of at most 5\% and at WP2 for all scenarios.
 Without timing, the chain finds 42.1\% of the signal particles at this fake rate.
 The per-hit gate raises this to 53.3\%, \scn{50 ps + 1 ns} to 55.6\%, \scn{100 ps everywhere} to 65.2\% and \scn{30 ps, 1D strips} to 75.5\%.
-In the 2D geometry, the efficiency rises from 52.3\% without timing to 79.4\% with 30~ps.
+In the truth-position reference, efficiency rises from 52.3\% without timing to 79.4\% with 30~ps.
 Figure~\ref{fig:frontier} shows the full dependence on the fake rate, and table~\ref{tab:limits} the frontier for four limits.
 
 \begin{table}[!htbp]
 \centering
-\caption{Track level, pre-registered: efficiency at a displaced fake rate of at most 5\%, with the selected grid point (minimum number of hits, maximum $\chindf$), and results at WP2, for 1\,408 signal particles in 100 test windows. The last column gives efficiency / total fake rate without any selection, for diagnosis only. In all tables, fake rates below $10^{-3}$ are given in powers of ten. The scenarios with 2D strips have a different geometry (section~\ref{sec:scenarios}).}
+\caption{Track level, pre-registered: efficiency at a displaced fake rate of at most 5\%, with the selected grid point (minimum number of hits, maximum $\chindf$), and results at WP2, for 1\,408 signal particles in 100 test windows. The last column gives efficiency / total fake rate without any selection, for diagnosis only. In all tables, fake rates below $10^{-3}$ are given in powers of ten. The truth-position scenarios use idealised measurements (section~\ref{sec:scenarios}).}
 \label{tab:main}
 \widetablesize
 \setlength{\tabcolsep}{3.2pt}
@@ -621,7 +660,7 @@ Figure~\ref{fig:frontier} shows the full dependence on the fake rate, and table~
 Scenario & Efficiency & Point & Displ.\ fake & Efficiency & Displ.\ fake & Total fake & Eff.\ / total fake \\
 \midrule
 \scn{no timing} & \vi{0.421}{0.371, 0.469} & (7, 2) & 0.047 & \vi{0.421}{0.371, 0.469} & 0.047 & 0.0023 & 0.754 / 0.935 \\
-\scn{no timing, 2D strips} & \vi{0.523}{0.464, 0.577} & (8, 10) & 0.017 & \vi{0.425}{0.377, 0.472} & 0.0066 & $3.3\times 10^{-4}$ & 0.752 / 0.934 \\
+\scn{no timing, truth reference} & \vi{0.523}{0.464, 0.577} & (8, 10) & 0.017 & \vi{0.425}{0.377, 0.472} & 0.0066 & $3.3\times 10^{-4}$ & 0.752 / 0.934 \\
 \scn{time gate} & \vi{0.533}{0.478, 0.589} & (8, 5) & 0.031 & \vi{0.454}{0.407, 0.502} & 0.022 & 0.0011 & 0.818 / 0.903 \\
 \scn{100 ps gate} & \vi{0.549}{0.492, 0.603} & (8, 5) & 0.018 & \vi{0.476}{0.428, 0.522} & 0.012 & $6.5\times 10^{-4}$ & 0.830 / 0.886 \\
 \scn{ideal window} & \vi{0.548}{0.492, 0.602} & (8, 5) & 0.014 & \vi{0.479}{0.430, 0.527} & 0.010 & $5.4\times 10^{-4}$ & 0.836 / 0.883 \\
@@ -632,7 +671,7 @@ Scenario & Efficiency & Point & Displ.\ fake & Efficiency & Displ.\ fake & Total
 \scn{50 ps + 0.5 ns} & \vi{0.564}{0.505, 0.618} & (8, 5) & 0.018 & \vi{0.487}{0.437, 0.536} & 0.019 & 0.0010 & 0.851 / 0.900 \\
 \scn{100 ps everywhere} & \vi{0.652}{0.594, 0.706} & (8, 10) & 0.018 & \vi{0.526}{0.475, 0.575} & 0.0064 & $3.3\times 10^{-4}$ & 0.887 / 0.851 \\
 \scn{30 ps, 1D strips} & \vi{0.755}{0.709, 0.801} & (7, 10) & 0.013 & \vi{0.587}{0.542, 0.635} & $3.9\times 10^{-4}$ & $2.1\times 10^{-5}$ & 0.908 / 0.751 \\
-\scn{30 ps, 2D strips} & \vi{0.794}{0.759, 0.833} & (6, 10) & 0.029 & \vi{0.597}{0.554, 0.643} & $1.8\times 10^{-4}$ & $1.0\times 10^{-5}$ & 0.918 / 0.735 \\
+\scn{30 ps, truth reference} & \vi{0.794}{0.759, 0.833} & (6, 10) & 0.029 & \vi{0.597}{0.554, 0.643} & $1.8\times 10^{-4}$ & $1.0\times 10^{-5}$ & 0.918 / 0.735 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -640,7 +679,7 @@ Scenario & Efficiency & Point & Displ.\ fake & Efficiency & Displ.\ fake & Total
 \begin{sidewaysfigure}
 \centering
 \includegraphics{P2_2_frontiers.pdf}
-\caption{Efficiency against displaced fake rate, total fake rate and duplicate rate. The lines are step envelopes of a 24-point grid (at least 5, 6, 7 or 8 hits; $\chindf$ below 2, 5, 10, 30, 100 or no cut), not continuous scans. Points at a rate of exactly zero are drawn on the dashed vertical line. The dashed grey curve, no timing with the true strip position, is the limit of two-dimensional long strips; its geometry is that of the 30~ps scenario, not that of the other curves. Bottom centre: width of the pair window. Bottom right: prompt efficiency in $\ttb$ events, with the released ACTS CKF tracks as an external reference; ``cuts'' selects tracks with $\pt > 1$~GeV and $|d_0| < 3$~mm. The order relative to ACTS depends on the denominator: it holds only for the wide one used here and reverses for standard ones (table~\ref{tab:ttbar}). The $\ttb$ hit times are not folded into one bunch crossing, so rows with timing only show that timing does not harm the prompt efficiency.}
+\caption{Efficiency against displaced fake rate, total fake rate and duplicate rate. The lines are step envelopes of a 24-point grid (at least 5, 6, 7 or 8 hits; $\chindf$ below 2, 5, 10, 30, 100 or no cut), not continuous scans. Points at a rate of exactly zero are drawn on the dashed vertical line. The dashed grey curve is the no-timing truth-position reference, which shares its position treatment with the 30~ps truth reference. Bottom centre: width of the pair window. Bottom right: prompt efficiency in $\ttb$ events, with the released ACTS CKF tracks as an external reference; ``cuts'' selects tracks with $\pt > 1$~GeV and $|d_0| < 3$~mm. The order relative to ACTS depends on the denominator: it holds only for the wide one used here and reverses for standard ones (table~\ref{tab:ttbar}). The $\ttb$ hit times are not folded into one bunch crossing, so rows with timing only show that timing does not harm the prompt efficiency.}
 \label{fig:frontier}
 \end{sidewaysfigure}
 
@@ -655,7 +694,7 @@ Scenario & Efficiency & Point & Displ.\ fake & Efficiency & Displ.\ fake & Total
 Scenario & $\le 2\%$ & $\le 3\%$ & $\le 5\%$ & $\le 20\%$ & Split \\
 \midrule
 \scn{no timing} & \vi{0.401 (8, 2)}{0.351, 0.450} & \vi{0.401 (8, 2)}{0.351, 0.450} & \vi{0.421 (7, 2)}{0.371, 0.469} & \vi{0.500 (8, 5)}{0.444, 0.556} & 0.421 $\to$ 0.409 \\
-\scn{no timing, 2D strips} & \vi{0.523 (8, 10)}{0.464, 0.577} & \vi{0.523 (8, 10)}{0.464, 0.577} & \vi{0.523 (8, 10)}{0.464, 0.577} & \vi{0.547 (8, 30)}{0.489, 0.601} & 0.523 $\to$ 0.523 \\
+\scn{no timing, truth reference} & \vi{0.523 (8, 10)}{0.464, 0.577} & \vi{0.523 (8, 10)}{0.464, 0.577} & \vi{0.523 (8, 10)}{0.464, 0.577} & \vi{0.547 (8, 30)}{0.489, 0.601} & 0.523 $\to$ 0.523 \\
 \scn{time gate} & \vi{0.433 (8, 2)}{0.384, 0.482} & \vi{0.454 (7, 2)}{0.407, 0.502} & \vi{0.533 (8, 5)}{0.478, 0.589} & \vi{0.611 (8, 10)}{0.553, 0.666} & 0.533 $\to$ 0.533 \\
 \scn{100 ps gate} & \vi{0.549 (8, 5)}{0.492, 0.603} & \vi{0.549 (8, 5)}{0.492, 0.603} & \vi{0.549 (8, 5)}{0.492, 0.603} & \vi{0.626 (8, 10)}{0.567, 0.680} & 0.549 $\to$ 0.549 \\
 \scn{ideal window} & \vi{0.548 (8, 5)}{0.492, 0.602} & \vi{0.548 (8, 5)}{0.492, 0.602} & \vi{0.548 (8, 5)}{0.492, 0.602} & \vi{0.624 (8, 10)}{0.565, 0.678} & 0.548 $\to$ 0.548 \\
@@ -666,7 +705,7 @@ Scenario & $\le 2\%$ & $\le 3\%$ & $\le 5\%$ & $\le 20\%$ & Split \\
 \scn{50 ps + 0.5 ns} & \vi{0.564 (8, 5)}{0.505, 0.618} & \vi{0.564 (8, 5)}{0.505, 0.618} & \vi{0.564 (8, 5)}{0.505, 0.618} & \vi{0.638 (8, 10)}{0.580, 0.691} & 0.564 $\to$ 0.564 \\
 \scn{100 ps everywhere} & \vi{0.652 (8, 10)}{0.594, 0.706} & \vi{0.652 (8, 10)}{0.594, 0.706} & \vi{0.652 (8, 10)}{0.594, 0.706} & \vi{0.700 (7, 10)}{0.651, 0.749} & 0.652 $\to$ 0.652 \\
 \scn{30 ps, 1D strips} & \vi{0.755 (7, 10)}{0.709, 0.801} & \vi{0.755 (7, 10)}{0.709, 0.801} & \vi{0.755 (7, 10)}{0.709, 0.801} & \vi{0.805 (6, 10)}{0.767, 0.842} & 0.755 $\to$ 0.733 \\
-\scn{30 ps, 2D strips} & \vi{0.771 (7, 30)}{0.726, 0.815} & \vi{0.794 (6, 10)}{0.759, 0.833} & \vi{0.794 (6, 10)}{0.759, 0.833} & \vi{0.821 (6, 30)}{0.787, 0.857} & 0.794 $\to$ 0.784 \\
+\scn{30 ps, truth reference} & \vi{0.771 (7, 30)}{0.726, 0.815} & \vi{0.794 (6, 10)}{0.759, 0.833} & \vi{0.794 (6, 10)}{0.759, 0.833} & \vi{0.821 (6, 30)}{0.787, 0.857} & 0.794 $\to$ 0.784 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -684,21 +723,77 @@ The gain from timing is not confined to one region of impact parameter or to one
 \begin{figure}[!htbp]
 \centering
 \includegraphics{P2_1_eff_by_species.pdf}
-\caption{Track-level efficiency by true species, with 95\% intervals. Electrons and muons (116 particles) are not drawn. At WP1 the scenario without timing and with the true strip position lies below the one without timing ($-5.1$~pp over all species). This is mainly not an effect of the missing multiple-scattering term in the fit: a refit with this term leaves $-4.6$~pp. Of the signal candidates that fail the $\chi^2$ requirement, 97\% contain at least one wrong hit, and a more precise position along the strip makes such a hit visible in the $\chi^2$. At a fixed displaced fake rate the order reverses (figure~\ref{fig:frontier}).}
+\caption{Track-level efficiency by true species, with 95\% intervals. Electrons and muons (116 particles) are not drawn. At WP1 the scenario without timing and using the truth-position reference lies below the one without timing ($-5.1$~pp over all species). This is mainly not an effect of the missing multiple-scattering term in the fit: a refit with this term leaves $-4.6$~pp. Of the signal candidates that fail the $\chi^2$ requirement, 97\% contain at least one wrong hit, and wrong hits are more visible in the truth-position reference through the $\chi^2$. At a fixed displaced fake rate the order reverses (figure~\ref{fig:frontier}).}
 \label{fig:species}
 \end{figure}
 
+\FloatBarrier
+\subsection{Performance in the 30--300 mm displacement region}
+
+Only 387 of the 1\,408 eligible signals fall in the true 30--300~mm bin. At the global selection the no-timing local fake rate is 20.3\%, with 90 fakes among 443 candidates (table~\ref{tab:local-global}). Both the candidate share and the fake multiplicity matter when candidate counts differ.
+For the 43 particles in the 100--300~mm bin, 100~ps standalone pairs find one at the global optimum and six at WP2. The hit requirement restricts the accepted sample near the edge of the displacement range.
+
+\begin{table}[!htbp]
+\centering
+\caption{Post-hoc evaluation at the global 24-point selections of table~\ref{tab:main}, with the exploratory combined control. The local fake denominator uses reconstructed displacement. The signal counts use true displacement and allow a match outside the bin. The mean and 95th percentile count local fakes per window. The last two columns give the two selections for the high-displacement bin.}
+\label{tab:local-global}
+\tablesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Scenario & Global eff. [\%] & $30$--$300$ found & Local fakes/total & Fake [\%] & Mean / p95 & $100$--$300$ & WP2 \\
+\midrule
+\scn{no timing} & 42.1 & 62/387 & 90/443 & 20.3 & 0.90 / 4 & 1/43 & 1/43 \\
+\scn{time gate} & 53.3 & 89/387 & 39/392 & 9.9 & 0.39 / 2 & 1/43 & 2/43 \\
+\scn{50 ps + 1 ns} & 55.6 & 105/387 & 47/436 & 10.8 & 0.47 / 2 & 1/43 & 4/43 \\
+\scn{100 ps gate} & 54.9 & 97/387 & 16/369 & 4.3 & 0.16 / 1 & 1/43 & 2/43 \\
+\scn{100 ps everywhere} & 65.2 & 130/387 & 22/498 & 4.4 & 0.22 / 1 & 1/43 & 6/43 \\
+\scn{100 ps gate + pairs} & 65.2 & 130/387 & 22/492 & 4.5 & 0.22 / 1 & 1/43 & 6/43 \\
+\scn{30 ps, 1D strips} & 75.5 & 196/387 & 38/906 & 4.2 & 0.38 / 2 & 10/43 & 10/43 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A post-hoc local optimisation requires a match in both the true and reconstructed 30--300~mm interval and imposes the empirical 5\% ceiling on the local fake rate.
+On the original grid, the efficiency rises from 13.7\% without timing and 25.1\% with the 100~ps gate to 33.3\% with either 100~ps pair strategy, and to 50.4\% for 30~ps with 1D strips (table~\ref{tab:local-frontier}).
+The paired replacement gain is $+8.27$~pp with a fixed-selection interval of $[+4.56,+12.23]$~pp. Reselecting within each whole-window resample gives $[+3.31,+14.32]$~pp.
+The fine-grid gains over the gate are $+9.04$~pp for replacement and $+8.27$~pp for augmentation.
+At the local 24-point selections, all 32 net additional matches over the 100~ps gate came from the 30--100~mm bin (128 versus 96 of 344 particles). The gate and each pair strategy found one of the 43 particles at 100--300~mm (where only six particles have true hits on at least eight layers; no timing found none), so the present sample cannot establish performance at the upper end of the displacement range.
+In a post-hoc split-half check on the local 24-point grid, the gain of standalone 100~ps pairs over the gate is $+6.72$~pp for parity splits (pooled fake rate 4.20\%, single-fold maximum 5.73\%) and $+10.59$~pp for contiguous 50-window splits (pooled fake rate 3.67\%); the 5\% limit therefore remains an empirical in-sample ceiling.
+
+\begin{table}[!htbp]
+\centering
+\caption{Post-hoc 30--300~mm frontier with an empirical local fake-rate ceiling of 5\%. A signal match must be in the bin in both truth and reconstruction. The combined control is post-freeze exploratory. The fine-grid fake rate for 100~ps pairs rounds to the ceiling.}
+\label{tab:local-frontier}
+\tablesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Scenario & 24-point cut & Found & Eff. [\%] & Fake [\%] & 480 eff. [\%] & 480 fake [\%] \\
+\midrule
+\scn{no timing} & (8, 2) & 53/387 & 13.7 & 3.9 & 14.2 & 4.88 \\
+\scn{time gate} & (8, 2) & 74/387 & 19.1 & 1.7 & 21.4 & 3.57 \\
+\scn{50 ps + 1 ns} & (8, 2) & 87/387 & 22.5 & 0.6 & 25.1 & 3.64 \\
+\scn{100 ps gate} & (8, 5) & 97/387 & 25.1 & 4.3 & 25.1 & 4.34 \\
+\scn{100 ps everywhere} & (8, 10) & 129/387 & 33.3 & 4.4 & 34.1 & 4.99 \\
+\scn{100 ps gate + pairs} & (8, 10) & 129/387 & 33.3 & 4.5 & 33.3 & 4.47 \\
+\scn{30 ps, 1D strips} & (7, 10) & 195/387 & 50.4 & 4.2 & 50.6 & 4.23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
 \subsection{Comparison within one geometry}
 
 Table~\ref{tab:samegeo} lists the paired differences with respect to the scenario without timing in the same geometry.
 All of them are significant.
 At the 5\% limit, the gain is $+11.2$~pp for the gate, $+13.5$~pp for \scn{50 ps + 1 ns}, $+23.1$~pp for \scn{100 ps everywhere} and $+33.4$~pp for \scn{30 ps, 1D strips}.
-In the 2D geometry, 30~ps timing adds $+27.1$~pp.
+In the truth-position reference, 30~ps timing adds $+27.1$~pp.
 At the fixed selection WP2 the gains of these scenarios are smaller, but their order is the same.
 
 \begin{table}[!htbp]
 \centering
-\caption{Track level: paired differences in efficiency (pp) with respect to \scn{no timing} (above the line) and \scn{no timing, 2D strips} (below). The columns ``$\le 5\%$'', WP2 and all candidates are pre-registered, the others post-hoc.}
+\caption{Track level: paired differences in efficiency (pp) with respect to \scn{no timing} (above the line) and \scn{no timing, truth reference} (below). The columns ``$\le 5\%$'', WP2 and all candidates are pre-registered, the others post-hoc.}
 \label{tab:samegeo}
 \widetablesize
 \setlength{\tabcolsep}{2.6pt}
@@ -715,38 +810,85 @@ Scenario & $\le 2\%$ & $\le 3\%$ & $\le 5\%$ & $\le 20\%$ & WP2 & All candidates
 \scn{100 ps everywhere} & \vi{$+25.1$}{$+21.8$, $+28.6$} & \vi{$+25.1$}{$+21.8$, $+28.6$} & \vi{$+23.1$}{$+19.1$, $+26.9$} & \vi{$+20.0$}{$+17.2$, $+22.8$} & \vi{$+10.4$}{$+8.2$, $+12.8$} & \vi{$+13.4$}{$+10.1$, $+17.1$} \\
 \scn{30 ps, 1D strips} & \vi{$+35.4$}{$+31.7$, $+39.3$} & \vi{$+35.4$}{$+31.7$, $+39.3$} & \vi{$+33.4$}{$+29.4$, $+37.3$} & \vi{$+30.5$}{$+26.7$, $+34.4$} & \vi{$+16.5$}{$+13.7$, $+19.6$} & \vi{$+15.5$}{$+11.6$, $+19.9$} \\
 \midrule
-\scn{30 ps, 2D strips} & \vi{$+24.8$}{$+21.0$, $+28.7$} & \vi{$+27.1$}{$+23.4$, $+31.3$} & \vi{$+27.1$}{$+23.4$, $+31.3$} & \vi{$+27.4$}{$+23.7$, $+31.7$} & \vi{$+17.2$}{$+14.4$, $+20.1$} & \vi{$+16.5$}{$+12.7$, $+21.0$} \\
+\scn{30 ps, truth reference} & \vi{$+24.8$}{$+21.0$, $+28.7$} & \vi{$+27.1$}{$+23.4$, $+31.3$} & \vi{$+27.1$}{$+23.4$, $+31.3$} & \vi{$+27.4$}{$+23.7$, $+31.7$} & \vi{$+17.2$}{$+14.4$, $+20.1$} & \vi{$+16.5$}{$+12.7$, $+21.0$} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Time gate or pair test}
 
-Table~\ref{tab:vsgate} compares the scenarios with a time gate.
-How much of the gain of \scn{50 ps + 1 ns} over \scn{no timing} is already provided by the gate depends on the figure of merit: 83\% [73, 94] at the 5\% frontier, 55\% [35, 78] at WP2 and 73\% [60, 86] for all candidates.
-The value at the frontier also depends on the grid.
-With the 24 selections it is 60\%, 34\% and 84\% at the limits of 2\%, 3\% and 20\%.
-The low value at 3\% is a step of the grid: the point with at least 8 hits and $\chindf < 5$ has a displaced fake rate of 3.14\% in \scn{time gate}, just above the limit.
-On the fine grid the share is 64\% [55, 73] at the 5\% limit and lies between 64\% and 75\% at limits of 2\%, 3\%, 5\%, 10\% and 20\%.
-The difference \scn{50 ps + 1 ns} $-$ \scn{time gate} at the 5\% limit is then $+5.0$ [$+3.4$, $+6.7$]~pp instead of $+2.3$ [$+0.7$, $+3.9$]~pp.
-Apart from the step at 3\%, the gate thus provides more than half of the gain in all of these cases.
-The hardware is the same in both cases, so this is a statement about the use of the times and not about a cheaper detector.
+Table~\ref{tab:vsgate} compares the frozen controls.
+With hybrid timing the standalone gate achieves 64--69\% of the standalone pair-test efficiency gain over no timing on the fine grid at purities 0.50 and 0.75. The respective coarse-grid ratios are 83.2\% and 36.6\%.
+The strategies can reject overlapping combinations, so this ratio compares two independent gains. Adding pairs after the hybrid gate at purity 0.50 gives $+2.63$~pp on the original grid and $+5.89$~pp on the fine grid.
+Table~\ref{tab:matrix100} distinguishes replacement by 100~ps pairs from augmentation after the 100~ps gate. At purity 0.50 both give $+10.30$~pp on the original grid and $+8.59$~pp on the fine grid. Both give $+8.17$~pp on the fine grid at purity 0.75 (table~\ref{tab:purity-grid}).
+At WP2 and purity 0.50 the gains are $+4.97$~pp for replacement and $+4.90$~pp for augmentation.
 
-At the 5\% limit, the fine grid changes the paired differences of tables~\ref{tab:samegeo}, \ref{tab:vsgate} and~\ref{tab:crossgeo} by 1.4~pp in the median.
-The largest change is 5.0~pp, for \scn{pixels 50 ps} $-$ \scn{time gate}, which moves from $-7.4$ to $-2.4$ [$-4.2$, $-0.7$]~pp.
-No difference changes its sign.
+\begin{table}[!htbp]
+\centering
+\caption{Global and local efficiency [\%] for the timing-strategy comparison at uniform 100~ps. The 5\% ceilings are evaluated on the same windows used to select the cut. The gate-plus-pairs runs are post-freeze exploratory.}
+\label{tab:matrix100}
+\tablesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Scenario & Global 24 & Global 480 & Local 24 & Local 480 & Global WP2 \\
+\midrule
+\scn{no timing} & 42.1 & 45.7 & 13.7 & 14.2 & 42.1 \\
+\scn{100 ps gate} & 54.9 & 59.5 & 25.1 & 25.1 & 47.6 \\
+\scn{100 ps everywhere} & 65.2 & 68.1 & 33.3 & 34.1 & 52.6 \\
+\scn{100 ps gate + pairs} & 65.2 & 68.1 & 33.3 & 33.3 & 52.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-The contribution of the strips to the pair test is small.
-\scn{50 ps + 1 ns} and \scn{50 ps pairs + gate} agree within 1~pp in every column except the 2\% limit.
-Adding the strip pairs to the latter does not help either: \scn{50 ps + 1 ns + gate} reaches 0.560, compared with 0.565.
-A resolution of 1~ns in the strips is thus useful for a gate, while a pair test on such strips adds almost nothing to it.
-The exception at the 2\% limit is a step of the grid: the point with at least 8 hits and $\chindf < 5$ has a displaced fake rate of 2.08\% in \scn{50 ps + 1 ns}, just above the limit.
+\begin{table}[!htbp]
+\centering
+\caption{Global efficiency [\%] at the empirical 5\% displaced fake-rate ceiling, under two matching purities and two grids. This is a post-hoc comparison, including the exploratory gate-plus-pairs control.}
+\label{tab:purity-grid}
+\tablesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Scenario & 0.50 / 24 & 0.75 / 24 & 0.50 / 480 & 0.75 / 480 \\
+\midrule
+\scn{no timing} & 42.1 & 39.4 & 45.7 & 43.0 \\
+\scn{time gate} & 53.3 & 45.0 & 54.7 & 51.1 \\
+\scn{50 ps + 1 ns} & 55.6 & 54.8 & 59.7 & 54.6 \\
+\scn{50 ps + 1 ns + gate} & 56.0 & 55.1 & 60.6 & 56.4 \\
+\scn{50 ps pairs + gate} & 56.5 & 55.7 & 60.4 & 56.2 \\
+\scn{100 ps gate} & 54.9 & 54.0 & 59.5 & 54.5 \\
+\scn{100 ps everywhere} & 65.2 & 57.5 & 68.1 & 62.7 \\
+\scn{100 ps gate + pairs} & 65.2 & 57.5 & 68.1 & 62.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-This changes when all layers are fast.
-\scn{100 ps everywhere} and \scn{100 ps gate} have identical hardware and differ only in the pair test.
-Their difference is $+10.3$ [$+8.4$, $+12.3$]~pp at the 5\% limit, $+8.6$ [$+6.9$, $+10.5$]~pp at the same limit on the fine grid, and $+5.0$ [$+3.4$, $+6.5$]~pp at WP2.
-With 100~ps in every layer, the pair test therefore adds information that a gate cannot provide.
-We make no statement about resolutions between the scenarios that we simulated.
+In table~\ref{tab:heldout}, 100~ps standalone pairs yield 4.62\% actual displaced fake rate for parity swaps and 5.19\% for contiguous swaps on the fine grid at purity 0.50. The two contiguous evaluation folds give 3.79\% and 6.39\%.
+For the frozen no-timing coarse-grid point the observed displaced fake rate is 4.67\%. In 190 of 1\,000 fixed-point bootstrap resamples it exceeds 5\%. This diagnoses the stability of the empirical limit.
+For the fine-grid 100~ps replacement at purity 0.50, the paired interval changes from $[+6.87,+10.45]$~pp at fixed points to $[+6.62,+10.47]$~pp with re-selection.
+The numerical supplement gives both swapped splits at each grid and purity and the re-selection results.
+
+\begin{table}[!htbp]
+\centering
+\caption{Post-hoc swapped-fold evaluation at purity 0.50 on the 480-point grid. Each split reports pooled efficiency, actual displaced fake rate and displaced fakes per evaluation window. The last column is the fraction of whole-window bootstrap resamples above 5\% at the fixed full-sample selection. It measures sample stability.}
+\label{tab:heldout}
+\tablesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Scenario & Odd/even [\%, \%, count] & Contiguous [\%, \%, count] & $\Pr_{\rm boot}$ \\
+\midrule
+\scn{no timing} & 45.53 / 4.44 / 1.59 & 45.60 / 4.38 / 1.57 & 0.456 \\
+\scn{time gate} & 54.69 / 4.55 / 2.14 & 54.69 / 4.67 / 2.20 & 0.075 \\
+\scn{50 ps + 1 ns} & 59.23 / 4.68 / 2.46 & 59.45 / 4.64 / 2.44 & 0.512 \\
+\scn{50 ps + 1 ns + gate} & 60.58 / 4.36 / 2.38 & 60.94 / 5.00 / 2.78 & 0.028 \\
+\scn{50 ps pairs + gate} & 60.65 / 4.81 / 2.61 & 60.80 / 4.90 / 2.66 & 0.024 \\
+\scn{100 ps gate} & 59.52 / 4.50 / 2.41 & 59.52 / 4.50 / 2.41 & 0.067 \\
+\scn{100 ps everywhere} & 68.04 / 4.62 / 3.26 & 68.68 / 5.19 / 3.74 & 0.282 \\
+\scn{100 ps gate + pairs} & 64.70 / 4.62 / 3.23 & 68.68 / 5.10 / 3.67 & 0.143 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[!htbp]
 \centering
@@ -773,21 +915,16 @@ Difference & $\le 2\%$ & $\le 3\%$ & $\le 5\%$ & $\le 20\%$ & WP2 & All candidat
 \end{tabular}
 \end{table}
 
-\subsection{Timing or two-dimensional strips}
+\subsection{Comparison with the idealised truth-position reference}
 \label{sec:crossgeo}
 
-A different question is whether one should add time to one-dimensional strips or replace them by two-dimensional sensors.
-Table~\ref{tab:crossgeo} compares scenarios across the two geometries.
-Perfect two-dimensional long strips without any timing gain $+10.2$ [$+7.1$, $+13.1$]~pp over \scn{no timing} at the 5\% limit.
-The efficiency at a fixed selection does not improve, but far fewer displaced fakes pass, so a looser selection becomes possible.
-
-At the 5\% fake-rate limit, the time gate on one-dimensional strips does not differ significantly from this geometry ($+1.1$ [$-1.1$, $+3.7$]~pp).
-\scn{50 ps + 1 ns} is better by $+3.3$~pp and \scn{100 ps everywhere} by $+12.9$~pp.
-The order depends on the required purity: at the 2\% limit, two-dimensional strips are better than the gate by 8.9~pp and better than \scn{50 ps + 1 ns} by 6.7~pp, while at 20\% both timing scenarios are better.
+Table~\ref{tab:crossgeo} compares measured positions with the truth-position reference defined in section~\ref{sec:scenarios}.
+The no-timing reference gains $+10.2$ [$+7.1$, $+13.1$]~pp at the 5\% frontier. This comparison changes measured coordinates and the associated error treatment together. Lower fake rates enable a looser selection while the WP2 efficiencies stay close.
+Measured-position 100~ps pairs gain $+12.9$~pp over the no-timing truth reference at this ceiling.
 
 \begin{table}[!htbp]
 \centering
-\caption{Track level: paired differences in efficiency (pp) across geometries. The table compares adding time to one-dimensional long strips with making them perfectly two-dimensional. Pre-registered and post-hoc columns as in table~\ref{tab:samegeo}.}
+\caption{Track level: paired differences in efficiency (pp) across geometries. The idealised reference substitutes truth for measured long-strip coordinates. Pre-registered and post-hoc columns as in table~\ref{tab:samegeo}.}
 \label{tab:crossgeo}
 \widetablesize
 \setlength{\tabcolsep}{2.2pt}
@@ -795,12 +932,12 @@ The order depends on the required purity: at the 2\% limit, two-dimensional stri
 \toprule
 Difference & $\le 2\%$ & $\le 3\%$ & $\le 5\%$ & $\le 20\%$ & WP2 & All candidates \\
 \midrule
-\scn{no timing, 2D strips} $-$ \scn{no timing} & \vi{$+12.2$}{$+9.8$, $+14.6$} & \vi{$+12.2$}{$+9.8$, $+14.6$} & \vi{$+10.2$}{$+7.1$, $+13.1$} & \vi{$+4.7$}{$+2.5$, $+6.9$} & \vi{$+0.4$}{$-1.2$, $+2.2$} & \vi{$-0.1$}{$-1.4$, $+1.1$} \\
-\scn{time gate} $-$ \scn{no timing, 2D strips} & \vi{$-8.9$}{$-11.9$, $-6.2$} & \vi{$-6.9$}{$-9.9$, $-3.7$} & \vi{$+1.1$}{$-1.1$, $+3.7$} & \vi{$+6.4$}{$+4.0$, $+8.9$} & \vi{$+2.8$}{$+0.9$, $+4.8$} & \vi{$+6.6$}{$+4.5$, $+8.6$} \\
-\scn{50 ps + 1 ns} $-$ \scn{no timing, 2D strips} & \vi{$-6.7$}{$-9.7$, $-3.8$} & \vi{$+3.3$}{$+0.6$, $+6.3$} & \vi{$+3.3$}{$+0.6$, $+6.3$} & \vi{$+8.5$}{$+5.8$, $+11.4$} & \vi{$+5.5$}{$+3.1$, $+8.1$} & \vi{$+9.0$}{$+6.6$, $+11.7$} \\
-\scn{100 ps everywhere} $-$ \scn{no timing, 2D strips} & \vi{$+12.9$}{$+10.3$, $+15.7$} & \vi{$+12.9$}{$+10.3$, $+15.7$} & \vi{$+12.9$}{$+10.3$, $+15.7$} & \vi{$+15.3$}{$+12.6$, $+18.0$} & \vi{$+10.0$}{$+7.5$, $+12.6$} & \vi{$+13.5$}{$+10.3$, $+17.0$} \\
-\scn{30 ps, 1D strips} $-$ \scn{no timing, 2D strips} & \vi{$+23.2$}{$+19.6$, $+26.9$} & \vi{$+23.2$}{$+19.6$, $+26.9$} & \vi{$+23.2$}{$+19.6$, $+26.9$} & \vi{$+25.8$}{$+22.2$, $+29.8$} & \vi{$+16.1$}{$+13.1$, $+19.4$} & \vi{$+15.6$}{$+11.8$, $+19.8$} \\
-\scn{30 ps, 2D strips} $-$ \scn{30 ps, 1D strips} & \vi{$+1.6$}{$+0.3$, $+3.0$} & \vi{$+3.9$}{$+2.0$, $+6.0$} & \vi{$+3.9$}{$+2.0$, $+6.0$} & \vi{$+1.6$}{$+0.4$, $+3.0$} & \vi{$+1.1$}{$-0.5$, $+2.7$} & \vi{$+0.9$}{$+0.2$, $+1.7$} \\
+\scn{no time, truth ref.} $-$ \scn{no timing} & \vi{$+12.2$}{$+9.8$, $+14.6$} & \vi{$+12.2$}{$+9.8$, $+14.6$} & \vi{$+10.2$}{$+7.1$, $+13.1$} & \vi{$+4.7$}{$+2.5$, $+6.9$} & \vi{$+0.4$}{$-1.2$, $+2.2$} & \vi{$-0.1$}{$-1.4$, $+1.1$} \\
+\scn{time gate} $-$ \scn{no time, truth ref.} & \vi{$-8.9$}{$-11.9$, $-6.2$} & \vi{$-6.9$}{$-9.9$, $-3.7$} & \vi{$+1.1$}{$-1.1$, $+3.7$} & \vi{$+6.4$}{$+4.0$, $+8.9$} & \vi{$+2.8$}{$+0.9$, $+4.8$} & \vi{$+6.6$}{$+4.5$, $+8.6$} \\
+\scn{50 ps + 1 ns} $-$ \scn{no time, truth ref.} & \vi{$-6.7$}{$-9.7$, $-3.8$} & \vi{$+3.3$}{$+0.6$, $+6.3$} & \vi{$+3.3$}{$+0.6$, $+6.3$} & \vi{$+8.5$}{$+5.8$, $+11.4$} & \vi{$+5.5$}{$+3.1$, $+8.1$} & \vi{$+9.0$}{$+6.6$, $+11.7$} \\
+\scn{100 ps everywhere} $-$ \scn{no time, truth ref.} & \vi{$+12.9$}{$+10.3$, $+15.7$} & \vi{$+12.9$}{$+10.3$, $+15.7$} & \vi{$+12.9$}{$+10.3$, $+15.7$} & \vi{$+15.3$}{$+12.6$, $+18.0$} & \vi{$+10.0$}{$+7.5$, $+12.6$} & \vi{$+13.5$}{$+10.3$, $+17.0$} \\
+\scn{30 ps, 1D strips} $-$ \scn{no time, truth ref.} & \vi{$+23.2$}{$+19.6$, $+26.9$} & \vi{$+23.2$}{$+19.6$, $+26.9$} & \vi{$+23.2$}{$+19.6$, $+26.9$} & \vi{$+25.8$}{$+22.2$, $+29.8$} & \vi{$+16.1$}{$+13.1$, $+19.4$} & \vi{$+15.6$}{$+11.8$, $+19.8$} \\
+\scn{30 ps, truth ref.} $-$ \scn{30 ps, 1D strips} & \vi{$+1.6$}{$+0.3$, $+3.0$} & \vi{$+3.9$}{$+2.0$, $+6.0$} & \vi{$+3.9$}{$+2.0$, $+6.0$} & \vi{$+1.6$}{$+0.4$, $+3.0$} & \vi{$+1.1$}{$-0.5$, $+2.7$} & \vi{$+0.9$}{$+0.2$, $+1.7$} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -811,20 +948,20 @@ Difference & $\le 2\%$ & $\le 3\%$ & $\le 5\%$ & $\le 20\%$ & WP2 & All candidat
 The stereo space points in the endcaps improve the effective time resolution by $\sqrt{2}$ (section~\ref{sec:endcap}).
 Table~\ref{tab:regions} therefore splits the result at the 5\% limit by the hits of the particle.
 The 617 particles without any endcap hit are not affected by the space points.
-For them the gate gains $+12.8$~pp, \scn{50 ps + 1 ns} adds $+4.7$~pp to the gate, and \scn{100 ps everywhere} adds $+12.3$~pp to the gate.
+For them the gate gains $+12.8$~pp over no timing. Replacing the hybrid gate by hybrid pairs gives a further $+4.7$~pp. Standalone 100~ps pairs exceed the hybrid gate by $+12.3$~pp.
 The main conclusions thus hold in the barrel alone.
-For particles with endcap long-strip hits, the pair test of \scn{50 ps + 1 ns} adds nothing significant to the gate.
+For particles with endcap long-strip hits, the hybrid standalone pairs and gate have compatible efficiencies.
 For particles with endcap hits only in pixels or short strips, no scenario differs significantly from \scn{no timing}; \scn{100 ps everywhere} gains 3.4~pp over the gate.
 
 \begin{table}[!htbp]
 \centering
-\caption{Track level, post-hoc: paired differences in efficiency (pp) at the 5\% limit by detector region. The selection of each scenario is the one chosen on the full sample. ``Other endcap hits'': endcap hits, but none in the long strips. The fourth row is the sum of the second and third. Of the 635 particles with $|\eta| < 1$, 23 have endcap long-strip hits. ``100 ps ev.'' stands for \scn{100 ps everywhere}, ``2D strips'' for \scn{no timing, 2D strips}.}
+\caption{Track level, post-hoc: paired differences in efficiency (pp) at the 5\% limit by detector region. The selection of each scenario is the one chosen on the full sample. ``Other endcap hits'': endcap hits, but none in the long strips. The fourth row is the sum of the second and third. Of the 635 particles with $|\eta| < 1$, 23 have endcap long-strip hits. ``100 ps ev.'' stands for \scn{100 ps everywhere}, ``truth ref.'' for \scn{no timing, truth reference}.}
 \label{tab:regions}
 \widetablesize
 \setlength{\tabcolsep}{1.6pt}
 \begin{tabular}{lcccccccc}
 \toprule
-Particles & $n$ & \makecell{time gate\\$-$ no timing} & \makecell{50 ps + 1 ns\\$-$ no timing} & \makecell{100 ps ev.\\$-$ no timing} & \makecell{50 ps + 1 ns\\$-$ time gate} & \makecell{100 ps ev.\\$-$ time gate} & \makecell{100 ps ev.\\$-$ 100 ps gate} & \makecell{2D strips\\$-$ no timing} \\
+Particles & $n$ & \makecell{time gate\\$-$ no timing} & \makecell{50 ps + 1 ns\\$-$ no timing} & \makecell{100 ps ev.\\$-$ no timing} & \makecell{50 ps + 1 ns\\$-$ time gate} & \makecell{100 ps ev.\\$-$ time gate} & \makecell{100 ps ev.\\$-$ 100 ps gate} & \makecell{truth ref.\\$-$ no timing} \\
 \midrule
 no endcap hit & 617 & \vi{$+12.8$}{$+9.7$, $+16.2$} & \vi{$+17.5$}{$+13.2$, $+21.8$} & \vi{$+25.1$}{$+20.2$, $+30.2$} & \vi{$+4.7$}{$+2.1$, $+7.4$} & \vi{$+12.3$}{$+9.2$, $+15.7$} & \vi{$+11.3$}{$+8.2$, $+14.5$} & \vi{$+6.5$}{$+3.5$, $+9.5$} \\
 endcap long-strip hits & 499 & \vi{$+16.2$}{$+11.8$, $+20.8$} & \vi{$+16.8$}{$+12.4$, $+21.4$} & \vi{$+32.5$}{$+27.0$, $+38.4$} & \vi{$+0.6$}{$-1.6$, $+2.8$} & \vi{$+16.2$}{$+12.6$, $+19.6$} & \vi{$+12.8$}{$+9.3$, $+16.2$} & \vi{$+18.8$}{$+13.8$, $+24.2$} \\
@@ -838,11 +975,11 @@ $|\eta| < 1$ & 635 & \vi{$+13.2$}{$+9.9$, $+16.7$} & \vi{$+17.6$}{$+13.4$, $+21.
 \subsection{Multiple scattering in the fit}
 \label{sec:refit}
 
-At WP1, perfect two-dimensional strips have a \emph{lower} efficiency than one-dimensional ones, by $-5.1$ [$-7.1$, $-3.3$]~pp, while their displaced fake rate is 0.134 instead of 0.555.
+At WP1, the truth-position reference has lower efficiency than the measured-position case, by $-5.1$ [$-7.1$, $-3.3$]~pp, while their displaced fake rate is 0.134 instead of 0.555.
 One could suspect that the fit, which ignores multiple scattering, is too strict when all hits are precise.
 The tuning windows do not support this.
 We fitted 757 sets of correct hits there.
-In the 2D geometry, their median $\chindf$ is 0.47, 0.15 and 0.05 for $\pt$ of 1--2, 2--5 and above 5~GeV; in the 1D geometry it is 0.59, 0.32 and 0.16.
+In the truth-position reference, their median $\chindf$ is 0.47, 0.15 and 0.05 for $\pt$ of 1--2, 2--5 and above 5~GeV; in the 1D geometry it is 0.59, 0.32 and 0.16.
 In both geometries, 96\% of the sets have $\chindf < 10$.
 
 In a post-freeze exploratory check, we nevertheless refitted the stored candidates with a scattering term, an additional position error that is proportional to $1/\pt$.
@@ -853,10 +990,9 @@ We used 0.628~mm\,GeV, which is interpolated between two points of a scan and re
 With this term, the difference at WP1 only changes to $-4.6$ [$-6.1$, $-3.1$]~pp (table~\ref{tab:refit}), and it stays between $-4.5$ and $-5.1$~pp for all sizes from 0 to 0.8~mm\,GeV.
 
 The actual reason is wrong hits.
-In \scn{no timing, 2D strips}, 176 of the 181 signal candidates that fail $\chindf < 10$ (97\%) contain at least one wrong hit, and 69\% contain a wrong long-strip hit.
+In \scn{no timing, truth reference}, 176 of the 181 signal candidates that fail $\chindf < 10$ (97\%) contain at least one wrong hit, and 69\% contain a wrong long-strip hit.
 Of the candidates with only correct hits, 99.0\% pass.
-A precise position along the strip exposes a wrong hit in the $\chi^2$, where a one-dimensional strip hides it.
-This is a property of the better measurement and not a defect of the fit.
+The pattern is consistent with increased sensitivity of the truth-position fit to wrong hits.
 
 The scattering term also lowers the $\chi^2$ of wrong candidates and therefore weakens the selection.
 Without timing, the displaced fake rate at WP2 rises from 0.047 to 0.612, no point of the pre-registered grid reaches 5\%, and the frontier on the fine grid falls from 0.457 to 0.352.
@@ -876,9 +1012,9 @@ We do not use them as a test of robustness.
 Scenario & pre-registered grid & fine grid & WP1 efficiency & WP2 efficiency & WP2 displ.\ fake \\
 \midrule
 \scn{no timing} & 0.421 $\to$ none & 0.457 $\to$ 0.352 & 0.597 $\to$ 0.638 & 0.421 $\to$ 0.565 & 0.047 $\to$ 0.612 \\
-\scn{no timing, 2D strips} & 0.523 $\to$ none & 0.533 $\to$ 0.516 & 0.546 $\to$ 0.592 & 0.425 $\to$ 0.561 & 0.0066 $\to$ 0.313 \\
+\scn{no time, truth ref.} & 0.523 $\to$ none & 0.533 $\to$ 0.516 & 0.546 $\to$ 0.592 & 0.425 $\to$ 0.561 & 0.0066 $\to$ 0.313 \\
 \scn{30 ps, 1D strips} & 0.755 $\to$ 0.768 & 0.779 $\to$ 0.771 & 0.755 $\to$ 0.782 & 0.587 $\to$ 0.736 & $3.9\times 10^{-4}$ $\to$ 0.013 \\
-\scn{30 ps, 2D strips} & 0.794 $\to$ 0.790 & 0.815 $\to$ 0.799 & 0.745 $\to$ 0.775 & 0.597 $\to$ 0.742 & $1.8\times 10^{-4}$ $\to$ 0.0034 \\
+\scn{30 ps, truth ref.} & 0.794 $\to$ 0.790 & 0.815 $\to$ 0.799 & 0.745 $\to$ 0.775 & 0.597 $\to$ 0.742 & $1.8\times 10^{-4}$ $\to$ 0.0034 \\
 \bottomrule
 \end{tabular}
 
@@ -889,10 +1025,10 @@ Scenario & pre-registered grid & fine grid & WP1 efficiency & WP2 efficiency & W
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Difference & original fit & refit & original fit & refit \\
 \midrule
-\scn{no timing, 2D strips} $-$ \scn{no timing} & $+7.5$ [$+5.3$, $+9.7$] & $+16.4$ [$+13.6$, $+19.3$] & $-5.1$ [$-7.1$, $-3.3$] & $-4.6$ [$-6.1$, $-3.1$] \\
-\scn{30 ps, 2D strips} $-$ \scn{30 ps, 1D strips} & $+3.6$ [$+1.8$, $+5.6$] & $+2.8$ [$+0.9$, $+4.9$] & $-1.0$ [$-2.1$, $+0.1$] & $-0.7$ [$-1.7$, $+0.1$] \\
+\scn{no time, truth ref.} $-$ \scn{no timing} & $+7.5$ [$+5.3$, $+9.7$] & $+16.4$ [$+13.6$, $+19.3$] & $-5.1$ [$-7.1$, $-3.3$] & $-4.6$ [$-6.1$, $-3.1$] \\
+\scn{30 ps, truth ref.} $-$ \scn{30 ps, 1D strips} & $+3.6$ [$+1.8$, $+5.6$] & $+2.8$ [$+0.9$, $+4.9$] & $-1.0$ [$-2.1$, $+0.1$] & $-0.7$ [$-1.7$, $+0.1$] \\
 \scn{30 ps, 1D strips} $-$ \scn{no timing} & $+32.2$ [$+28.0$, $+36.4$] & $+41.8$ [$+37.2$, $+46.4$] & $+15.8$ [$+12.8$, $+18.9$] & $+14.3$ [$+11.3$, $+17.7$] \\
-\scn{30 ps, 2D strips} $-$ \scn{no timing, 2D strips} & $+28.3$ [$+24.5$, $+32.3$] & $+28.3$ [$+24.3$, $+32.3$] & $+19.9$ [$+16.2$, $+23.6$] & $+18.3$ [$+14.5$, $+22.0$] \\
+\scn{30 ps, truth ref.} $-$ \scn{no time, truth ref.} & $+28.3$ [$+24.5$, $+32.3$] & $+28.3$ [$+24.3$, $+32.3$] & $+19.9$ [$+16.2$, $+23.6$] & $+18.3$ [$+14.5$, $+22.0$] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -904,19 +1040,19 @@ In a second exploratory check, we compared the efficiency before and after the a
 ``Before'' means that a good candidate exists; ``after'' means that it is kept.
 
 Table~\ref{tab:preamb} shows that all scenarios find a good candidate for 95.2--95.5\% of the particles.
-Without timing, 16.1~pp of them are lost in the ambiguity resolution, compared with 9.2~pp with the gate, 5.8~pp with \scn{50 ps + 1 ns}, and 1.0~pp with \scn{30 ps, 2D strips}.
+Without timing, 16.1~pp of them are lost in the ambiguity resolution, compared with 9.2~pp with the gate, 5.8~pp with \scn{50 ps + 1 ns}, and 1.0~pp with \scn{30 ps, truth reference}.
 For all candidates, practically the whole gain from timing arises at this stage: timing removes wrong candidates that would otherwise take hits away from the correct ones.
 
 At WP2, where the selection is the same in all scenarios, part of the gain exists before the ambiguity resolution.
-For \scn{50 ps + 1 ns} it is $+5.5$ [$+1.8$, $+10.0$]~pp out of $+7.5$~pp, and for \scn{30 ps, 2D strips} $+9.2$ [$+2.6$, $+17.1$]~pp out of $+17.5$~pp.
+For \scn{50 ps + 1 ns} it is $+5.5$ [$+1.8$, $+10.0$]~pp out of $+7.5$~pp, and for \scn{30 ps, truth reference} $+9.2$ [$+2.6$, $+17.1$]~pp out of $+17.5$~pp.
 The benefit is therefore not only an artefact of our simple ambiguity resolution.
 The numbers are small, however: these are net gains of 16 and 27 particles, of which two windows contribute 9 and three windows contribute 20, respectively.
-The comparison of \scn{30 ps, 2D strips} with \scn{no timing} also includes the change from one- to two-dimensional long strips.
+The comparison of \scn{30 ps, truth reference} with \scn{no timing} also includes the replacement of measured long-strip positions by truth.
 A different track-finding algorithm was not tested.
 
 \begin{table}[!htbp]
 \centering
-\caption{Track level, post-freeze exploratory: efficiency before and after the ambiguity resolution for all candidates (upper part), and the gain over \scn{no timing} (pp) at two selections, split into the part that exists before the ambiguity resolution and the part that arises in it (lower part). The 20 tuning windows contain 292 particles; the absolute values must not be compared with table~\ref{tab:main}. The gains of \scn{30 ps, 2D strips} are taken relative to one-dimensional strips and also include the change of the strip geometry.}
+\caption{Track level, post-freeze exploratory: efficiency before and after the ambiguity resolution for all candidates (upper part), and the gain over \scn{no timing} (pp) at two selections, split into the part that exists before the ambiguity resolution and the part that arises in it (lower part). The 20 tuning windows contain 292 particles; the absolute values must not be compared with table~\ref{tab:main}. The gains of \scn{30 ps, truth reference} are taken relative to one-dimensional strips and also include the change of the strip geometry.}
 \label{tab:preamb}
 \widetablesize
 \setlength{\tabcolsep}{4pt}
@@ -928,7 +1064,7 @@ Scenario & Candidates / window & Kept / window & Efficiency before & Efficiency 
 \scn{time gate} & 1\,551\,475 & 17\,861 & 0.955 [0.909, 0.990] & 0.863 [0.811, 0.909] & 9.2 [5.0, 14.0] \\
 \scn{50 ps + 1 ns} & 1\,263\,674 & 19\,639 & 0.952 [0.908, 0.988] & 0.894 [0.845, 0.940] & 5.8 [2.4, 9.9] \\
 \scn{100 ps everywhere} & 294\,141 & 12\,252 & 0.952 [0.906, 0.987] & 0.914 [0.871, 0.951] & 3.8 [1.4, 6.2] \\
-\scn{30 ps, 2D strips} & 67\,945 & 7\,398 & 0.952 [0.906, 0.987] & 0.942 [0.897, 0.976] & 1.0 [0.0, 2.3] \\
+\scn{30 ps, truth reference} & 67\,945 & 7\,398 & 0.952 [0.906, 0.987] & 0.942 [0.897, 0.976] & 1.0 [0.0, 2.3] \\
 \bottomrule
 \end{tabular}
 
@@ -943,8 +1079,33 @@ Scenario & Selection & Total gain & Before & In ambiguity resolution \\
 \scn{50 ps + 1 ns} & WP2 & $+7.5$ [$+3.6$, $+11.8$] & $+5.5$ [$+1.8$, $+10.0$] & $+2.1$ [$-0.7$, $+5.2$] \\
 \scn{100 ps everywhere} & all candidates & $+12.3$ [$+5.4$, $+20.8$] & $+0.0$ [$-1.0$, $+0.9$] & $+12.3$ [$+5.5$, $+20.7$] \\
 \scn{100 ps everywhere} & WP2 & $+9.9$ [$+4.7$, $+15.5$] & $+3.8$ [$+0.0$, $+8.3$] & $+6.2$ [$+2.7$, $+9.7$] \\
-\scn{30 ps, 2D strips} & all candidates & $+15.1$ [$+7.4$, $+24.2$] & $+0.0$ [$-1.0$, $+0.9$] & $+15.1$ [$+7.7$, $+23.9$] \\
-\scn{30 ps, 2D strips} & WP2 & $+17.5$ [$+9.3$, $+26.6$] & $+9.2$ [$+2.6$, $+17.1$] & $+8.2$ [$+4.3$, $+13.1$] \\
+\scn{30 ps, truth reference} & all candidates & $+15.1$ [$+7.4$, $+24.2$] & $+0.0$ [$-1.0$, $+0.9$] & $+15.1$ [$+7.7$, $+23.9$] \\
+\scn{30 ps, truth reference} & WP2 & $+17.5$ [$+9.3$, $+26.6$] & $+9.2$ [$+2.6$, $+17.1$] & $+8.2$ [$+4.3$, $+13.1$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Residual-hit subset}
+
+The residual-hit search removes hits marked as used in a first pass on each event before overlay. It approximates an ATLAS-style second pass~\cite{ATLAS:2023lrt}. An actual first pass on the overlaid window can assign different hits.
+Among the 1\,125 particles that retain hits on five or more layers, the 24-point frontier efficiency is 37.4\% without timing, 48.8\% for the hybrid gate, 52.4\% for hybrid pairs and 63.9\% for 100~ps pairs alone or after the gate (table~\ref{tab:residual}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Residual-hit subset. The denominator is 1\,125 particles. The frontier is independently selected with the original grid and an empirical global 5\% ceiling. The combined control is post-freeze exploratory.}
+\label{tab:residual}
+\tablesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Scenario & Frontier eff. [\%] & Frontier fake [\%] & WP2 eff. [\%] & WP2 fake [\%] \\
+\midrule
+\scn{no timing} & 37.4 & 4.63 & 37.4 & 4.63 \\
+\scn{time gate} & 48.8 & 2.76 & 42.5 & 2.28 \\
+\scn{50 ps + 1 ns} & 52.4 & 1.55 & 46.5 & 2.05 \\
+\scn{100 ps gate} & 50.7 & 0.83 & 45.2 & 0.94 \\
+\scn{100 ps everywhere} & 63.9 & 2.89 & 50.2 & 0.34 \\
+\scn{100 ps gate + pairs} & 63.9 & 2.80 & 50.3 & 0.34 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -978,7 +1139,7 @@ These columns only show that timing does not harm the prompt efficiency.
 \toprule
  & Particles & ACTS CKF & \multicolumn{6}{c}{This work, WP1} \\
 \cmidrule(lr){4-9}
- & / event & (released) & \makecell{no\\timing} & \makecell{time\\gate} & \makecell{50 ps pairs\\+ gate} & \makecell{50 ps\\+ 1 ns} & \makecell{100 ps\\everywhere} & \makecell{30 ps,\\2D strips} \\
+ & / event & (released) & \makecell{no\\timing} & \makecell{time\\gate} & \makecell{50 ps pairs\\+ gate} & \makecell{50 ps\\+ 1 ns} & \makecell{100 ps\\everywhere} & \makecell{30 ps,\\truth ref.} \\
 \midrule
 (i) wide & 1\,022 & 0.806 / 0.816 & 0.843 / 0.868 & 0.860 / 0.886 & 0.860 / 0.886 & 0.858 / 0.884 & 0.867 / 0.893 & 0.860 / 0.883 \\
 (ii) standard & 842 & 0.943 / 0.954 & 0.901 / 0.928 & 0.921 / 0.950 & 0.921 / 0.951 & 0.919 / 0.949 & 0.930 / 0.959 & 0.920 / 0.949 \\
@@ -993,11 +1154,12 @@ Total fake rate &  & 0.068 & 0.090 & 0.014 & 0.0079 & 0.0073 & 0.0015 & $2.2\tim
 \section{Slow long-lived particles and arrival-time gate limits}
 \label{sec:slow}
 
-A time gate assumes that signal hits arrive soon after the nominal bunch crossing.
-Decay products of a heavy, slow particle arrive late.
-We quantify this with the arrival delay of the first hit of a particle relative to the nominal bunch crossing, $t - |\mathbf{x}|/c$.
-The delay is accumulated by the long-lived particle before its decay.
-Its decay products are mostly fast, so the time differences between their hits are normal, and the pair test accepts them whatever their common delay is.
+The residual $t-|\mathbf{x}|/c$ uses the hit closest to the nominal origin in three-dimensional distance in the frozen truth table. Rebinning by the earliest time within the readout window changes the bin of 11 particles.
+In the earliest-hit 1--2~ns bin, standalone pairs gain $+28.4$ [$+13.2$, $+46.3$]~pp over no timing at WP2. The earliest-hit $\geq2$~ns bin has 20 particles in four windows, including 11 in one window.
+
+The residual includes the collision phase, the mother flight and downstream propagation. The generator scalar's mean flight time is 2.249~ns in the closest-hit 1--2~ns bin, where the mean residual is 1.305~ns.
+Its flight excess over light-speed travel on the same segment contributes 1.027~ns. Broken-path geometry relative to the origin contributes 0.271~ns, the downstream excess 0.006~ns and the collision time 0.002~ns.
+The downstream term combines daughter speeds, secondary propagation and deviations from straight paths.
 
 Figure~\ref{fig:slow} and table~\ref{tab:slow} show the efficiency for the sample with $m_s = 60$~GeV and $c\tau = 500$~mm in bins of this delay.
 Most particles (763 of 873) arrive less than 1~ns late.
@@ -1018,16 +1180,39 @@ Late particles leave few hits: only 21 of the 83 (25\%) have hits on at least 8 
 For all delays of 1~ns or more (110 particles in 20 windows), the pair test and the gate can be compared on identical hardware.
 \scn{100 ps everywhere} exceeds \scn{100 ps gate} by $+43.6$ [$+24.1$, $+63.3$]~pp for all candidates (table~\ref{tab:slowdiff}) and by $+30.0$ [$+18.3$, $+44.1$]~pp at WP2. At the 5\% limit on the fine grid, where both require 8 hits, the difference is $+13.6$ [$+4.7$, $+25.6$]~pp.
 
+At WP2 the gate-plus-pairs control finds 33 of 83 particles in the closest-hit 1--2~ns bin, compared with 13 for the gate and 35 for standalone pairs (table~\ref{tab:slow-order}).
+In the closest-hit $\geq2$~ns bin, WP2 finds zero in both gated strategies and 11 with standalone pairs. Earliest-hit rebinning gives zero in the gated arms and eight with standalone pairs. In both orderings the front gate removes late hits before the pair test can use them. The latest bin provides a qualitative illustration.
+
+\begin{table}[!htbp]
+\centering
+\caption{Slow-sample sensitivity to hit order at WP2. Counts use the stated sample denominator. The first ordering is the frozen definition, time ordering is post-hoc, and the combined gate and pairs runs are post-freeze exploratory.}
+\label{tab:slow-order}
+\tablesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Hit order & Residual [ns] & Particles & Windows & No timing & Gate & Pairs & Gate + pairs \\
+\midrule
+Closest & 1--2 & 83 & 19 & 13 & 13 & 35 & 33 \\
+Closest & $\geq$ 1 & 110 & 20 & 17 & 13 & 46 & 33 \\
+Closest & $\geq$ 2 & 27 & 6 & 4 & 0 & 11 & 0 \\
+Earliest & 1--2 & 88 & 17 & 12 & 12 & 37 & 32 \\
+Earliest & $\geq$ 1 & 108 & 18 & 16 & 12 & 45 & 32 \\
+Earliest & $\geq$ 2 & 20 & 4 & 4 & 0 & 8 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{figure}[p]
 \centering
 \includegraphics{P2_3_slow_llp.pdf}
-\caption{Slow long-lived particles ($m_s = 60$~GeV, $c\tau = 500$~mm). Top and middle: efficiency against the arrival delay of the first hit relative to the nominal bunch crossing; the axis gives the numbers of particles in brackets and, for the two late bins, the numbers of events. The rightmost bin merges all delays of at least 1~ns and overlaps the two before it. Open markers in these panels: no particle found; the bar ends at the Clopper--Pearson 95\% limit (0.128 for 0 of 27). The bin above 2~ns contains 27 particles from 6 events and supports only a qualitative statement. Bottom: paired efficiency differences to \scn{time gate}, for the slow particles (filled) and for the main sample (open); for \scn{30 ps, 2D strips} they also include the change of the strip geometry. Error bars: 95\% intervals. ``Edge $+2.3$~ns'' is \scn{100 ps gate}; the scenarios marked with * vary this upper edge and were added after the analysis was frozen.}
+\caption{Slow long-lived particles ($m_s = 60$~GeV, $c\tau = 500$~mm). Top and middle: efficiency against the arrival residual of the hit closest to the nominal origin relative to the nominal bunch crossing; the axis gives the numbers of particles in brackets and, for the two late bins, the numbers of events. The rightmost bin merges all delays of at least 1~ns and overlaps the two before it. Open markers in these panels: no particle found; the bar ends at the Clopper--Pearson 95\% limit (0.128 for 0 of 27). The bin above 2~ns contains 27 particles from 6 events and supports only a qualitative statement. Bottom: paired efficiency differences to \scn{time gate}, for the slow particles (filled) and for the main sample (open); for \scn{30 ps, truth reference} they also include the change of the strip geometry. Error bars: 95\% intervals. ``Edge $+2.3$~ns'' is \scn{100 ps gate}; the scenarios marked with * vary this upper edge and were added after the analysis was frozen.}
 \label{fig:slow}
 \end{figure}
 
 \begin{table}[!htbp]
 \centering
-\caption{Slow long-lived particles: efficiency for all candidates in bins of the arrival delay of the first hit relative to the nominal bunch crossing. First line: efficiency and bootstrap interval over windows. Second line: found / all particles and Clopper--Pearson interval, which ignores correlations within an event. The bins 1--2~ns and $\ge 2$~ns are pre-registered; $< 1$~ns and $\ge 1$~ns are merged post-hoc. The two rows with a shifted gate edge are post-freeze exploratory. Of the 100 windows, 81 contain at least one of the 873 particles. The 27 particles in the last column come from 6 events (11, 5, 4, 3, 3 and 1 particles) and allow only a qualitative statement.}
+\caption{Slow long-lived particles: efficiency for all candidates in bins of the arrival residual of the hit closest to the nominal origin relative to the nominal bunch crossing. First line: efficiency and bootstrap interval over windows. Second line: found / all particles and Clopper--Pearson interval, which ignores correlations within an event. The bins 1--2~ns and $\ge 2$~ns are pre-registered; $< 1$~ns and $\ge 1$~ns are merged post-hoc. The two rows with a shifted gate edge are post-freeze exploratory. Of the 100 windows, 81 contain at least one of the 873 particles. The 27 particles in the last column come from 6 events (11, 5, 4, 3, 3 and 1 particles) and allow only a qualitative statement.}
 \label{tab:slow}
 \widetablesize
 \setlength{\tabcolsep}{4pt}
@@ -1054,7 +1239,7 @@ Scenario & 763 in 76 windows & 83 in 19 windows & 110 in 20 windows & 27 in 6 wi
  & 580/763 (0.728, 0.790) & 58/83 (0.588, 0.795) & 83/110 (0.663, 0.832) & 25/27 (0.757, 0.991) \\[2pt]
 \scn{30 ps, 1D strips} & 0.827 [0.763, 0.887] & 0.783 [0.584, 0.944] & 0.818 [0.650, 0.949] & 0.926 [0.692, 1.000] \\
  & 631/763 (0.798, 0.853) & 65/83 (0.679, 0.866) & 90/110 (0.733, 0.885) & 25/27 (0.757, 0.991) \\[2pt]
-\scn{30 ps, 2D strips} & 0.832 [0.770, 0.892] & 0.783 [0.584, 0.944] & 0.818 [0.650, 0.949] & 0.926 [0.692, 1.000] \\
+\scn{30 ps, truth reference} & 0.832 [0.770, 0.892] & 0.783 [0.584, 0.944] & 0.818 [0.650, 0.949] & 0.926 [0.692, 1.000] \\
  & 635/763 (0.804, 0.858) & 65/83 (0.679, 0.866) & 90/110 (0.733, 0.885) & 25/27 (0.757, 0.991) \\[2pt]
 \bottomrule
 \end{tabular}
@@ -1121,7 +1306,7 @@ Scenario & / window & / window & WP1 & WP2 & efficiency & efficiency, point \\
 \scn{50 ps + 1 ns} & 78.3 M & 20\,420 & 0.406 & 0.023 & 0.361 [0.297, 0.430] & 0.409 [0.334, 0.487] (8, 5) \\
 \scn{100 ps everywhere} & 22.1 M & 12\,814 & 0.139 & 0.0038 & 0.447 [0.380, 0.509] & 0.519 [0.447, 0.587] (7, 5) \\
 \scn{30 ps, 1D strips} & 6.0 M & 8\,016 & 0.021 & $5.9\times 10^{-4}$ & 0.515 [0.446, 0.582] & 0.632 [0.556, 0.706] (7, 10) \\
-\scn{30 ps, 2D strips} & 5.8 M & 7\,773 & 0.0011 & 0 & 0.512 [0.443, 0.580] & 0.674 [0.605, 0.738] (6, 10) \\
+\scn{30 ps, truth reference} & 5.8 M & 7\,773 & 0.0011 & 0 & 0.512 [0.443, 0.580] & 0.674 [0.605, 0.738] (6, 10) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1151,7 +1336,7 @@ For our implementation, this decides which computers can process a window at all
 
 \begin{table}[!htbp]
 \centering
-\caption{Pre-registered measure of the combinatorial load: mean counts per test window, and peak memory of the process over ten windows. M and k denote $10^6$ and $10^3$. The last two scenarios on 2D strips must be compared with each other.}
+\caption{Pre-registered measure of the combinatorial load: mean counts per test window, and peak memory of the process over ten windows. M and k denote $10^6$ and $10^3$. The final two rows use the truth-position reference.}
 \label{tab:counts}
 \tablesize
 \begin{tabular}{lcccc}
@@ -1170,8 +1355,8 @@ Scenario & Triplets [M] & Candidates [k] & Kept candidates & Peak memory [GB] \\
 \scn{100 ps everywhere} & 19.8 & 287 & 12\,117 & 4.9 \\
 \scn{30 ps, 1D strips} & 5.4 & 75 & 7\,497 & 1.7 \\
 \midrule
-\scn{no timing, 2D strips} & 286.2 & 4\,810 & 25\,538 & 53.1 \\
-\scn{30 ps, 2D strips} & 5.2 & 66 & 7\,266 & 1.6 \\
+\scn{no timing, truth reference} & 286.2 & 4\,810 & 25\,538 & 53.1 \\
+\scn{30 ps, truth reference} & 5.2 & 66 & 7\,266 & 1.6 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1180,7 +1365,7 @@ Scenario & Triplets [M] & Candidates [k] & Kept candidates & Peak memory [GB] \\
 The two times must be distinguished.
 In the production configuration, the triplet emission uses 16 threads, while the cellular automaton runs on about one thread.
 The wall time therefore emphasises the later stages.
-From \scn{no timing} to \scn{30 ps, 2D strips} it falls by a factor of 8.38 [7.72, 9.13].
+From \scn{no timing} to \scn{30 ps, truth reference} it falls by a factor of 8.38 [7.72, 9.13].
 This comparison also changes the strip geometry, but the two scenarios without timing have nearly the same counts (table~\ref{tab:counts}).
 
 The CPU time measures the computing cost.
@@ -1188,14 +1373,14 @@ In a post-freeze exploratory measurement with a single thread, restricted to the
 With 16 threads the CPU time falls by 2.71 [2.61, 2.80].
 Table~\ref{tab:cpu} lists all values.
 The savings in CPU time are smaller because the triplet emission has to look at every hit pair before it can reject it.
-It takes 71\% of the single-thread CPU time without timing and 99\% with \scn{30 ps, 2D strips}, and thus sets a floor that hit times cannot lower in this implementation.
+It takes 71\% of the single-thread CPU time without timing and 99\% with \scn{30 ps, truth reference}, and thus sets a floor that hit times cannot lower in this implementation.
 
 Compared with \scn{time gate}, the pair test of \scn{50 ps + 1 ns} saves no CPU time: the ratio is 1.00 [0.99, 1.01].
-\scn{100 ps everywhere} saves a factor of 1.34 [1.30, 1.37] and \scn{30 ps, 2D strips} a factor of 1.74 [1.70, 1.77] relative to the gate.
+At equal 100~ps hardware, the gate takes 1.17 [1.15, 1.18] times the single-thread CPU time of standalone pairs and 1.21 [1.19, 1.23] times that of gate plus pairs. With 16 threads the ratios are 1.25 [1.23, 1.26] and 1.24 [1.22, 1.25]. The three strategies peak at 11.7, 4.5 and 4.4~GiB at 16 threads, respectively.
 
 \begin{table}[!htbp]
 \centering
-\caption{Computing time per window in ten test windows. The wall time with 16 threads is part of the protocol; the CPU times are post-freeze exploratory. ``Emission'' is the part of the single-thread CPU time spent on triplets. Lower part: ratios of \scn{no timing} and of \scn{time gate} to each scenario.}
+\caption{Computing time per window in ten test windows. CPU times are post-freeze exploratory. The 16-thread wall times for the 100~ps gate and combined control use the new measurements. Other wall times use the frozen benchmark. ``Emission'' is the part of the single-thread CPU time spent on triplets. Lower part: ratios of \scn{no timing} and of \scn{time gate} to each scenario.}
 \label{tab:cpu}
 \tablesize
 \setlength{\tabcolsep}{4pt}
@@ -1211,7 +1396,9 @@ Scenario & total & emission & 16 threads [s] & 16 threads [s] \\
 \scn{50 ps pairs + gate} & 170.7 & 149.2 & 291.1 & 38.7 \\
 \scn{50 ps + 1 ns} & 181.0 & 158.2 & 304.0 & 40.3 \\
 \scn{100 ps everywhere} & 134.9 & 128.9 & 241.0 & 21.7 \\
-\scn{30 ps, 2D strips} & 103.8 & 102.4 & 201.7 & 15.4 \\
+\scn{100 ps gate} & 157.4 & 139.0 & 300.4 & 37.1 \\
+\scn{100 ps gate + pairs} & 129.8 & 124.0 & 242.6 & 21.5 \\
+\scn{30 ps, truth reference} & 103.8 & 102.4 & 201.7 & 15.4 \\
 \bottomrule
 \end{tabular}
 
@@ -1229,7 +1416,7 @@ Scenario & CPU, 1 thread & CPU, 16 threads & wall, 16 threads & CPU, 1 thread & 
 \scn{50 ps pairs + gate} & 1.90 [1.86, 1.93] & 1.88 [1.84, 1.91] & 3.33 [3.21, 3.47] & 1.06 [1.03, 1.09] & 1.23 [1.21, 1.24] \\
 \scn{50 ps + 1 ns} & 1.79 [1.76, 1.83] & 1.80 [1.77, 1.83] & 3.20 [3.09, 3.34] & 1.00 [0.99, 1.01] & 1.18 [1.17, 1.18] \\
 \scn{100 ps everywhere} & 2.40 [2.34, 2.47] & 2.27 [2.24, 2.30] & 5.94 [5.65, 6.29] & 1.34 [1.30, 1.37] & 2.18 [2.13, 2.23] \\
-\scn{30 ps, 2D strips} & 3.12 [3.03, 3.22] & 2.71 [2.61, 2.80] & 8.38 [7.72, 9.13] & 1.74 [1.70, 1.77] & 3.08 [2.89, 3.24] \\
+\scn{30 ps, truth reference} & 3.12 [3.03, 3.22] & 2.71 [2.61, 2.80] & 8.38 [7.72, 9.13] & 1.74 [1.70, 1.77] & 3.08 [2.89, 3.24] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1282,45 +1469,37 @@ From the source code, we expect the same effect for any long-lived particle that
 
 \subsection{Limitations}
 
-The following points limit the scope of the results.
 \begin{itemize}
 \setlength{\itemsep}{2pt}
-\item \textbf{One reconstruction chain.} All results refer to one classical chain with fixed settings. A Kalman filter or a learned track finder~\cite{Huth:2026track,Biscarat:2021dlj,Oe:2026mm} may profit more or less from timing.
-\item \textbf{Two signal samples of 100 windows each.} Both use $\Hss \to 4b$, each with one mass and one lifetime. Statements about delays above 2~ns rest on 6 events.
-\item \textbf{Idealised hits.} The released data have no merged clusters and no noise hits. Hit times are Gaussian, with tails, offsets and dead modules studied only at the seed level and with parametric models.
-\item \textbf{Ideal bunch structure.} The overlay assumes an uninterrupted bunch train and an ideal 25~ns window. The $\ttb$ reference sample is not folded.
-\item \textbf{Effective resolution in the endcaps.} Two-sided time averaging improves the resolution of the endcap long strips by $\sqrt{2}$. The barrel-only result in table~\ref{tab:regions} does not contain this effect.
-\item \textbf{Discrete selections.} The frontier uses a grid of 24 points. The steps of this grid matter more than the selection bias of up to 2.2~pp: on the fine grid, paired differences at the 5\% limit change by up to 5.0~pp, and the share of the gain that the gate provides falls from 83\% to 64\%.
-\item \textbf{Shared pile-up and calibration.} The pile-up of the slow-particle windows shares 10.6\% of its entries with the tuning windows. The layer list was calibrated with the true geometry of all 100 $\ttb$ events, including those used for the comparison with ACTS. The test windows were used in the seed-level study before the track-level protocol was frozen.
-\item \textbf{Implementation.} CPU time and memory describe our implementation. The candidate counts are the more general measure.
+\item \textbf{One reconstruction chain.} Timing benefits depend on cellular-automaton path construction and candidate ordering in ambiguity resolution. Other algorithms~\cite{Huth:2026track,Biscarat:2021dlj,Oe:2026mm} may make different use of timing.
+\item \textbf{Limited signal samples.} Each track-level sample has 100 windows for one mass and lifetime. The latest residual bin has at most six populated windows. Hit-count cuts limit coverage near the edge of the displacement range.
+\item \textbf{Idealised measurements.} The simulation omits merged clusters and noise hits. The truth-position reference changes coordinates and error terms jointly. Timing offsets and tails are studied parametrically at seed and track level. Dead modules are tested at seed level.
+\item \textbf{Readout and overlay.} The filled train and readout are idealised. Separate donors give similar occupancies and finite track-efficiency changes in the matched subset. The $\ttb$ reference times are unfolded. Endcap strip-side time averaging improves the long-strip effective resolution by $\sqrt{2}$.
+\item \textbf{Empirical selections.} Grid, purity and window split affect the achieved fake rate. Independent samples are required to validate a new operating point.
+\item \textbf{Shared data and computing.} Slow-sample pile-up shares 10.6\% of its entries with tuning. The layer list was calibrated with $\ttb$ truth. The track-test windows previously entered the seed study. CPU and memory are implementation-specific.
 \end{itemize}
 
 \subsection{Conclusions}
 
-We studied how hit timing affects large-radius tracking at $\avmu = 200$, from hit combinations to complete tracks, in one simulated silicon tracker.
-The answers to the questions of section~\ref{sec:intro} are as follows.
+We compared representative layered timing settings and time-use strategies at $\avmu=200$ in one simulated tracker and one reconstruction chain.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{Combinations.} Extending the search to $|d_0| \le 300$~mm multiplies the supported edges in the inner layers by 79.7. Pixels with 50~ps and strips with 1~ns reduce them by 4.04 [4.02, 4.05] at a pair window of $3\sigma$ and by 2.74 at $5\sigma$.
-\item \textbf{Gate and pair test.} A per-hit time gate alone gives a factor of 2.98 on the same hardware. The pair test adds a factor of 1.50.
-\item \textbf{Tracks.} At a displaced fake rate of at most 5\%, the efficiency increases from 0.421 to 0.533 with the gate, 0.556 with 50~ps pixels and 1~ns strips, 0.652 with 100~ps in every layer and 0.755 with 30~ps in every layer. The gate accounts for 83\% of the gain of the pixel--strip scenario at this point, for 64\% on the fine grid and for 55\% at WP2. With 100~ps in every layer, the pair test adds $+10.3$ [$+8.4$, $+12.3$]~pp to a gate on the same hardware at this fake rate ($+8.6$~pp on the fine grid) and $+5.0$ [$+3.4$, $+6.5$]~pp at WP2.
-\item \textbf{Slow particles.} The pair test keeps particles that arrive late as a group. With 100~ps in every layer it finds, at WP2, $+26.5$ [$+10.7$, $+45.3$]~pp more of the 83 particles with delays of 1--2~ns than a search without timing. The gain comes mainly from tracks with fewer than 8 hits. For delays of 1~ns or more, two wider gates, with upper edges at $+3.3$ and $+5.3$~ns, remain below the pair test by 27.3 and 26.4~pp at WP2.
-\item \textbf{Cost.} The single-thread CPU time falls by a factor of 1.80 with the gate, 1.79 with 50~ps pixels and 1~ns strips, and 2.40 with 100~ps in every layer. The memory falls from 54.0 to 18.5, 15.2 and 4.9~GB.
+\item \textbf{Combinations.} The complete acceptance change multiplies the four inner supported edges by 79.7 over 500 windows. At fixed longitudinal acceptance, relaxing the transverse cut gives 28.15 on 100 control windows, where both relaxations give 79.62.
+\item \textbf{Hybrid timing.} The gate reduces the seed-level inner count by 2.981, and the gate with pairs by 4.460. On the fine grid, a standalone gate yields 64--69\% of the standalone pair-test efficiency gain over no timing across the two purities.
+\item \textbf{Displaced tracks.} At 100~ps, replacing the gate with pairs or adding pairs after it gains about 8--10~pp at the empirical global 5\% frontier at purity 0.50. At the local 30--300~mm ceiling on the original grid, both pair strategies reach 33.3\%, compared with 13.7\% without timing, 25.1\% for the gate and 50.4\% for 30~ps with 1D strips. The no-timing local fake rate at the global selection is 20.3\%. At the local 24-point selections, all 32 net additional matches over the 100~ps gate came from the 30--100~mm bin, while the gate and each pair strategy found one of the 43 particles at 100--300~mm.
+\item \textbf{Slow particles.} Standalone pairs gain 26.5 [10.7, 45.3]~pp over no timing at WP2 in the closest-hit 1--2~ns bin. Earliest-hit rebinning gives 28.4 [13.2, 46.3]~pp. In the latest bin, a narrow front gate removes hits before pairs can use them.
+\item \textbf{Cost.} At uniform 100~ps, gate, standalone pairs and gate plus pairs cost 157.4, 134.9 and 129.8 CPU\,s per window on one thread. At 16 threads they cost 300.4, 241.0 and 242.6 CPU\,s.
 \end{enumerate}
 
-For the design of future silicon trackers, this suggests a distinction.
-If only the pixels are fast and the strips have a resolution of about 1~ns, most of the benefit for displaced tracking comes from a gate, and a pair test adds 2--5~pp at the 5\% limit and at WP2.
-With 100~ps in every layer, the pair test adds 5--10~pp under the same conditions.
-For particles that arrive at least 1~ns late it adds 30.0~pp at WP2, but only 13.6~pp at the 5\% limit on the fine grid, where at least 8 hits are required.
-In both cases the time resolution of each hit must be known, because a wrong assumption costs more seed efficiency than the time cut itself.
-Making the long strips two-dimensional without timing brings a gain similar to that of the gate at the 5\% limit, and less than that of 100~ps in every layer.
+For detector design, the comparisons motivate a joint target for local efficiency, fake multiplicity and computing cost. Layer-specific requirements call for controlled scans of one layer class at a time, calibrated uncertainty models and independent validation of the selected operating points.
 
 \section*{Data and code availability}
 The ColliderML data set is public~\cite{ColliderML:hf}.
-[To be completed by the authors: repository of the analysis code, the frozen protocols, the corrected signal sample and the numerical results.]
+The analysis code, frozen protocols, provenance checksum lists, summary numerical results, upstream software patches and manuscript sources are available at \url{https://github.com/Yuluoliming/4d-lrt-timing}.
 
 \section*{Acknowledgments}
-[To be completed by the authors, including funding, computing resources and, where the journal requires it, a statement on the use of generative software tools.]
+The author thanks the ColliderML, Open Data Detector, DD4hep and ACTS developers for maintaining open simulation and tracking software.
+Large language model tools were used to assist with software engineering, independent numerical verification and manuscript editing; the author reviewed, verified and takes full responsibility for all code, data, analyses and conclusions.
 
 %=====================================================================================================================
 \appendix
@@ -1339,13 +1518,22 @@ The ColliderML data set is public~\cite{ColliderML:hf}.
 \item \textbf{Repeated timing.} An unrelated program overlapped with the timing of 11 of 27 scenarios. These and one further scenario were measured again on an idle machine. All results other than the times were identical.
 \item \textbf{Repeated CPU measurements.} The exploratory measurement of the CPU time consists of 140 runs (7 scenarios, 10 windows, 1 and 16 threads). We repeated the 11 runs in which the system time exceeded 10\% of the CPU time and use the repetitions. We set this rule after we had seen the first measurements and before the first repetition. In four of the 11 runs, all of them \scn{no timing}, the system time reached 17--35\%. We attribute this to a shortage of memory: these runs needed 42--51~GB on a computer with 64~GB, and the free memory fell to 0.5~GB in the one with 16 threads; for the three with one thread it was not recorded. The other seven runs were only slightly above the limit (10.2--10.8\%).
 
-The repetition lowers the quoted savings. With the 11 first runs instead, the single-thread factors relative to \scn{no timing} are 2.03, 1.24, 2.14, 2.02, 2.71 and 3.52, in the order of table~\ref{tab:cpu}, and not 1.80, 1.10, 1.90, 1.79, 2.40 and 3.12. Counting only the user time gives 1.77, 1.11, 1.86, 1.75, 2.33 and 3.00. After the repetition, six runs with 16 threads are still above the limit (10.1--11.3\%); we did not repeat them again. Other programs used 4.2\% of the CPU on average during the first runs and 1.7\% during the repetitions; in 4 of the 1\,117 load samples of the first runs, an unrelated Python program was active, and the load from other programs was at most 4.8\%.
+The repetition lowers the quoted savings. With the 11 first runs instead, the single-thread factors relative to \scn{no timing} are 2.03, 1.24, 2.14, 2.02, 2.71 and 3.52, for the original scenarios of table~\ref{tab:cpu}, and not 1.80, 1.10, 1.90, 1.79, 2.40 and 3.12. Counting only the user time gives 1.77, 1.11, 1.86, 1.75, 2.33 and 3.00. After the repetition, six runs with 16 threads are still above the limit (10.1--11.3\%); we did not repeat them again. Other programs used 4.2\% of the CPU on average during the first runs and 1.7\% during the repetitions; in 4 of the 1\,117 load samples of the first runs, an unrelated Python program was active, and the load from other programs was at most 4.8\%.
 \end{enumerate}
 
 The seed-level protocol contained a decision rule: the track-level study would go ahead at full scale only if the 95\% interval of the primary factor in table~\ref{tab:kscan} lay above 3.
 The observed interval, [4.019, 4.052], fulfils it.
 The value of 3 was a planning choice and has no physical meaning.
 It holds for the comparison with \scn{no timing}; relative to a time gate, the factor is 1.50.
+
+\subsection{Additional exploratory controls}
+
+The combined 100~ps control uses the original event keys, geometry and chain, with the absolute gate before the pairs. It covers both hit pipelines in 100 main test windows and the full pipeline in 100 slow windows.
+The separate-donor check uses disjoint events and common random draws for hits shared with the single-donor overlay. The memory-bounded doublet indexing preserves sorted node ranks and agrees with frozen track output on its verification window. The seed check holds the longitudinal cut and layer margins fixed in 100 control windows.
+
+The new timings use the same ten windows and i9-13980HX as the original measurements. One thread was restricted to the performance cores.
+The host startup ceiling was relaxed from 5\% to 10\% over two consecutive 60~s samples with zero foreign Python processes. During runs, host load was recorded every 15~s. A window exceeding 10\% system time would be repeated once and both records retained. No new timing triggered this rule.
+One transient measured foreign load of 38.0\% fell within the single-thread gate batch. CPU and wall time agreed to 0.01~s in that window. The timing summary reports interior load samples separately from startup and exit samples, when attribution can be incomplete.
 
 \subsection{Verification across computers}
 

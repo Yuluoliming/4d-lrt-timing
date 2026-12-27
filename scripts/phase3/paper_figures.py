@@ -28,6 +28,7 @@ OUT = ROOT / "paper/figures"
 W, WL = 6.1, 9.0
 T0, T1, T2 = 7.5, 8.0, 9.0        # annotations and legends / tick labels / axis labels
 LAB = {k: v.replace("$", "") for k, v in NAMES.items()}
+LAB.update({"S0_true_along": "no timing, truth ref.", "S5": "30 ps, truth ref."})
 ttf_fonts.use_truetype()                          # TrueType (Type 42) instead of Type 3 fonts
 plt.rcParams.update({"font.size": T1, "axes.labelsize": T2, "xtick.labelsize": T1, "ytick.labelsize": T1, "legend.fontsize": T0,
                      "axes.titlesize": T1, "figure.titlesize": T2, "legend.title_fontsize": T1, "legend.frameon": False, "axes.linewidth": 0.8, "lines.markeredgewidth": 0.7,
@@ -73,8 +74,8 @@ def figure(name):
 # ------------------------------------------------------------------------------------------------ seed level
 A = json.loads((ROOT / "outputs/phase1/analysis/analysis.json").read_text())
 D = json.loads((ROOT / "outputs/phase1/addendum/figures_v2_data.json").read_text())
-STACK = {"S0": "no\ntiming", "S0_true_along": "no\ntiming,\n2D\nstrips", "S2_50": "pixels\n50 ps", "S3b": "50 ps\n+ 1 ns", "S3a": "50 ps\n+ 0.5 ns", "S4": "100 ps\nevery-\nwhere",
-         "S5_center": "30 ps,\n1D\nstrips", "S5": "30 ps,\n2D\nstrips", "S0_gate": "time\ngate", "P50_gate": "50 ps\npairs\n+ gate", "S3b_gate": "50 ps\n+ 1 ns\n+ gate",
+STACK = {"S0": "no\ntiming", "S0_true_along": "no\ntiming,\ntruth\nref.", "S2_50": "pixels\n50 ps", "S3b": "50 ps\n+ 1 ns", "S3a": "50 ps\n+ 0.5 ns", "S4": "100 ps\nevery-\nwhere",
+         "S5_center": "30 ps,\n1D\nstrips", "S5": "30 ps,\ntruth\nref.", "S0_gate": "time\ngate", "P50_gate": "50 ps\npairs\n+ gate", "S3b_gate": "50 ps\n+ 1 ns\n+ gate",
          "G100_gate": "100 ps\ngate", "S0_hw2": "ideal\nwindow"}
 
 
@@ -93,7 +94,7 @@ def ladder():
             for i in (0, 2):
                 ax.text(i + 0.16, v[i, 0] * 1.05, f"{v[i, 0]:.1f}" + r"$\times$", color=col, fontsize=T1, va="bottom", ha="left")
     ax.axhline(1.0, color="black", ls=":", lw=0.8); ax.text(-0.4, 1.05, r"prompt, no timing = 1$\times$", ha="left", va="bottom", fontsize=T0)
-    ax.plot([], [], color="0.35", ls="--", lw=0.8, label="30 ps, 2D strips, for each series")
+    ax.plot([], [], color="0.35", ls="--", lw=0.8, label="30 ps, truth ref., for each series")
     ax.axvline(6.7, ymax=0.73, color="0.6", lw=0.6)
     ax.text(xg.mean(), 0.03, f"time-gate controls\n(open markers, {len(D['controls_windows'])} windows)", transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=T0, color="0.3")
     ax.set_yscale("log"); ax.set_ylim(0.15, ax.get_ylim()[1] * 7); ax.yaxis.set_minor_locator(mpl.ticker.LogLocator(subs="auto"))
@@ -107,7 +108,7 @@ def ladder():
 @figure("P1_2_seed_efficiency")
 def seed_efficiency():
     cur = [("S0", "black", "o", 1), ("S2_50", P6[0], "s", 1), ("S3b", P6[2], "D", 1), ("S4", P6[1], "^", 1), ("S5_center", P6[3], "v", 0), ("S5", P6[3], "v", 1), ("S6_S5_sym", P6[5], "P", 1)]
-    lab = {**LAB, "S6_S5_sym": r"30 ps, 2D strips, symmetric window ($\beta = 1$)"}
+    lab = {**LAB, "S6_S5_sym": r"30 ps, truth ref., symmetric ($\beta = 1$)"}
     fig = canvas(W, 7.3); EF = D["P1_2_eff_species"]; H, S, w = 1.80, 0.19, 2.38
     for r, (sp, sl) in enumerate((("pi", r"$\pi^\pm$"), ("K", r"$K^\pm$"), ("p", r"$p/\bar{p}$"))):
         row, ylo = [], []
@@ -339,7 +340,7 @@ def slow_llp():
         n2, n1 = N["bins"][">= 2 ns"], N["bins"][">= 1 ns"]; nn = [r["n"] for r in B["S0|full-LRT"][wp]["delay_first_hit_ns"]]
         ax.set_xticks([0, 1, 2, 3, 4, 5.6], [f"{t} ({n})" for t, n in zip(("< 0.25", "0.25–0.5", "0.5–1", "1–2"), nn)] + [rf"$\geq$ 2 ({n2['n']})" + f"\n{n2['windows']} events", rf"all $\geq$ 1 ({n1['n']})" + f"\n{n1['windows']} events"])
         ax.tick_params(labelbottom=wp == "WP2"); ax.text(0.775 if wp == "WP2" else 0.985, 0.955 if wp == "WP2" else 0.12, F.PT_NAME[wp], transform=ax.transAxes, ha="right", va="top", fontsize=T1); ax.set_ylabel(r"efficiency (purity $\geq$ 0.5)", loc="top")
-    ax.set_xlabel("delay of the first hit [ns] (particles)", loc="left")
+    ax.set_xlabel("arrival residual of closest hit [ns] (particles)", loc="left")
     ax = rect(fig, 1.55, 0.40, W - 1.55 - 0.06, 1.80); fig.data_axis[ax] = "x"; gs = ["G100_gate", "G100_gate_up3ns", "G100_gate_up5ns", "S3b", "S4", "S5"]
     KEY = (("all", "o", "black", "all candidates"), ("WP2", "s", P10[0], "WP2"), ("frontier5", "^", P10[2], r"displaced fake rate $\leq$ 5%"))
     for i, (q, mk, col, _) in enumerate(KEY):

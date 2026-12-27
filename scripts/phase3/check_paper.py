@@ -10,23 +10,32 @@
   6 figures          nine redrawn files: print size, included 1:1, lettering >= 7.5 pt, every plotted number equal to the archived code,
                      no text on text, data or lines; the archived figures are unchanged
   7 fonts            no Type 3 font in the nine figures and the compiled PDF, all fonts embedded, no damaged font file
-  8 new numbers      outputs/phase3_r6/r6_numbers.md is what scripts/phase3/r6_numbers.py gives now
+  8 new numbers      the two numerical supplements reproduce from their local source data
   --full             also the 59 tests (three parts in parallel) and the checksums of all frozen files
 
 Usage: python -I scripts/phase3/check_paper.py [--full]       exit code 0 = all passed
 """
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.dont_write_bytecode = True
+os.environ["Q4D_ROOT"] = str(ROOT)
+tmp = ROOT / ".cache/tmp"
+tmp.mkdir(parents=True, exist_ok=True)
+for variable in ("TEMP", "TMP", "TMPDIR"):
+    os.environ[variable] = str(tmp)
 PAPER = ROOT / "paper"
 POL = ROOT / "outputs/phase2_r5_polish"
 EXP = ROOT / "outputs/phase2_exploratory"
+PLAN = EXP / "plan_b"
 LOG = ROOT / ".cache/latex/main.log"
 sys.stdout.reconfigure(encoding="utf-8")
 TEX = (PAPER / "main.tex").read_text(encoding="utf-8")
@@ -43,7 +52,8 @@ def report(name, bad, info=""):
 
 
 # ------------------------------------------------------------------------------------------------ 1 internal names
-NAMES = [r"OFFSET[-_ ]?4D", r"Q4D", r"DEVIANT", r"\bFable\b", r"\bOpus\b", r"Claude", r"Anthropic", r"STOP\s*\\?#", r"\bPhase\s*[0-9]", r"phase[0-9]",
+NAMES = [r"OFFSET[-_ ]?4D", r"Q4D", r"DEVIANT", r"\bFable\b", r"\bOpus\b", r"\bAstra\b", r"Claude", r"Anthropic", r"GPT",
+         r"\bPlan\s+B\b", r"\b(?-i:E)[1-4]\b", r"\bG100_gate_pairs\b", r"STOP\s*\\?#", r"\bPhase\s*[0-9]", r"phase[0-9]",
          r"prereg_", r"\bB[1-4]\b", r"stage2c", r"\bS0\b", r"\bS5\b", r"\b[SPG][0-9]+[ab]?_[A-Za-z]", r"\bS[23][ab]\b", r"\bround[- ]?[0-9]", r"Ahrix",
          r"[A-Z]:[\\/]", r"mac ?mini", r"[\u4e00-\u9fff]"]
 
@@ -86,10 +96,10 @@ def check_refs():
 
 
 # ------------------------------------------------------------------------------------------------ 3 tables
-LAB = {"no timing": "S0", "no timing, 2D strips": "S0_true_along", "time gate": "S0_gate", "100 ps gate": "G100_gate", "ideal window": "S0_hw2",
+LAB = {"no timing": "S0", "no timing, truth reference": "S0_true_along", "time gate": "S0_gate", "100 ps gate": "G100_gate", "ideal window": "S0_hw2",
        "pixels 50 ps": "S2_50", "50 ps pairs + gate": "P50_gate", "50 ps + 1 ns": "S3b", "50 ps + 1 ns + gate": "S3b_gate", "50 ps + 0.5 ns": "S3a",
-       "100 ps everywhere": "S4", "30 ps, 1D strips": "S5_center", "30 ps, 2D strips": "S5", "100 ps gate, edge +3.3 ns": "G100_gate_up3ns",
-       "100 ps gate, edge +5.3 ns": "G100_gate_up5ns"}
+       "100 ps everywhere": "S4", "30 ps, 1D strips": "S5_center", "30 ps, truth reference": "S5", "100 ps gate + pairs": "G100_gate_pairs", "100 ps gate, edge +3.3 ns": "G100_gate_up3ns",
+       "100 ps gate, edge +5.3 ns": "G100_gate_up5ns", "no time, truth ref.": "S0_true_along", "30 ps, truth ref.": "S5"}
 
 
 def numbers(s):
@@ -187,11 +197,32 @@ def check_tables():
             ("tab:slowdiff", P("5.3"), {}), ("tab:gateedge", P("5.4"), {}), ("tab:refit", P("8. "), dict(block=0)), ("tab:refit", P("8. ", 1), dict(block=1)),
             ("tab:preamb", P("9. "), dict(block=0)),
             ("tab:preamb", [r for r in P("9. ", 1) if r[1] != "frontier"], dict(block=1, tkey=lambda r: key(r[0]) + r[1][:3], skey=lambda r: r[0] + r[1][:3], tcols=slice(2, None), scols=slice(2, None))),
-            ("tab:cpu", P("7. "), dict(block=0, scols=slice(1, 5))), ("tab:cpu", P("7. "), dict(block=1, scols=slice(5, 10))),
+            ("tab:cpu", P("7. "), dict(block=1, scols=slice(5, 10))),
             ("tab:kscan", md(ADD, "A1. "), dict(order=True, tcols=slice(0, None), scols=slice(0, None)))]
     bad, n = [], 0
     for lab, src, kw in jobs:
         b, k = compare(lab, src, **kw); bad += b; n += k
+    cpu = {r[0]: r[1:5] for r in P("7. ")}
+    timing = json.loads((PLAN / "plan_b_numbers.json").read_text(encoding="utf-8"))["timing"]
+    for ctl in ("G100_gate", "G100_gate_pairs"):
+        q = timing[ctl]
+        cpu[ctl] = [f"{x:.1f}" for x in (q["t1"]["cpu_mean"], q["t1"]["cpu_stage_mean"]["emit"],
+                                       q["t16"]["cpu_mean"], q["t16"]["wall_mean"])]
+    cpu_rows = tex_rows("tab:cpu")
+    if set(cpu) != {key(r[0]) for r in cpu_rows} or len(cpu_rows) != len(cpu):
+        bad.append("tab:cpu row identifiers differ from the approved sources")
+    for r in cpu_rows:
+        a = [x for c in r[1:] for x in numbers(c)]
+        b = [x for c in cpu.get(key(r[0]), []) for x in numbers(c)]
+        n += len(a)
+        if a != b:
+            bad.append(f"tab:cpu {r[0]}: {a} / {b}")
+    sys.path.insert(0, str(ROOT / "scripts/phase2_exploratory/plan_b"))
+    from paper_tables import tables
+    for label, source in tables().items():
+        if TEX.count(source) != 1:
+            bad.append(f"tab:{label}: differs from the reproducible revision table")
+        n += sum(len(numbers(c)) for r in tex_rows("tab:" + label) for c in r[1:])
     # prompt efficiencies: three rows + the line of fake rates
     tt = tex_rows("tab:ttbar"); src = P("6. ")
     for r, s in zip(tt[:3], src):
@@ -242,25 +273,32 @@ def check_tables():
 
 
 # ------------------------------------------------------------------------------------------------ 4 prose numbers
-SOURCES = [PRT, POL / "phase1_phase2_bridge_and_errata.md", ADD, POL / "figures_final/captions.md", EXP / "b1_refit_ms/b1_summary.md", EXP / "b2_cpu_seconds/b2_summary.md",
+SOURCES = [PRT, PLAN / "plan_b_numbers.md", POL / "phase1_phase2_bridge_and_errata.md", ADD, POL / "figures_final/captions.md", EXP / "b1_refit_ms/b1_summary.md", EXP / "b2_cpu_seconds/b2_summary.md",
            EXP / "b3_pre_ambiguity/b3_summary.md", EXP / "b4_gate_edge/b4_summary.md", ROOT / "outputs/phase3_r6/r6_numbers.md", ROOT / "outputs/phase0/upstream/issue_concise_final.md",
            ROOT / "outputs/phase2/acts_pr/issue_ready_to_post.md"]
 P1 = "configs/prereg_v3_1.json"; P2 = "configs/prereg_phase2_v1.json"; K = "src/offset4d/constants.py"; M2 = "outputs/phase2/phase2_metrics.json"
 REGISTER = {  # numbers of the prose that are not in the ten approved texts: number -> origin
-    "79.7": "figure P1_1 / addendum A8", "19.7": "figure P1_1 / addendum A8", "0.7323": P1, "0.104": K, "0.090": K, "0.171": K, "0.127": K, "0.269": K, "0.336": K,
+    "79.7": "figure P1_1 / addendum A8", "19.7": "figure P1_1 / addendum A8", "92": "revision summary: Separate-BX closure (92.0)", "0.7323": P1, "0.104": K, "0.090": K, "0.171": K, "0.127": K, "0.269": K, "0.336": K,
     "0.337": K, "0.411": K, "1.042": K, "2.069": K, "31.3": K, "45.0": K, "0.079": K, "0.307": K, "2.056": K, "0.117": K, "0.418": K, "0.8": P1, "18.5": P2, "0.73": P2, "159": P2, "248135": "phase1_metrics production.signal_hits_per_window",
     "2.2": "derived: largest shift of the split-half check in table 2", "54.0": M2, "15.2": M2, "4.9": M2, "287": M2 + " (286.8 M)", 
     "14.5": "derived: 286.8 / 19.8 (table of counts)", "40": P2 + " (stereo angle, mrad)", "4607": M2 + " provenance.n_files", "240": M2 + " cross_host.n_cross_host_pairs", "253": M2, "59": "test suite",
     "16": P2, "14": "ColliderML", "200": P1, "13980": "host", "30": "270 - 240 pairs", "4.31": "addendum A5 (4.3098 um)", "4.0363": "addendum A5 (4.03629)", "48": "closure100.json",
     "4.7": "derived: largest ACTS - no timing in table 6", "2.6": "derived: smallest ACTS - no timing in table 6", "300": P1, "500": P1, "260": P1, "100": P1, "0.0": P1, "25": P1,
     "12": "phase2_metrics timing_benchmark (rerun scenarios); L / sqrt(12)", "11": "same; b2_summary", "27": M2, "270": M2, "120": "b1_summary", "1000": P2, "483": P2, "99.61": P2 + " (0.9961)",
-    "0.5": P2 + " (96.5 -> 96.0 %)", "249": "addendum A7", "351": "addendum A7", "42.1": "0.421", "2030": "", "2026": "date", "17": "date / pairs", "95": "interval level", "24": P2, "873": P2}
+    "0.5": P2 + " (96.5 -> 96.0 %)", "249": "addendum A7", "351": "addendum A7", "42.1": "0.421", "2030": "", "2026": "date", "17": "date / pairs", "95": "interval level", "24": P2, "873": P2,
+    "32": "reviews/light_recheck_20261226/results.txt (128 - 96 net local 30-100 mm matches)", "344": "reviews/light_recheck_20261226/results.txt (30-100 mm denominator)",
+    "128": "reviews/light_recheck_20261226/results.txt (100 ps pairs 30-100 mm)", "96": "reviews/light_recheck_20261226/results.txt (100 ps gate 30-100 mm)",
+    "244584": "reviews/light_recheck_20261226/results.txt (100-window mean hits)", "12.76": "reviews/light_recheck_20261226/results.txt (500-window OOT donor share)",
+    "97.56": "reviews/light_recheck_20261226/results.txt (500-window 30 ps truth reference seed eff)",
+    "6.72": "reviews/light_recheck_20261226/results.txt (local 24-pt parity split gain)", "10.59": "reviews/light_recheck_20261226/results.txt (local 24-pt block split gain)",
+    "4.20": "reviews/light_recheck_20261226/results.txt (local 24-pt parity pooled fake)", "5.73": "reviews/light_recheck_20261226/results.txt (local 24-pt parity max fold fake)",
+    "3.67": "reviews/light_recheck_20261226/results.txt (local 24-pt block pooled fake)"}
 
 
 def prose():
     t = re.sub(r"(?<!\\)%.*", "", TEX); t = t[t.index("\\newcommand{\\papertitle}"):]
     t = re.sub(r"\\begin\{tabular\}.*?\\end\{tabular\}", " ", t, flags=re.S)
-    t = re.sub(r"\\(?:label|ref|eqref|cite|includegraphics|vspace|setlength|graphicspath|bibliographystyle|bibliography|begin|end|emailAdd|fontsize|texttt)(?:\[[^\]]*\])?\{[^}]*\}(?:\{-?[\d.]+pt\})?", " ", t)
+    t = re.sub(r"\\(?:label|ref|eqref|cite|includegraphics|vspace|setlength|graphicspath|bibliographystyle|bibliography|begin|end|emailAdd|fontsize|texttt|url)(?:\[[^\]]*\])?\{[^}]*\}(?:\{-?[\d.]+pt\})?", " ", t)
     t = re.sub(r"\\(?:affiliation|author)\[[^\]]*\]", " ", t); t = re.sub(r"\\\\\[[^\]]*\]", " ", t)
     t = re.sub(r"\bP4|\bS[1-4]\b|\bP[1-4]\b|\bL[12]\b|WP[12]|\b[12]D\b|4b|d_0|z_0|x86-64|arm64|Pythia~8\.313|i9-13980HX|10\^\{?-?\d+\}?|3\^2|30\^2|50\^2|\bRun~4", " ", t)
     return t.replace("\\,", "").replace("~", " ")
@@ -344,16 +382,27 @@ def check_new_numbers():
     f = [ROOT / f"outputs/phase3_r6/r6_numbers.{x}" for x in ("md", "json")]; old = [p.read_bytes() for p in f]
     q = subprocess.run([sys.executable, "-I", "scripts/phase3/r6_numbers.py"], cwd=ROOT, capture_output=True)
     report("new numbers are reproducible", ([q.stderr.decode("utf-8", "replace")[-300:]] if q.returncode else []) + [p.name for p, o in zip(f, old) if p.read_bytes() != o])
+    with tempfile.TemporaryDirectory(dir=PLAN) as folder:
+        q = subprocess.run([sys.executable, "-B", "-I", "scripts/phase2_exploratory/plan_b/plan_b_numbers.py",
+                            "--output-dir", folder], cwd=ROOT, capture_output=True)
+        bad = [q.stderr.decode("utf-8", "replace")[-800:]] if q.returncode else [
+            name for name in ("plan_b_numbers.md", "plan_b_numbers.json")
+            if (PLAN / name).read_bytes() != (Path(folder) / name).read_bytes()]
+        report("revision numbers are reproducible", bad)
 
 
 def full():
     py = sys.executable
-    jobs = {f"tests {n}": [py, "-I", "-m", "pytest", "-q", "-p", "no:cacheprovider", f"tests/test_{n}.py"] for n in ("phase0", "phase1", "phase2")}
+    jobs = {f"tests {n}": [py, "-B", "-I", "-m", "pytest", "-q", "-p", "no:cacheprovider", f"tests/test_{n}.py"] for n in ("phase0", "phase1", "phase2")}
     jobs["frozen files"] = [py, "-I", "scripts/phase2_exploratory/r5_closing_check.py"]
     run = {k: subprocess.Popen(c, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) for k, c in jobs.items()}
     for k, p in run.items():
         out = p.communicate()[0].decode("utf-8", "replace").strip().splitlines()
         report(k, out[-15:] if p.returncode else [], " | ".join(out[-1:] if k.startswith("tests") else out))
+    protocols = [ROOT / P1, ROOT / P2]
+    report("protocol checksum sidecars", [
+        p.name for p in protocols if hashlib.sha256(p.read_bytes()).hexdigest() !=
+        Path(str(p) + ".sha256").read_text(encoding="utf-8").split()[0]], "2 files checked")
 
 
 check_names(); check_refs(); check_tables(); check_prose(); check_abstract(); check_figures(); check_fonts(); check_new_numbers()
