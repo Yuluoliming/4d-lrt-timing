@@ -1,0 +1,4 @@
+# Preserve exact raw bytes (disable CRLF/LF normalization) so that SHA-256
+# checksums of frozen protocols, code, results, and manifests match the paper
+# verbatim across Windows, Linux, and macOS checkouts and raw GitHub downloads.
+* -text

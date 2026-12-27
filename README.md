@@ -16,7 +16,7 @@ To keep the repository lightweight and reproducible, **large raw simulation data
 - `outputs/` — Lightweight summary JSON/Markdown tables, frozen provenance manifests (`phase2_provenance_SHA256SUMS.txt`), and upstream software patches (DD4hep primary-vertex backport diff and ACTS seeding time-cut C++ unit tests).
 - `paper/` — LaTeX manuscript (`main.tex`, `references.bib`) and vector figures (`figures/*.pdf`).
 
-*Note on package naming:* The Python package directory `src/offset4d/` retains its original name because 16 source files are cryptographically bound by SHA-256 checksums in `configs/prereg_phase2_v1.json` and Table 21 of the paper.
+*Note on package naming:* The Python package directory `src/offset4d/` retains its original name because 16 source files are cryptographically bound by SHA-256 checksums in `configs/prereg_phase2_v1.json` and the provenance appendix of the paper. Line endings are preserved verbatim via `.gitattributes` (`* -text`) so raw downloads and clones match the published SHA-256 checksums byte-for-byte.
 
 ## Verifying Frozen Checksums
 

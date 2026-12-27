@@ -74,8 +74,9 @@ def export_tree(out: Path) -> dict:
     shutil.copy2(rel_dir / "RELEASE_README.md", out / "README.md")
     shutil.copy2(rel_dir / "RELEASE_LICENSE", out / "LICENSE")
     shutil.copy2(rel_dir / "RELEASE_gitignore", out / ".gitignore")
-    stats["count"] += 3
-    stats["bytes"] += sum((out / x).stat().st_size for x in ("README.md", "LICENSE", ".gitignore"))
+    shutil.copy2(rel_dir / "RELEASE_gitattributes", out / ".gitattributes")
+    stats["count"] += 4
+    stats["bytes"] += sum((out / x).stat().st_size for x in ("README.md", "LICENSE", ".gitignore", ".gitattributes"))
 
     # 2. Core code, configs, scripts, tests (full directory structure, no caches)
     for top in ("src", "configs", "scripts", "tests"):
@@ -153,6 +154,32 @@ def export_tree(out: Path) -> dict:
     return stats
 
 
+def verify_git_blobs(out: Path):
+    """Ensure the raw bytes stored inside Git HEAD match frozen disk files byte-for-byte."""
+    targets = [
+        "configs/prereg_v3_1.json",
+        "configs/prereg_phase2_v1.json",
+        "outputs/phase1/phase1_metrics.json",
+        "outputs/phase2/phase2_metrics.json",
+        "outputs/phase2/phase2_provenance_SHA256SUMS.txt",
+    ]
+    prereg2 = ROOT / "configs" / "prereg_phase2_v1.json"
+    if prereg2.exists():
+        meta = json.loads(prereg2.read_text(encoding="utf-8"))
+        targets.extend(meta.get("frozen_code_sha256", {}).keys())
+    checked = 0
+    for rel_s in targets:
+        src = ROOT / rel_s
+        if not src.exists():
+            continue
+        want = sha256(src)
+        blob = subprocess.run(["git", "cat-file", "-p", f"HEAD:{rel_s}"], cwd=out, capture_output=True, check=True).stdout
+        got = hashlib.sha256(blob).hexdigest()
+        assert got == want, f"Git blob SHA-256 mismatch (EOL conversion?): {rel_s} ({got} != {want})"
+        checked += 1
+    print(f"[OK] Verified {checked}/{checked} Git HEAD blobs match frozen SHA-256 byte-for-byte.")
+
+
 def run_git_push(out: Path, message: str):
     def run(cmd):
         print(f">>> {' '.join(cmd)}")
@@ -161,12 +188,19 @@ def run_git_push(out: Path, message: str):
     if not (out / ".git").exists():
         run(["git", "init", "-b", "main"])
         run(["git", "remote", "add", "origin", REMOTE_URL])
+    # Disable autocrlf locally and re-stage cached index so .gitattributes (* -text)
+    # re-stores every blob with exact original bytes (preventing CRLF -> LF hash drift).
+    run(["git", "config", "core.autocrlf", "false"])
+    has_head = subprocess.run(["git", "rev-parse", "--verify", "HEAD"], cwd=out, capture_output=True).returncode == 0
+    if has_head:
+        run(["git", "rm", "-r", "--cached", "--quiet", "."])
     run(["git", "add", "-A"])
     status = subprocess.run(["git", "status", "--short"], cwd=out, capture_output=True, text=True, check=True)
-    if not status.stdout.strip():
+    if status.stdout.strip():
+        run(["git", "commit", "-m", message])
+    else:
         print("Nothing new to commit.")
-        return
-    run(["git", "commit", "-m", message])
+    verify_git_blobs(out)
     run(["git", "push", "-u", "origin", "main"])
 
 

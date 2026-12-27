@@ -11,8 +11,8 @@ sys.dont_write_bytecode = True
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "reviews/content_audit_20261226"))
-from audit import GRIDS, MET, PICKS, WP, check, counts, diagnostics
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audit_core import GRIDS, MET, PICKS, WP, check, counts, diagnostics
 
 OUT = ROOT / "outputs/phase2_exploratory/plan_b"
 BASE = ROOT / "data/phase2/production"
